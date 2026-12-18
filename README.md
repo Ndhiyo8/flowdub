@@ -51,6 +51,23 @@ index.html (satu berkas, di-hosting GitHub Pages)
 | Rumus tetap | Penanda durasi, cek nama-istilah, jadwal 9 hari, milestone, skor mutu | Berjalan di browser |
 | Manusia | Makna, gaya bahasa, gerak bibir, kunci naskah final, tokoh dan dubber | Wajib |
 
+### API yang dipakai
+
+| | |
+|---|---|
+| **API** | Gemini API dari Google (model `gemini-3.8-flash`) |
+| **Untuk apa** | Membuat draf terjemahan Mandarin → Indonesia per baris dialog, memakai templat prompt dari proposal skripsi |
+| **Cara kerja** | Video dan SRT Mandarin tiap episode dikirim ke Gemini. Gemini mengembalikan SRT Mandarin yang dirapikan dan draf terjemahan Indonesia per baris. Untuk episode yang sedang dikerjakan, dibuat juga versi terjemahan harfiah ("kaku") sebagai pembanding |
+| **Kapan dijalankan** | Sekali, 18 Des 2026, lewat skrip lokal di [`ai-cache/`](ai-cache/). Hasilnya disimpan di `index.html`, sehingga aplikasi tidak memanggil Gemini saat dibuka |
+| **Kunci API** | Hanya disimpan di file `.env` di komputer pembuat, tidak pernah masuk ke kode atau repo |
+| **Belum ada** | SRT yang baru diunggah lewat Assign Project belum diterjemahkan Gemini secara langsung. Aplikasi memakai draf yang sudah tersimpan bila dialognya cocok |
+
+Di versi lengkap, Gemini akan dipanggil dari server setiap kali PM mengunggah SRT baru, dengan kunci disimpan di server.
+
+### Arti "belum ada database"
+
+Database adalah penyimpanan di server yang menyimpan data secara permanen dan bisa diakses seluruh tim: akun pengguna, proyek, naskah, glossarium, chat, dan file video. Di prototipe ini semua data hanya disimpan di browser yang sedang dipakai. Fitur berjalan, tetapi isian hilang saat halaman ditutup, dan anggota tim di perangkat lain tidak melihat perubahan yang sama.
+
 ## 4. Data aktual vs simulasi
 
 | Data | Status |
