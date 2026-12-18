@@ -1,0 +1,1147 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FlowDub · Platform kerja dubbing RHS Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- v2 (4 Des 2026): disesuaikan dengan Checklist Sesi 4 Vibe Coding. Offline penuh: tanpa Google Fonts, CDN, fetch, atau localStorage. Lihat PRD.md di folder ini. -->
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+/* Layout: app shell. Top bar + left module rail (horizontal strip on phones) + working area. Studio palette: deep teal, warm paper, gold. */
+:root{
+  --bg:#f2f1ee; --surface:#fcfcfb; --surface-2:#e9e8e4; --line:#d6d4cf; --fg:#0f2626; --muted:#4f6a67;
+  --brand:#003737; --brand-fg:#f3f2f1; --nav:#003737; --nav-2:#0b4747; --nav-fg:#d3e3e0;
+  --accent:#f2d578; --accent-fg:#003737; --teal:#1c7c7c; --teal-soft:#d6ebe8;
+  --ok:#17706f; --ok-soft:#d8ecea; --warn:#8a5f00; --warn-soft:#f8ecc4; --bad:#a8362a; --bad-soft:#f6dcd8;
+  --focus:#1c7c7c; --row-now:#fff6d8;
+  --f-head:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-body:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono:ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0b1a1a; --surface:#112424; --surface-2:#183131; --line:#294443; --fg:#e6eeec; --muted:#9db6b2;
+  --brand:#3aa6a6; --brand-fg:#04191a; --nav:#061414; --nav-2:#0d2525; --nav-fg:#c9dbd8;
+  --accent:#f2d578; --accent-fg:#003737; --teal:#3aa6a6; --teal-soft:#163a3a;
+  --ok:#5cc3b8; --ok-soft:#153836; --warn:#e6bd55; --warn-soft:#3a3016; --bad:#ef8576; --bad-soft:#3e201c;
+  --focus:#5cc4c4; --row-now:#3a3216; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0b1a1a; --surface:#112424; --surface-2:#183131; --line:#294443; --fg:#e6eeec; --muted:#9db6b2;
+  --brand:#3aa6a6; --brand-fg:#04191a; --nav:#061414; --nav-2:#0d2525; --nav-fg:#c9dbd8;
+  --accent:#f2d578; --accent-fg:#003737; --teal:#3aa6a6; --teal-soft:#163a3a;
+  --ok:#5cc3b8; --ok-soft:#153836; --warn:#e6bd55; --warn-soft:#3a3016; --bad:#ef8576; --bad-soft:#3e201c;
+  --focus:#5cc4c4; --row-now:#3a3216; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:14.5px; line-height:1.5}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:40; background:var(--nav)}
+h1,h2,h3{font-family:var(--f-head); line-height:1.2; margin:0; text-wrap:balance}
+h1{font-size:24px; font-weight:700}
+h2{font-size:17px; font-weight:600}
+h3{font-size:15px; font-weight:600}
+p{margin:0}
+button,select,input,textarea{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* shell */
+.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:30; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  background:var(--nav); color:var(--nav-fg); padding-block:10px;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.brand{display:flex; align-items:center; gap:6px 10px; min-width:0; flex-wrap:wrap}
+.brand b{font-family:var(--f-head); font-size:15px; color:#f3f2f1; white-space:nowrap}
+.proto{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:var(--accent); color:var(--accent-fg); padding:2px 8px; border-radius:6px; white-space:nowrap}
+.top .spacer{flex:1}
+.rolebox{display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap}
+.rolebox select{background:var(--nav-2); color:#f3f2f1; border:1px solid #2c6262; border-radius:8px; padding:6px 8px}
+.iconbtn{position:relative; background:var(--nav-2); color:#f3f2f1; border:1px solid #2c6262; border-radius:8px; padding:6px 10px; cursor:pointer; white-space:nowrap}
+.iconbtn .dot{position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; border-radius:9px; background:var(--accent); color:var(--accent-fg); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px}
+.shell{display:grid; grid-template-columns:232px minmax(0,1fr); align-items:start}
+.nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 56px); max-height:calc(100vh - 56px); overflow:auto; background:var(--nav-2); padding:12px 10px 20px; display:flex; flex-direction:column; gap:2px; min-height:calc(100vh - 56px)}
+.nav button{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:transparent; border:0; color:var(--nav-fg); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.nav button[aria-current="page"]{background:var(--accent); color:var(--accent-fg); font-weight:600}
+.nav .lock{font-size:11px; opacity:.7}
+.nav .tag{font-size:10.5px; font-weight:700; border:1px solid currentColor; border-radius:5px; padding:0 5px; opacity:.75}
+.nav .sep{height:1px; background:rgba(255,255,255,.12); margin:8px 4px}
+.main{min-width:0; padding-block:22px 64px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); max-width:1320px}
+@media (min-width:861px){ .main{padding-left:28px; padding-right:max(28px, env(safe-area-inset-right,0px))} }
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .nav{position:static; flex-direction:row; overflow-x:auto; max-height:none; min-height:0; padding:8px max(16px, env(safe-area-inset-right,0px)) 8px max(16px, env(safe-area-inset-left,0px))}
+  .nav button{width:auto; white-space:nowrap}
+  .nav .sep{display:none}
+}
+
+/* building blocks */
+.vh{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px}
+.vh .sub{color:var(--muted); margin-top:4px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0}
+.stack{display:flex; flex-direction:column; gap:14px}
+.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.split{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:start}
+.split.l{grid-template-columns:196px minmax(0,1fr)}
+@media (max-width:1100px){ .split{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:860px){ .split.l{grid-template-columns:minmax(0,1fr)} }
+.btn{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:7px 12px; cursor:pointer; font-weight:500; white-space:nowrap}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--brand); color:var(--brand-fg); border-color:var(--brand); font-weight:600}
+.btn.gold{background:var(--accent); color:var(--accent-fg); border-color:var(--accent); font-weight:600}
+.btn.ghost{background:transparent}
+.btn.sm{padding:3px 9px; font-size:12.5px}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.chip{display:inline-flex; align-items:center; gap:5px; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:600; background:var(--surface-2); color:var(--fg); white-space:nowrap}
+.chip.ok{background:var(--ok-soft); color:var(--ok)}
+.chip.warn{background:var(--warn-soft); color:var(--warn)}
+.chip.bad{background:var(--bad-soft); color:var(--bad)}
+.chip.gold{background:var(--accent); color:var(--accent-fg)}
+.seg{display:inline-flex; background:var(--surface-2); border-radius:9px; padding:3px; gap:2px; flex-wrap:wrap}
+.seg button{border:0; background:transparent; padding:5px 11px; border-radius:7px; cursor:pointer; font-size:13px; color:var(--muted)}
+.seg.tight button{padding:5px 8px; font-size:12.5px}
+.seg button[aria-pressed="true"]{background:var(--surface); color:var(--fg); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.08)}
+label.f{display:flex; flex-direction:column; gap:5px; font-size:12.5px; font-weight:600; color:var(--muted); min-width:0}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:7px 9px; width:100%; min-width:0; color:var(--fg)}
+textarea{resize:vertical; line-height:1.4}
+.grid-form{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:12px}
+.tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+table.t{border-collapse:collapse; width:100%; font-size:13.5px}
+table.t th{position:sticky; top:0; background:var(--surface-2); text-align:left; font-size:12px; font-weight:600; color:var(--muted); padding:8px 10px; white-space:nowrap}
+table.t td{padding:8px 10px; border-top:1px solid var(--line); vertical-align:top}
+table.t tr.sel td{background:var(--row-now)}
+table.t tr.now td{background:var(--row-now)}
+table.t tr.click{cursor:pointer}
+table.t tr.click:hover td{background:var(--surface-2)}
+.bar{height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
+.bar > i{display:block; height:100%; background:var(--teal); border-radius:4px}
+.empty{padding:28px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:12px}
+.note{border-left:4px solid var(--accent); background:var(--surface); padding:10px 14px; border-radius:8px; font-size:13px; color:var(--muted)}
+.lockcard{max-width:560px; margin:40px auto; text-align:center}
+.lockcard .ic{width:48px; height:48px; border-radius:24px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; margin:0 auto 12px}
+.confirm{border:1px solid var(--warn); background:var(--warn-soft); color:var(--fg); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom,0px)); background:var(--nav); color:#f3f2f1; padding:10px 16px; border-radius:10px; z-index:50; font-size:13.5px; box-shadow:0 6px 20px rgba(0,0,0,.25); max-width:calc(100vw - 32px)}
+.popover{position:absolute; right:max(16px, env(safe-area-inset-right,0px)); top:54px; width:min(380px, calc(100vw - 32px)); background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.2); padding:12px; z-index:35; max-height:70vh; overflow:auto}
+.popover .ev{padding:8px 4px; border-top:1px solid var(--line); font-size:13px}
+.popover .ev:first-of-type{border-top:0}
+
+/* papan */
+.cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:14px}
+.pcard{cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:12px; width:100%}
+.pcard[aria-pressed="true"]{border-color:var(--teal); box-shadow:0 0 0 2px var(--teal) inset}
+.days{display:grid; grid-template-columns:repeat(9,1fr); gap:4px}
+.days span{height:22px; border-radius:4px; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; color:var(--accent-fg)}
+.days .d-naskah{background:var(--accent)}
+.days .d-recording{background:var(--teal); color:#fff}
+.days .d-mixing{background:#8fb3ae; color:#003737}
+.days .d-cek{background:#c9c7c2; color:#003737}
+.days .future{opacity:.35}
+.days .today{outline:2px solid var(--fg); outline-offset:1px}
+.legend{display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px}
+.stagegrid{display:grid; grid-template-columns:110px minmax(0,1fr) 70px; gap:6px 12px; align-items:center; font-size:13px}
+
+/* naskah */
+.work{display:grid; grid-template-columns:168px minmax(0,1fr); gap:16px; align-items:start}
+@media (max-width:1000px){ .work{grid-template-columns:minmax(0,1fr)} }
+.videocol{position:sticky; top:calc(env(safe-area-inset-top,0px) + 68px); display:flex; flex-direction:column; gap:10px; min-width:0}
+@media (max-width:1000px){ .videocol{position:static; flex-direction:row; align-items:flex-start; flex-wrap:wrap} }
+.videocol .video{width:100%; max-width:168px}
+.eplist{display:flex; flex-direction:column; gap:2px; max-height:560px; overflow:auto; padding-right:4px}
+.eplist button{display:flex; justify-content:space-between; align-items:center; gap:8px; border:0; background:transparent; padding:7px 10px; border-radius:8px; cursor:pointer; text-align:left}
+.eplist button:hover{background:var(--surface-2)}
+.eplist button[aria-current="true"]{background:var(--teal-soft); font-weight:600}
+.video{width:150px; flex-shrink:0; aspect-ratio:9/16; max-width:100%; border-radius:12px; background:linear-gradient(160deg,#0b4747,#002424); color:#f3f2f1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; position:relative; overflow:hidden}
+.video .pl{width:48px; height:48px; border-radius:24px; background:rgba(255,255,255,.16); border:0; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center}
+.video .tc{font-family:var(--f-mono); font-size:13px}
+.video .sub{position:absolute; left:8px; right:8px; bottom:22px; text-align:center; font-size:11.5px; line-height:1.3; background:rgba(0,0,0,.45); border-radius:6px; padding:3px 5px; min-height:1em}
+.video .prog{position:absolute; left:0; bottom:0; height:4px; background:var(--accent)}
+.ai{font-size:12px; color:var(--muted); margin-top:4px}
+.zh{font-size:15px}
+.glosss{display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+.upl{display:inline-flex; align-items:center; gap:6px; border:1px dashed var(--line); border-radius:8px; padding:4px 10px; cursor:pointer; font-size:12.5px; color:var(--muted)}
+.upl:hover{border-color:var(--teal); color:var(--fg)}
+.upl input{display:none}
+.thumb{display:flex; align-items:center; gap:6px; font-size:12px; background:var(--surface-2); border-radius:7px; padding:3px 8px; max-width:150px}
+.ssfig{margin:0; display:flex; flex-direction:column; gap:4px; width:120px}
+.ssfig img,.ssfig .ssph{width:120px; height:68px; object-fit:cover; border-radius:7px; border:1px solid var(--line,#ddd); background:var(--surface-2)}
+.ssfig .ssph{display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; color:var(--muted,#777)}
+.ssfig figcaption{display:flex; align-items:center; gap:4px; font-size:11.5px; min-width:0}
+.ssfig figcaption b{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.thumb b{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px}
+.rule{background:var(--surface-2); border-radius:10px; padding:8px 12px}
+.rule .k{font-family:var(--f-head); font-size:16px; font-weight:700; color:var(--teal)}
+.jsteps{display:flex; flex-direction:column; gap:0}
+.jstep{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:12px; align-items:center; padding:11px 0; border-top:1px solid var(--line)}
+.jstep:first-child{border-top:0}
+.jstep .n{width:28px; height:28px; border-radius:15px; background:var(--accent); color:var(--accent-fg); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center}
+.handoff{display:flex; gap:10px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+.scorebig{font-family:var(--f-head); font-size:46px; font-weight:700; line-height:1}
+.kodegrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px}
+.pen{display:flex; gap:6px; align-items:center; margin-top:5px; flex-wrap:wrap}
+.pen .meta{font-weight:400; font-family:var(--f-mono); opacity:.8}
+.lineedit{min-height:52px}
+.check{display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-size:13px}
+.check input{margin-top:3px; accent-color:var(--teal)}
+.who{font-size:11.5px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.04em}
+.warnitem{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13px; padding:6px 0; border-top:1px solid var(--line)}
+.warnitem:first-child{border-top:0}
+
+/* recording */
+.booth{font-family:var(--f-head); font-size:22px; font-weight:600; line-height:1.35}
+.counter{display:flex; align-items:center; gap:10px}
+.counter button{width:44px; height:44px; border-radius:10px; font-size:22px; font-weight:700; border:1px solid var(--line); background:var(--surface); cursor:pointer}
+.counter button.plus{background:var(--teal); color:#fff; border-color:var(--teal)}
+.counter .n{font-family:var(--f-head); font-size:30px; font-weight:700; min-width:48px; text-align:center}
+.reason{display:flex; gap:6px; flex-wrap:wrap}
+.reason button{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:13px}
+.reason button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-fg); font-weight:600}
+.hist{font-size:13px; border-top:1px solid var(--line); padding-top:8px; display:flex; flex-direction:column; gap:6px}
+.strike{text-decoration:line-through; color:var(--muted)}
+kbd{font-family:var(--f-mono); font-size:11.5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:var(--surface)}
+pre.srt{font-family:var(--f-mono); font-size:12.5px; background:var(--surface-2); border-radius:10px; padding:12px; max-height:340px; overflow:auto; white-space:pre; margin:0}
+
+/* chat */
+.chat{display:flex; flex-direction:column; gap:10px; max-height:520px; overflow:auto; padding:4px}
+.msg{max-width:640px; background:var(--surface-2); border-radius:12px; padding:9px 12px}
+.msg.me{align-self:flex-end; background:var(--teal-soft)}
+.msg .who{font-size:12px; font-weight:700; color:var(--teal)}
+.msg .ref{font-size:11.5px; font-weight:600; background:var(--accent); color:var(--accent-fg); border-radius:5px; padding:0 6px; margin-left:6px}
+
+/* insight */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px}
+.kpi .v{font-family:var(--f-head); font-size:28px; font-weight:700}
+.kpi .l{font-size:12.5px; color:var(--muted)}
+.hbar{display:grid; grid-template-columns:170px minmax(0,1fr) 44px; gap:10px; align-items:center; font-size:13px; padding:3px 0}
+.hbar .track{height:12px; background:var(--surface-2); border-radius:6px; overflow:hidden}
+.hbar .track i{display:block; height:100%; border-radius:6px; background:var(--teal)}
+@media (max-width:520px){ .hbar{grid-template-columns:110px minmax(0,1fr) 36px} }
+.flow{display:grid; grid-template-columns:3fr 3fr 2fr 1fr; gap:6px}
+.flow div{border-radius:8px; padding:10px; font-size:13px; font-weight:600}
+/* v2: banner kejujuran, 2 tab, penjelas */
+.honest{background:var(--accent); color:var(--accent-fg); font-size:12.5px; font-weight:700; letter-spacing:.03em; text-align:center; padding:6px 16px; line-height:1.4}
+.honest span{font-weight:500; letter-spacing:0}
+.tabs{display:inline-flex; gap:4px; background:var(--nav-2); border:1px solid #2c6262; border-radius:10px; padding:3px}
+.tabs button{border:0; background:transparent; color:var(--nav-fg); padding:5px 12px; border-radius:7px; cursor:pointer; font-size:13px; white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent); color:var(--accent-fg); font-weight:700}
+.t2{max-width:1080px; margin:0 auto; padding:22px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.decision{border:2px solid var(--accent); background:var(--surface); border-radius:12px; padding:16px}
+.flow4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+@media (max-width:760px){ .flow4{grid-template-columns:minmax(0,1fr)} }
+.flow4 button{text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:10px 12px; cursor:pointer; color:var(--fg)}
+.flow4 button[aria-pressed="true"]{border-color:var(--teal); box-shadow:0 0 0 2px var(--teal) inset}
+.flow4 .n{display:inline-flex; width:24px; height:24px; border-radius:12px; background:var(--accent); color:var(--accent-fg); font-weight:700; font-size:12px; align-items:center; justify-content:center; margin-right:6px}
+.formula{font-family:var(--f-mono); font-size:13px; background:var(--surface-2); border-radius:8px; padding:8px 10px; overflow-x:auto}
+.errbox{border:1px solid var(--bad); background:var(--bad-soft); color:var(--fg); border-radius:10px; padding:10px 12px; font-size:13px}
+.loading{display:inline-flex; align-items:center; gap:8px}
+.loading i{width:14px; height:14px; border-radius:7px; border:2px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+</style>
+
+<div id="app"></div>
+
+<script>
+(function(){
+'use strict';
+const KEY='rhs-platform-proto-v1';
+const DAY=86400000;
+const BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function today0(){const d=new Date(); d.setHours(0,0,0,0); return d}
+function addDays(d,n){const x=new Date(d); x.setDate(x.getDate()+n); return x}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseIso(s){const a=String(s).split('-').map(Number); return new Date(a[0],a[1]-1,a[2])}
+function fmtD(d){return d.getDate()+' '+BULAN[d.getMonth()]}
+function stamp(d){d=d||new Date(); return fmtD(d)+' '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')}
+function tc(s){const m=Math.floor(s/60), r=s-m*60; return String(m).padStart(2,'0')+':'+r.toFixed(1).padStart(4,'0').replace('.',',')}
+function srtTime(s){const h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=Math.floor(s%60), ms=Math.round((s-Math.floor(s))*1000); return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':')+','+String(ms).padStart(3,'0')}
+function rupiah(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')}
+function mulberry(a){return function(){a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- reference data ---------- */
+const ROLES=[['pm','PM'],['pimpinan','Pimpinan studio'],['translator','Translator & adaptor'],['fitter','Lip-sync fitter'],['scripting','Scripting'],['operator','Operator recording'],['qc','QC'],['mixing','Mixing'],['finishing','Finishing & subtitle']];
+const roleLabel=r=>(ROLES.find(x=>x[0]===r)||['',''])[1];
+const DEPTS=['QC','Mixing','Finishing'];
+const ALASAN=[['naskah','Naskah perlu dirombak'],['dubber','Pengisi suara'],['durasi','Durasi asli terlalu pendek']];
+const alasanLabel=k=>(ALASAN.find(a=>a[0]===k)||[,'Tidak dapat ditentukan'])[1];
+const KODE=[
+ ['S1','Sinkronisasi','Kalimat terlalu panjang'],
+ ['S2','Sinkronisasi','Kalimat terlalu pendek'],
+ ['B1','Bahasa','Tidak wajar atau tidak jelas'],
+ ['G1','Gambar dan suara','Kata tidak cocok dengan gerak atau suara asli'],
+ ['T1','Terjemahan','Arti salah, hilang, atau ditambah'],
+ ['F1','Fonestetika','Bunyi tidak enak atau rima tak sengaja'],
+ ['U1','Fungsionalitas','Kolom naskah tidak lengkap'],
+ ['U2','Fungsionalitas','Istilah atau nama berubah-ubah'],
+ ['U3','Fungsionalitas','Baris sulit diucapkan']
+];
+const BACA=[['J, Q, Z','C','Jiang jadi Ciang, Qing jadi Cing'],['D','T','Deng jadi Teng'],['G','K','Gao jadi Kao'],['X','S','Xiao jadi Siao'],['B','P','Bao jadi Pao']];
+const STAGES=[{k:'naskah',label:'Naskah',from:1,to:3},{k:'recording',label:'Recording',from:4,to:6},{k:'mixing',label:'Mixing',from:7,to:8},{k:'cek',label:'Cek akhir',from:9,to:9}];
+const stageOfDay=d=>(STAGES.find(s=>d>=s.from&&d<=s.to)||STAGES[3]);
+const STAFF={translator:['Rani','Galih','Putri'],fitter:['Dimas','Laras'],scripting:['Sasa & Bima','Tegar & Nia'],operator:['Yoga','Arif']};
+
+const POOL=[
+ {zh:'你怎么现在才来？',ai:'Kenapa kau baru datang sekarang?',ad:'Kenapa telat dah?',d:1.2,tok:'Chen Mo'},
+ {zh:'我等你半天了。',ai:'Aku sudah menunggumu setengah hari.',ad:'Aku udah nunggu lama.',alt:'Udah lama nunggu.',d:1.4,tok:'Lin Yue'},
+ {zh:'走吧。',ai:'Ayo pergi.',ad:'Ayo.',d:0.7,tok:'Chen Mo'},
+ {zh:'你听我解释。',ai:'Dengarkan aku menjelaskan.',ad:'Dengerin aku dulu.',d:1.3,tok:'Lin Yue'},
+ {zh:'这份合同你签不签？',ai:'Kontrak ini kau tanda tangani atau tidak?',ad:'Kontraknya mau diteken nggak?',alt:'Mau teken nggak?',d:1.6,tok:'Chen Mo'},
+ {zh:'别碰我！',ai:'Jangan sentuh aku!',ad:'Jangan sentuh!',d:0.8,tok:'Lin Yue'},
+ {zh:'她是我的未婚妻。',ai:'Dia adalah tunanganku.',ad:'Dia tunanganku.',d:1.3,tok:'Chen Mo'},
+ {zh:'你以为你是谁？',ai:'Kau pikir kau ini siapa?',ad:'Kamu pikir kamu siapa?',d:1.1,tok:'Su Qing'},
+ {zh:'我不会放过你的。',ai:'Aku tidak akan melepaskanmu.',ad:'Aku nggak akan lepasin kamu.',alt:'Nggak akan kulepas.',d:1.4,tok:'Su Qing'},
+ {zh:'总裁，车已经准备好了。',ai:'Presiden direktur, mobil sudah disiapkan.',ad:'Presdir, mobilnya udah siap.',d:1.7,tok:'Asisten Zhou'},
+ {zh:'谢谢你。',ai:'Terima kasih padamu.',ad:'Makasih ya.',d:0.8,tok:'Lin Yue'},
+ {zh:'你到底想怎么样？',ai:'Sebenarnya apa yang kau inginkan?',ad:'Maumu apa sih?',d:1.2,tok:'Lin Yue'},
+ {zh:'这件事跟你没关系。',ai:'Masalah ini tidak ada hubungannya denganmu.',ad:'Ini bukan urusanmu.',d:1.5,tok:'Chen Mo'},
+ {zh:'我只是想保护你。',ai:'Aku hanya ingin melindungimu.',ad:'Aku cuma mau jagain kamu.',alt:'Aku mau jagain kamu.',d:1.4,tok:'Chen Mo'},
+ {zh:'快叫医生！',ai:'Cepat panggil dokter!',ad:'Panggil dokter!',d:0.9,tok:'Asisten Zhou'},
+ {zh:'你骗了我三年。',ai:'Kau sudah membohongiku selama tiga tahun.',ad:'Tiga tahun kamu bohongin aku.',alt:'Tiga tahun kamu bohong.',d:1.5,tok:'Lin Yue'},
+ {zh:'妈，我回来了。',ai:'Ibu, aku sudah pulang.',ad:'Ma, aku pulang.',d:1.1,tok:'Lin Yue'},
+ {zh:'从今天起，你被开除了。',ai:'Mulai hari ini, kau dipecat.',ad:'Mulai hari ini kamu dipecat.',d:1.6,tok:'Chen Mo'},
+ {zh:'我们离婚吧。',ai:'Kita bercerai saja.',ad:'Kita cerai aja.',d:1.0,tok:'Lin Yue'},
+ {zh:'你会后悔的。',ai:'Kau akan menyesal.',ad:'Kamu bakal nyesel.',d:1.0,tok:'Su Qing'},
+ {zh:'陈默，你别走！',ai:'Chenmo, kau jangan pergi!',ad:'Chen Mo, jangan pergi!',d:1.3,tok:'Lin Yue'},
+ {zh:'林月小姐，请上车。',ai:'Nona Lin Yue, silakan naik ke mobil.',ad:'Nona Lin, silakan naik.',d:1.5,tok:'Asisten Zhou'},
+ {zh:'你怎么瘦了？',ai:'Kenapa kau menjadi kurus?',ad:'Kok kamu kurusan?',d:1.0,tok:'Ibu Lin'},
+ {zh:'少爷，老爷找您。',ai:'Tuan muda kecil, tuan besar mencari Anda.',ad:'Tuan Muda, Tuan Besar nyariin.',d:1.5,tok:'Asisten Zhou'}
+];
+
+/* ---------- penanda durasi ---------- */
+/* v2.1: penghitung suku kata.
+   - Vokal berurutan dihitung terpisah (di-a, si-a-pa, bu-ah), kecuali diftong ai/au/oi/ei di akhir kata (pakai, kalau, amboi, survei).
+   - Angka dibaca jadi kata (3 -> ti-ga). Singkatan huruf kapital dieja per huruf (PT -> pe-te). Keduanya diberi tanda "cek manual".
+   - Kata tanpa vokal (Hmm, Ssst) dihitung 1 suku kata. */
+const SATUAN=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+function terbilang(n){n=Math.floor(n); if(n<12) return SATUAN[n]; if(n<20) return terbilang(n-10)+' belas'; if(n<100) return terbilang(Math.floor(n/10))+' puluh'+(n%10?' '+terbilang(n%10):'');
+  if(n<200) return 'seratus'+(n%100?' '+terbilang(n%100):''); if(n<1000) return terbilang(Math.floor(n/100))+' ratus'+(n%100?' '+terbilang(n%100):'');
+  if(n<2000) return 'seribu'+(n%1000?' '+terbilang(n%1000):''); if(n<1e6) return terbilang(Math.floor(n/1000))+' ribu'+(n%1000?' '+terbilang(n%1000):''); return String(n).split('').map(d=>SATUAN[+d]).join(' ')}
+const HURUF={a:'a',b:'be',c:'ce',d:'de',e:'e',f:'ef',g:'ge',h:'ha',i:'i',j:'je',k:'ka',l:'el',m:'em',n:'en',o:'o',p:'pe',q:'ki',r:'er',s:'es',t:'te',u:'u',v:'ve',w:'we',x:'eks',y:'ye',z:'zet'};
+function sylWord(w){if(!w) return 0; const v=w.match(/[aiueo]/g); if(!v) return 1;
+  let n=0; for(let i=0;i<w.length;i++){if(!/[aiueo]/.test(w[i])) continue; n++;
+    const pair=w[i]+(w[i+1]||''); if(/^(ai|au|oi|ei)$/.test(pair)&&i+2===w.length){i++}}
+  return n}
+function sylInfo(t){t=String(t==null?'':t); let manual=false;
+  t=t.replace(/\d+([.,]\d+)?/g,m=>{manual=true; return ' '+terbilang(parseFloat(m.replace(',','.')))+' '});
+  t=t.replace(/\b[A-Z]{2,5}\b/g,m=>{manual=true; return ' '+m.toLowerCase().split('').map(c=>HURUF[c]||c).join(' ')+' '});
+  const words=t.toLowerCase().replace(/[^a-z\s'-]/g,' ').split(/[\s'-]+/).filter(Boolean);
+  return {s:words.reduce((a,w)=>a+sylWord(w),0),manual,words:words.length}}
+const sylId=t=>sylInfo(t).s;
+const sylZh=t=>((String(t).match(/[一-鿿]/g))||[]).length;
+function penanda(line,rate){
+  const dur=Math.max(0.1,line.end-line.start), info=sylInfo(line.text), s=info.s, need=s/rate, r=need/dur, z=sylZh(line.zh);
+  let k='pas',lab='Pas';
+  const raw=String(line.text||'');
+  if(!raw.trim()){k='kosong';lab='Kosong'}
+  else if(sylZh(raw)){k='mandarin';lab='Masih huruf Mandarin'}
+  else if(!info.words){k='kosong';lab='Bukan kata (hanya simbol)'}
+  else if(r>1.15){k='panjang';lab='Terlalu panjang'}
+  else if(r>1.0){k='mepet';lab='Mepet'}
+  else if(r<0.6 && s<z*0.6){k='pendek';lab='Terlalu pendek'}
+  return {k,lab,s,dur,manual:info.manual&&k!=='kosong'&&k!=='mandarin',cls:(k==='panjang'||k==='mandarin')?'bad':(k==='mepet'||k==='pendek'||k==='kosong')?'warn':'ok'};
+}
+/* baris yang tidak boleh ikut dikunci sebagai naskah final */
+function blockers(e){return e.lines.filter(l=>{const k=penanda(l,S.rate).k; return k==='kosong'||k==='mandarin'})}
+
+/* ---------- seed ---------- */
+function mkLines(pid,no){
+  const out=[]; let t=1.2;
+  for(let i=0;i<8;i++){
+    const it=POOL[(no*5+i*3)%POOL.length];
+    const start=+t.toFixed(1), end=+(t+it.d).toFixed(1);
+    out.push({id:pid+'-'+no+'-'+(i+1),n:i+1,start,end,zh:it.zh,ai:it.ai,text:it.ai,ad:it.ad,alt:it.alt||'',tok:it.tok,tokoh:'',dubber:'',retake:0,alasan:'',ganti:'',hist:[]});
+    t=end+2+((no*7+i*13)%60)/10;
+  }
+  return out;
+}
+function seedKarakter(){return [
+  {id:'k1',nama:'Chen Mo',ket:'Presdir, tokoh utama pria',varian:'Chenmo, Chen-mo',baca:'Cen Mo',ss:'ep01_chenmo_0012.jpg',dubber:'Raka'},
+  {id:'k2',nama:'Lin Yue',ket:'Tokoh utama wanita',varian:'Linyue, Lin-yue, Lin Yu',baca:'Lin Yue',ss:'ep01_linyue_0035.jpg',dubber:'Nadia'},
+  {id:'k3',nama:'Asisten Zhou',ket:'Asisten Chen Mo',varian:'Asisten Zou, Zou',baca:'Asisten Cou',ss:'',dubber:'Bimo'},
+  {id:'k4',nama:'Ibu Lin',ket:'Ibu Lin Yue',varian:'',baca:'Ibu Lin',ss:'',dubber:'Sekar'},
+  {id:'k5',nama:'Su Qing',ket:'Rival Lin Yue',varian:'Suqing, Su Ching',baca:'Su Cing',ss:'',dubber:'Tiara'}]}
+function seedIstilah(){return [
+  {id:'i1',asal:'总裁',pakai:'Presdir',hindari:'Presiden direktur, CEO'},
+  {id:'i2',asal:'少爷',pakai:'Tuan Muda',hindari:'Tuan muda kecil'},
+  {id:'i3',asal:'老爷',pakai:'Tuan Besar',hindari:'Tuan tua'}]}
+function makeProject(c,kar){
+  const rng=mulberry(c.seed); const dubOf={}; kar.forEach(k=>dubOf[k.nama]=k.dubber);
+  const start=addDays(today0(),-c.ago);
+  const eps=[];
+  for(let no=1;no<=c.n;no++){
+    const lines=mkLines(c.id,no);
+    let status='draf';
+    if(no<=c.final) status='final'; else if(no<=c.kerja) status='kerja';
+    if(status==='final') lines.forEach(l=>l.text=l.ad);
+    if(status==='kerja') lines.forEach((l,i)=>{ if(i<4) l.text=l.ad });
+    const scripted=no<=c.scripted, recorded=no<=c.recorded;
+    if(scripted) lines.forEach(l=>{l.tokoh=l.tok; l.dubber=dubOf[l.tok]||''});
+    if(recorded) lines.forEach(l=>{
+      const r=rng(); l.retake=r<.5?0:r<.75?1:r<.87?2:r<.95?3:4;
+      if(l.retake>=2){const q=rng(); l.alasan=q<.4?'naskah':q<.7?'dubber':q<.85?'durasi':''}
+      if(l.alasan==='naskah'&&l.alt&&rng()<.7){l.hist.push({dari:l.text,ke:l.alt,oleh:'Operator recording',at:stamp(addDays(start,3+Math.floor(no/30)))}); l.ganti=l.alt}
+    });
+    eps.push({no,status,finalBy:status==='final'?'Lip-sync fitter':'',finalAt:status==='final'?stamp(addDays(start,Math.min(2,Math.floor(no/35)))):'',scripted,recorded,subtitled:no<=c.subtitled,lines});
+  }
+  return {id:c.id,judul:c.judul,n:c.n,menit:c.menit,start:iso(start),team:c.team,mixingDone:c.mixing,files:{video:c.id+'_video_mandarin.zip',srt:c.id+'_srt_mandarin.zip'},eps};
+}
+function seed(){
+  const kar=seedKarakter();
+  const projects=[
+    makeProject({id:'p1',seed:11,judul:'Kontrak Cinta Sang Presdir',n:80,menit:120,ago:5,final:80,kerja:80,scripted:80,recorded:52,subtitled:0,mixing:0,team:{translator:'Rani',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga'}},kar),
+    makeProject({id:'p2',seed:22,judul:'Pewaris yang Tertukar',n:64,menit:96,ago:2,final:48,kerja:56,scripted:40,recorded:0,subtitled:0,mixing:0,team:{translator:'Galih',fitter:'Laras',scripting:'Tegar & Nia',operator:'Arif'}},kar),
+    makeProject({id:'p3',seed:33,judul:'Istri Rahasia Tuan Muda',n:90,menit:135,ago:7,final:90,kerja:90,scripted:90,recorded:90,subtitled:0,mixing:60,team:{translator:'Putri',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga'}},kar)
+  ];
+  const t=today0();
+  const redub=[
+    {id:'r1',pid:'p3',dep:'QC',ep:21,waktu:'00:33',tokoh:'Chen Mo',catatan:'Napas terlalu keras di awal kalimat',status:'dijadwalkan',oleh:'QC',at:stamp(addDays(t,-1))},
+    {id:'r2',pid:'p3',dep:'Mixing',ep:30,waktu:'01:02',tokoh:'Su Qing',catatan:'Volume turun di tengah kalimat',status:'belum',oleh:'Mixing',at:stamp(addDays(t,-1))},
+    {id:'r3',pid:'p3',dep:'QC',ep:44,waktu:'00:15',tokoh:'Lin Yue',catatan:'Nama tokoh salah sebut, harusnya Chen Mo',status:'belum',oleh:'QC',at:stamp(t)},
+    {id:'r4',pid:'p3',dep:'Finishing',ep:15,waktu:'00:08',tokoh:'Lin Yue',catatan:'Kalimat beda dengan subtitle',status:'selesai',oleh:'Finishing & subtitle',at:stamp(addDays(t,-1))},
+    {id:'r5',pid:'p3',dep:'QC',ep:52,waktu:'00:48',tokoh:'Ibu Lin',catatan:'Emosi kurang marah',status:'belum',oleh:'QC',at:stamp(t)},
+    {id:'r6',pid:'p3',dep:'Mixing',ep:58,waktu:'01:20',tokoh:'Chen Mo',catatan:'Audio terpotong di akhir',status:'belum',oleh:'Mixing',at:stamp(t)},
+    {id:'r7',pid:'p3',dep:'QC',ep:7,waktu:'00:41',tokoh:'Lin Yue',catatan:'Nama peran tertukar dengan Su Qing',status:'selesai',oleh:'QC',at:stamp(addDays(t,-1))}
+  ];
+  const chat={
+    p1:[{who:'PM',text:'Recording hari ini lanjut dari ep 53. Raka masuk jam 10, Nadia jam 13.',at:stamp(t)},{who:'Operator recording',text:'Beberapa kalimat sudah kupendekkan di booth. Riwayatnya ada di Recording Session.',ref:'Ep 12',at:stamp(t)},{who:'Lip-sync fitter',text:'Oke, kucek polanya buat proyek berikutnya.',at:stamp(t)}],
+    p2:[{who:'PM',text:'Target semua naskah final besok sore ya.',at:stamp(addDays(t,-1))},{who:'Translator & adaptor',text:'Ep 49 sampai 56 lagi jalan.',at:stamp(t)}],
+    p3:[{who:'QC',text:'Catatan redub ep 44 dan 52 sudah masuk.',at:stamp(t)},{who:'PM',text:'Noted, kujadwalkan Nadia dan Sekar besok pagi.',at:stamp(t)}]
+  };
+  const events=[
+    {at:stamp(addDays(t,-1)),text:'Proyek B: Ep 48 diunggah sebagai naskah final',pid:'p2'},
+    {at:stamp(t),text:'Proyek C: 60 dari 90 episode selesai mixing',pid:'p3'},
+    {at:stamp(t),text:'Proyek A: Ep 52 selesai direkam',pid:'p1'},
+    {at:stamp(t),text:'Catatan redub baru dari QC di Proyek C, Ep 52',pid:'p3'}
+  ];
+  const evaluasi={p3:{7:{S1:3,S2:0,B1:2,G1:1,T1:1,F1:0,U1:0,U2:2,U3:1},21:{S1:5,S2:1,B1:1,G1:0,T1:2,F1:1,U1:0,U2:0,U3:2},44:{S1:2,S2:0,B1:1,G1:1,T1:0,F1:0,U1:1,U2:1,U3:0}}};
+  return {v:2,role:'pm',pid:'p1',ep:{p1:12,p2:49,p3:21},rate:7,projects,karakter:kar,istilah:seedIstilah(),redub,chat,events,seen:events.length,evaluasi,
+    fee:{translator:200000,fitter:200000,scripting:0,operator:0,qc:0,mixing:0,finishing:0},
+    selLine:null};
+}
+const SOP=[
+ {k:'naskah',title:'Naskah',days:'Hari 1-3',steps:[
+  {id:'n1',who:'PM',text:'Buat proyek di Assign Project, unggah video dan SRT Mandarin, bagi episode.',m:'penerimaan'},
+  {id:'n2',who:'Translator & adaptor',text:'Sunting draf AI per baris: makna, gaya bahasa, dan panggilan antartokoh.',m:'naskah'},
+  {id:'n3',who:'Translator & adaptor',text:'Catat nama tokoh, cara bacanya, dan istilah baru di Glossarium.',m:'glosarium'},
+  {id:'n4',who:'Lip-sync fitter',text:'Cocokkan panjang kalimat dengan durasi dan gerak mulut. Penanda merah tidak dibiarkan tanpa alasan.',m:'naskah'},
+  {id:'n5',who:'Lip-sync fitter',text:'Jalankan cek nama dan istilah, lalu unggah naskah final.',m:'naskah'}]},
+ {k:'scripting',title:'Scripting',days:'Hari 3',steps:[
+  {id:'s1',who:'Scripting',text:'Tandai tokoh di setiap baris naskah final.',m:'scripting'},
+  {id:'s2',who:'Scripting',text:'Tentukan dubber per tokoh, lalu tandai episode selesai.',m:'scripting'}]},
+ {k:'recording',title:'Recording',days:'Hari 4-6',steps:[
+  {id:'r1',who:'PM',text:'Jadwalkan dubber per hari dan umumkan di Chat.',m:'obrolan'},
+  {id:'r2',who:'Operator recording',text:'Rekam per dubber. Tambah hitungan retake setiap kali baris diulang.',m:'recording'},
+  {id:'r3',who:'Operator recording',text:'Kalau kalimat diganti di booth, tulis kalimat penggantinya di kolom Keterangan. Naskah final tetap, riwayat tersimpan otomatis.',m:'recording'},
+  {id:'r4',who:'Operator recording',text:'Tandai episode selesai direkam.',m:'recording'}]},
+ {k:'mixing',title:'Mixing',days:'Hari 7-8',steps:[
+  {id:'m1',who:'Mixing',text:'Perbarui jumlah episode selesai mixing di Project Tracking.',m:'papan'},
+  {id:'m2',who:'Mixing',text:'Catat audio yang bermasalah di Redub Request.',m:'redub'}]},
+ {k:'cek',title:'Cek akhir dan subtitle',days:'Hari 9',steps:[
+  {id:'c1',who:'QC',text:'Tonton hasil akhir, catat temuan di Redub Request.',m:'redub'},
+  {id:'c2',who:'PM',text:'Hubungi dubber dan jadwalkan redub sampai semua catatan selesai.',m:'redub'},
+  {id:'c3',who:'Finishing & subtitle',text:'Ekspor SRT dari naskah terbaru, pasang subtitle di video high-res.',m:'finishing'},
+  {id:'c4',who:'PM',text:'Cek Project Insight, lalu kirim ke klien.',m:'insight'}]}
+];
+
+const JOURNEY={
+ translator:{dari:'PM mengunggah video dan SRT Mandarin',ke:'Lip-sync fitter',steps:[
+   ['Buka Script Adaptation, pilih episode yang masih berstatus Draf AI','naskah'],
+   ['Sunting draf AI baris per baris: makna, gaya bahasa, dan panggilan antartokoh','naskah'],
+   ['Isi kolom tokoh di tiap baris supaya jelas siapa yang bicara','naskah'],
+   ['Catat nama tokoh dan istilah baru di Glossarium','glosarium'],
+   ['Serahkan episode ke lip-sync fitter','naskah']]},
+ fitter:{dari:'Translator & adaptor',ke:'Tim scripting, lalu Recording Session',steps:[
+   ['Buka episode yang sudah diadaptasi, putar videonya','naskah'],
+   ['Cocokkan panjang kalimat dengan durasi dan gerak mulut','naskah'],
+   ['Perbaiki baris yang bertanda merah, atau catat alasannya','naskah'],
+   ['Jalankan cek nama dan istilah','naskah'],
+   ['Unggah sebagai naskah final. Setelah ini naskah terkunci','naskah']]},
+ pm:{dari:'Klien',ke:'Semua departemen',steps:[
+   ['Buat proyek, unggah video dan SRT Mandarin','penerimaan'],
+   ['Cek jadwal 9 hari dan tim yang dipasang','papan'],
+   ['Umumkan jadwal dubber di obrolan proyek','obrolan'],
+   ['Pantau progres tiap hari di Project Tracking','papan'],
+   ['Hubungi dubber untuk catatan redub yang masuk','redub'],
+   ['Cek insight proyek, lalu kirim ke klien','insight']]},
+ pimpinan:{dari:'Laporan PM',ke:'Keputusan studio',steps:[
+   ['Lihat posisi semua proyek dalam satu layar','papan'],
+   ['Lihat skor mutu naskah dan data pendukungnya','evaluasi'],
+   ['Lihat biaya tenaga kerja per proyek','insight']]},
+ scripting:{dari:'Lip-sync fitter',ke:'Operator recording',steps:[
+   ['Buka naskah final di modul Scripting','scripting'],
+   ['Pastikan tokoh di tiap baris sudah benar','scripting'],
+   ['Tentukan dubber untuk tiap tokoh','scripting'],
+   ['Tandai episode selesai scripting','scripting']]},
+ operator:{dari:'Tim scripting',ke:'Mixing dan finishing',steps:[
+   ['Buka episode yang sudah final dan selesai scripting','recording'],
+   ['Rekam per dubber, satu dubber selesai dulu baru pindah','recording'],
+   ['Tambah hitungan retake tiap kali baris diulang, pilih alasannya','recording'],
+   ['Kalau kalimat diganti, tulis penggantinya di kolom Keterangan. Naskah final tidak diubah','recording'],
+   ['Tandai episode selesai direkam','recording']]},
+ mixing:{dari:'Operator recording',ke:'QC dan finishing',steps:[
+   ['Perbarui jumlah episode yang selesai mixing','papan'],
+   ['Catat audio yang bermasalah di Redub Request','redub']]},
+ qc:{dari:'Mixing',ke:'PM',steps:[
+   ['Tonton hasil akhir episode','finishing'],
+   ['Catat temuan di Redub Request, sebutkan waktu dan tokohnya','redub']]},
+ finishing:{dari:'Mixing',ke:'Klien',steps:[
+   ['Cek naskah terbaru, termasuk baris yang diubah saat recording','finishing'],
+   ['Ekspor SRT dari naskah terbaru','finishing'],
+   ['Pasang subtitle di video high-res, lalu tandai terpasang','finishing'],
+   ['Catat sisa masalah di Redub Request','redub']]}
+};
+const URUT=[['Dibangun duluan','Script Adaptation dan Glossarium, untuk translator & adaptor dan lip-sync fitter. Bagian inilah yang paling menentukan mutu naskah.'],['Menyusul','Scripting, Recording Session, Finishing, Redub Request, dan Chat, supaya catatan retake dan redub ikut terkumpul.'],['Tahap 2','Client Portal, supaya klien bisa mengirim order langsung.']];
+
+/* ---------- permissions ---------- */
+const CAN={
+  naskahView:r=>['pm','pimpinan','translator','fitter'].includes(r),
+  naskahEdit:r=>['translator','fitter'].includes(r),
+  unlock:r=>r==='pm',
+  karakterEdit:r=>['pm','translator','fitter','scripting'].includes(r),
+  scriptingView:r=>['pm','pimpinan','scripting'].includes(r),
+  scriptingEdit:r=>r==='scripting',
+  recView:r=>['pm','pimpinan','operator'].includes(r),
+  recEdit:r=>r==='operator',
+  finView:r=>['pm','pimpinan','finishing','qc'].includes(r),
+  finEdit:r=>r==='finishing',
+  redubView:r=>['pm','pimpinan','qc','mixing','finishing','operator'].includes(r),
+  redubAdd:r=>['pm','qc','mixing','finishing'].includes(r),
+  redubStatus:r=>r==='pm',
+  newProject:r=>r==='pm',
+  mixingEdit:r=>['pm','mixing'].includes(r),
+  evalView:r=>['pm','pimpinan','translator','fitter'].includes(r),
+  evalEdit:r=>['pm','pimpinan'].includes(r),
+  cost:r=>['pm','pimpinan'].includes(r)
+};
+const MODULES=[
+  {k:'alur',label:'SOP Journey',view:()=>true},
+  {k:'papan',label:'Project Tracking',view:()=>true},
+  {k:'penerimaan',label:'Assign Project',view:CAN.newProject,why:'Hanya PM yang membuat proyek baru dan membagi episode.'},
+  {k:'naskah',label:'Script Adaptation',view:CAN.naskahView,why:'Script Adaptation tertutup untuk peran ini. Naskah dibaca dari versi final di ruang masing-masing.'},
+  {k:'glosarium',label:'Glossarium',view:()=>true},
+  {k:'sep'},
+  {k:'scripting',label:'Scripting',view:CAN.scriptingView,tag:'Menyusul',why:'Penandaan tokoh dan dubber dikerjakan tim scripting.'},
+  {k:'recording',label:'Recording Session',view:CAN.recView,tag:'Menyusul',why:'Recording Session dipegang operator. Naskah final otomatis masuk ke sini.'},
+  {k:'finishing',label:'Subtitle Finishing',view:CAN.finView,tag:'Menyusul',why:'Ruang ini untuk tim finishing dan QC.'},
+  {k:'redub',label:'Redub Request',view:CAN.redubView,tag:'Menyusul',why:'Catatan redub dikelola QC, mixing, finishing, dan PM.'},
+  {k:'obrolan',label:'Chat',view:()=>true,tag:'Menyusul'},
+  {k:'sep'},
+  {k:'evaluasi',label:'Script Quality Evaluation',view:CAN.evalView,tag:'Terpisah',why:'Penilaian naskah dibuka untuk PM, pimpinan, dan tim naskah.'},
+  {k:'insight',label:'Project Insight',view:()=>true},
+  {k:'sep'},
+  {k:'klien',label:'Client Portal',view:()=>true,stage2:true}
+];
+
+/* ---------- state ---------- */
+let S; const UI={tab:'coba',t2step:1,calc:{sk:14,dur:1.5,rate:7},module:'alur',toast:'',notif:false,confirm:null,play:null,epFilter:'semua',recDub:'',redubDep:'semua',redubStatus:'semua',redubPid:'',showSrt:false,aiSum:false,prefill:null,chatRef:'',evalEp:null,busy:'',formErr:''};
+/* v2: standar kelas melarang localStorage. Data hanya hidup di memori tab ini dan kembali ke data contoh saat halaman dibuka ulang. */
+function load(){return seed()}
+function save(){}
+const proj=id=>S.projects.find(p=>p.id===(id||S.pid))||S.projects[0];
+const curEp=p=>{p=p||proj(); const n=S.ep[p.id]||1; return p.eps.find(e=>e.no===n)||p.eps[0]};
+function setEp(p,no){S.ep[p.id]=no}
+function log(text,pid){S.events.push({at:stamp(),text,pid:pid||S.pid})}
+function toast(t){UI.toast=t; clearTimeout(toast.t); toast.t=setTimeout(()=>{UI.toast=''; paintToast()},2800); paintToast()}
+function paintToast(){let el=document.getElementById('toast'); if(!UI.toast){if(el) el.remove(); return} if(!el){el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el)} el.textContent=UI.toast}
+function pname(p){return 'Proyek '+String.fromCharCode(65+S.projects.indexOf(p))}
+
+/* ---------- metrics ---------- */
+function dayOf(p){return Math.floor((today0()-parseIso(p.start))/DAY)+1}
+/* teks posisi hari yang jujur: belum mulai, hari ke-x, atau sudah lewat batas */
+function dayText(p){const d=dayOf(p), st=parseIso(p.start);
+  if(d<1) return 'Belum mulai, mulai '+fmtD(st)+' ('+(1-d)+' hari lagi)';
+  if(d>9) return 'Lewat batas '+(d-9)+' hari, batasnya '+fmtD(addDays(st,8));
+  return 'Hari '+d+' dari 9: '+stageOfDay(d).label}
+function prog(p){const N=p.n||1; const c=f=>p.eps.filter(f).length;
+  return {naskah:c(e=>e.status==='final')/N,scripting:c(e=>e.scripted)/N,recording:c(e=>e.recorded)/N,mixing:clamp(p.mixingDone/N),cek:c(e=>e.subtitled)/N}}
+function milestone(p){const g=prog(p); return Math.round(100*(.25*g.naskah+.10*g.scripting+.30*g.recording+.20*g.mixing+.15*g.cek))}
+function status(p){const d=dayOf(p), g=prog(p);
+  if(g.cek>=1) return {k:'ok',t:'Selesai'};
+  if(d>9) return {k:'bad',t:'Lewat batas 9 hari'};
+  const exp={naskah:clamp((d-1)/3),recording:clamp((d-4)/3),mixing:clamp((d-7)/2),cek:clamp(d-9)};
+  for(const k of ['naskah','recording','mixing','cek']){ if(exp[k]-g[k]>0.15) return {k:'warn',t:'Perlu perhatian'} }
+  return {k:'ok',t:'Sesuai jadwal'}}
+function retakeStats(p){let total=0,lines=0,edited=0; const by={naskah:0,dubber:0,durasi:0,'':0};
+  p.eps.filter(e=>e.recorded||e.lines.some(l=>l.retake)).forEach(e=>e.lines.forEach(l=>{total+=l.retake; by[l.alasan||'']+=l.retake; if(l.ganti) edited++; lines++}));
+  const rec=p.eps.filter(e=>e.recorded).length; return {total,by,edited,rec,perEp:rec?total/rec:0}}
+const kataEp=e=>e.lines.reduce((a,l)=>a+String(l.text).trim().split(/\s+/).filter(Boolean).length,0);
+function skorEp(p,no){const ev=(S.evaluasi[p.id]||{})[no]; const e=p.eps.find(x=>x.no===+no); if(!ev||!e) return null;
+  const err=KODE.reduce((a,k)=>a+(+ev[k[0]]||0),0), w=kataEp(e)||1;
+  return {no:+no,err,w,skor:Math.max(0,100-err/w*100)}}
+function skorProj(p){const m=S.evaluasi[p.id]||{}; const rs=Object.keys(m).map(n=>skorEp(p,n)).filter(Boolean).sort((a,b)=>a.no-b.no);
+  if(!rs.length) return null; const err=rs.reduce((a,x)=>a+x.err,0), w=rs.reduce((a,x)=>a+x.w,0);
+  return {rows:rs,n:rs.length,err,w,skor:Math.max(0,100-err/w*100)}}
+function cekNama(ep){const out=[];
+  S.karakter.forEach(k=>String(k.varian||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(v=>{
+    const re=new RegExp('(^|[^A-Za-z])'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i');
+    ep.lines.forEach(l=>{ if(re.test(l.text)) out.push({line:l,salah:v,benar:k.nama,jenis:'Nama'}) })}));
+  S.istilah.forEach(t=>String(t.hindari||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(v=>{
+    const re=new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+    ep.lines.forEach(l=>{ if(re.test(l.text)) out.push({line:l,salah:v,benar:t.pakai,jenis:'Istilah'}) })}));
+  return out}
+
+/* ---------- small renderers ---------- */
+function projPicker(opts){opts=opts||{}; return `<label class="f" style="max-width:320px">Proyek<select id="pick-proj" data-chg="proj">${opts.all?`<option value="">Semua proyek</option>`:''}${S.projects.map(p=>`<option value="${p.id}" ${(opts.all?UI.redubPid:S.pid)===p.id?'selected':''}>${esc(pname(p))} · ${esc(p.judul)}</option>`).join('')}</select></label>`}
+function dayBlocks(p){const d=dayOf(p); let h='';
+  for(let i=1;i<=9;i++){const st=stageOfDay(i); h+=`<span class="d-${st.k} ${i>d?'future':''} ${i===d?'today':''}" title="Hari ${i}: ${st.label}">${i}</span>`}
+  return `<div class="days" aria-label="Jadwal 9 hari, sekarang hari ${d}">${h}</div>`}
+function legend(){return `<div class="legend"><span><i style="background:var(--accent)"></i>Naskah</span><span><i style="background:var(--teal)"></i>Recording</span><span><i style="background:#8fb3ae"></i>Mixing</span><span><i style="background:#c9c7c2"></i>Cek akhir</span><span><i style="outline:2px solid var(--fg);background:transparent"></i>Hari ini</span></div>`}
+function epChip(e){return e.status==='final'?'<span class="chip ok">Final</span>':e.status==='kerja'?'<span class="chip warn">Dikerjakan</span>':'<span class="chip">Draf AI</span>'}
+function readOnlyNote(txt){return `<div class="note">Mode lihat saja untuk peran ${esc(roleLabel(S.role))}. ${esc(txt||'')}</div>`}
+/* ---------- views ---------- */
+function vPapan(){const p=proj(); const ps=S.projects;
+  return `<div class="vh"><div><h1>Project Tracking</h1><p class="sub">${ps.length} proyek berjalan · hari ini ${fmtD(today0())}. Pilih kartu untuk melihat rinciannya.</p></div>${CAN.newProject(S.role)?`<button class="btn primary" data-act="go" data-m="penerimaan">+ Proyek baru</button>`:''}</div>
+  <div class="stack">${legend()}
+  <p class="small muted">Rincian progres per tahap dan tanggalnya ada di tabel bawah, setelah kartu dipilih.</p>
+  <div class="cards">${ps.map(q=>{const g=prog(q), s=status(q), d=dayOf(q);
+    return `<button class="card pcard" data-act="selproj" data-id="${q.id}" aria-pressed="${q.id===p.id}">
+      <div class="row" style="justify-content:space-between; width:100%"><span class="small muted">${esc(pname(q))}</span><span class="chip ${s.k}">${s.t}</span></div>
+      <div><h2>${esc(q.judul)}</h2><p class="small muted num">${q.n} episode · ${q.menit} menit · ${esc(dayText(q))}</p></div>
+      ${dayBlocks(q)}
+      <div class="row small muted" style="justify-content:space-between; width:100%"><span>Naskah final ${Math.round(g.naskah*q.n)}/${q.n}</span><span class="chip gold num">${milestone(q)}%</span></div>
+    </button>`}).join('')}</div>
+  ${detailProject(p)}</div>`}
+function detailProject(p){const g=prog(p), st=parseIso(p.start), d=dayOf(p);
+  const rows=STAGES.map(s=>{const v=s.k==='cek'?g.cek:g[s.k]; const dates=fmtD(addDays(st,s.from-1))+(s.to>s.from?' sampai '+fmtD(addDays(st,s.to-1)):'');
+    return `<tr><td><b>${s.label}</b><div class="small muted">Hari ${s.from}${s.to>s.from?'-'+s.to:''} · ${dates}</div></td><td style="min-width:180px"><div class="bar"><i style="width:${Math.round(v*100)}%"></i></div></td><td class="num">${Math.round(v*p.n)}/${p.n}</td><td>${s.k==='naskah'?`<button class="btn sm" data-act="go" data-m="naskah">Script Adaptation</button>`:s.k==='recording'?`<button class="btn sm" data-act="go" data-m="recording">Recording Session</button>`:s.k==='mixing'?(CAN.mixingEdit(S.role)?`<div class="row"><input type="number" id="mix-n" min="0" max="${p.n}" value="${p.mixingDone}" style="width:84px" data-chg="mixing" aria-label="Episode selesai mixing"><span class="small muted">ep selesai</span></div>`:`<span class="small muted">Status diisi tim mixing</span>`):`<button class="btn sm" data-act="go" data-m="finishing">Finishing</button>`}</td></tr>`}).join('');
+  return `<div class="card stack"><div class="row" style="justify-content:space-between"><div><h2>${esc(pname(p))} · ${esc(p.judul)}</h2><p class="small muted">Mulai ${fmtD(st)}, batas kirim ${fmtD(addDays(st,8))}. ${esc(dayText(p))}.</p></div><span class="chip gold num">Milestone ${milestone(p)}%</span></div>
+    <div class="tblwrap"><table class="t"><thead><tr><th>Tahap</th><th>Progres</th><th>Episode</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small muted">Rumus milestone: 25% naskah final + 10% scripting + 30% recording + 20% mixing + 15% subtitle. Status "Perlu perhatian" muncul bila satu tahap tertinggal lebih dari 15% dari jadwal hari ini.</p>
+    <div class="row small muted">Tim: ${Object.entries(p.team).map(([k,v])=>`<span class="chip">${esc(roleLabel(k))}: ${esc(v)}</span>`).join(' ')}</div></div>`}
+
+function vPenerimaan(){const f=UI.form||(UI.form={judul:'',n:60,menit:90,start:iso(today0()),translator:'Rani',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga',video:'',srt:''});
+  const st=parseIso(f.start||iso(today0()));
+  return `<div class="vh"><div><h1>Assign Project</h1><p class="sub">PM membuat proyek. Jadwal 9 hari dan pembagian episode dibuat otomatis.</p></div></div>
+  <div class="split"><form class="card stack" id="form-proj" data-submit="newproj" novalidate>
+    <div class="grid-form">
+      <label class="f" style="grid-column:1/-1">Judul proyek<input type="text" id="np-judul" data-form="judul" value="${esc(f.judul)}" placeholder="Contoh: Cinta di Ujung Kontrak" required></label>
+      <label class="f">Jumlah episode<input type="number" id="np-n" data-form="n" min="1" max="200" value="${f.n}"></label>
+      <label class="f">Total durasi (menit)<input type="number" id="np-menit" data-form="menit" min="1" value="${f.menit}"></label>
+      <label class="f">Tanggal mulai<input type="date" id="np-start" data-form="start" value="${f.start}"></label>
+    </div>
+    <h3>Tim</h3>
+    <div class="grid-form">${['translator','fitter','scripting','operator'].map(k=>`<label class="f">${esc(roleLabel(k))}<select id="np-${k}" data-form="${k}">${STAFF[k].map(s=>`<option ${f[k]===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`).join('')}</div>
+    <h3>File dari klien</h3>
+    <div class="grid-form">
+      <label class="f">Video Mandarin<input type="file" id="np-video" data-file="video"></label>
+      <label class="f">SRT Mandarin<input type="file" id="np-srt" data-file="srt" accept=".srt,.zip,.txt"></label>
+    </div>
+    <p class="small muted">Di prototipe ini file tidak diunggah ke mana pun. Isi baris contoh dibuat otomatis.</p>
+    ${UI.formErr?`<div class="errbox" role="alert"><b>Proyek belum bisa dibuat.</b> ${esc(UI.formErr)}</div>`:''}
+    <div class="row"><button class="btn primary" type="submit" ${UI.busy==='newproj'?'disabled':''}>${UI.busy==='newproj'?'<span class="loading"><i></i>Menyusun jadwal 9 hari…</span>':'Buat proyek'}</button></div>
+  </form>
+  <div class="card stack"><h3>Pratinjau jadwal</h3>
+    ${STAGES.map(s=>`<div class="row" style="justify-content:space-between"><span><b>${s.label}</b> <span class="muted small">hari ${s.from}${s.to>s.from?'-'+s.to:''}</span></span><span class="num">${fmtD(addDays(st,s.from-1))}${s.to>s.from?' sampai '+fmtD(addDays(st,s.to-1)):''}</span></div>`).join('')}
+    <div class="note">Batas kirim: <b>${fmtD(addDays(st,8))}</b>. Episode dibagi ke ${esc(f.translator)} (translator & adaptor) lalu ${esc(f.fitter)} (lip-sync fitter).</div>
+  </div></div>`}
+
+function vNaskah(){const p=proj(), e=curEp(p), edit=CAN.naskahEdit(S.role)&&e.status!=='final';
+  const fl=UI.epFilter; const eps=p.eps.filter(x=>fl==='semua'||(fl==='belum'?x.status!=='final':x.status==='final'));
+  const reds=e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length;
+  const dubOf={}; S.karakter.forEach(k=>dubOf[k.nama]=k.dubber);
+  return `<div class="vh"><div><h1>Script Adaptation</h1><p class="sub">Translator & adaptor dan lip-sync fitter bekerja di sini. Tim recording tidak bisa membuka ruang ini.</p></div>${projPicker()}</div>
+  ${CAN.naskahEdit(S.role)?'':readOnlyNote('Yang bisa menyunting: Translator & adaptor dan Lip-sync fitter.')}
+  <div class="split l" style="margin-top:14px">
+    <div class="card stack" style="padding:12px"><div class="seg tight" role="group" aria-label="Saring episode">${[['semua','Semua'],['belum','Belum'],['final','Final']].map(([k,l])=>`<button type="button" data-act="epfilter" data-k="${k}" aria-pressed="${fl===k}">${l}</button>`).join('')}</div>
+      <div class="eplist" id="eplist">${eps.map(x=>`<button data-act="selep" data-no="${x.no}" aria-current="${x.no===e.no}" id="epbtn-${x.no}"><span class="num">Ep ${x.no}</span><span id="epchip-${x.no}">${epChip(x)}</span></button>`).join('')||`<div class="empty" style="padding:14px">Tidak ada episode ${fl==='final'?'yang sudah final':'yang belum final'} di proyek ini.<div style="margin-top:8px"><button class="btn sm" data-act="resetfilter">Tampilkan semua</button></div></div>`}</div></div>
+    <div class="work">
+      <div class="videocol">
+        <div class="video" aria-label="Video asli Ep ${e.no}"><button class="pl" data-act="play" aria-label="${UI.play?'Jeda':'Putar'} video">${UI.play?'❚❚':'▶'}</button><span class="tc" id="vtc">${tc(UI.play?UI.play.t:0)}</span><div class="sub" id="vsub"></div><div class="prog" id="vprog" style="width:0"></div></div>
+        <div class="stack" style="gap:8px">
+          <label class="f">Acuan kecepatan<select id="rate" data-chg="rate">${[6,7,8].map(r=>`<option value="${r}" ${S.rate===r?'selected':''}>${r} sk/detik</option>`).join('')}</select></label>
+          <div class="small muted stack" style="gap:6px"><p>Putar video untuk menyorot baris yang sedang berjalan. Videonya tetap di sini saat naskah discroll.</p>
+          <div class="row" style="gap:4px"><span class="chip bad">Panjang</span><span class="chip warn">Mepet</span><span class="chip ok">Pas</span><span class="chip warn">Pendek</span></div>
+          <p><b style="color:var(--fg)">Penanda durasi</b> membandingkan jumlah suku kata dengan durasi baris asli. Hasilnya perkiraan, keputusan tetap di orangnya.</p></div>
+        </div>
+      </div>
+      <div class="stack" style="min-width:0">
+        <div class="card row" style="justify-content:space-between; padding:12px 16px"><div><h2>Ep ${e.no} · ${esc(p.judul)}</h2><p class="small muted">${e.status==='final'?`Naskah final, terkunci. Diunggah ${esc(e.finalBy)} · ${esc(e.finalAt)}`:'Draf AI sudah terisi. Sunting kolom Naskah Indonesia.'}</p></div>${redChipHtml(e)}</div>
+        <div class="tblwrap"><table class="t"><thead><tr><th>#</th><th>Waktu</th><th>Mandarin</th><th style="min-width:130px">Tokoh &amp; dubber</th><th style="min-width:250px">Naskah Indonesia</th></tr></thead><tbody>
+        ${e.lines.map(l=>{const pn=penanda(l,S.rate); return `<tr id="row-${l.id}"><td class="num">${l.n}</td><td class="num small">${tc(l.start)}<div class="muted">${(l.end-l.start).toFixed(1).replace('.',',')} dtk</div></td>
+          <td style="min-width:120px"><div class="zh">${esc(l.zh)}</div><div class="ai">Draf AI: ${esc(l.ai)}${edit&&l.text!==l.ai?` <button class="btn sm ghost" data-act="useai" data-id="${l.id}">Pakai draf</button>`:''}</div></td>
+          <td>${edit?`<select id="tk-${l.id}" data-chg="tokoh" data-id="${l.id}" aria-label="Tokoh baris ${l.n}"><option value="">Pilih tokoh</option>${S.karakter.map(k=>`<option ${l.tokoh===k.nama?'selected':''}>${esc(k.nama)}</option>`).join('')}</select>`:`<b>${esc(l.tokoh)||'<span class="muted">belum diisi</span>'}</b>`}
+            <div class="small muted" id="dub-${l.id}">${l.dubber?'Dubber: '+esc(l.dubber):(l.tokoh?'Dubber belum diisi':'')}</div></td>
+          <td>${edit?`<textarea class="lineedit" id="tx-${l.id}" data-in="line" data-id="${l.id}" aria-label="Naskah baris ${l.n}">${esc(l.text)}</textarea>`:`<span>${esc(l.text)}</span>`}
+            <div id="pen-${l.id}">${penHtml(pn)}</div></td></tr>`}).join('')}
+        </tbody></table></div>
+        <p class="small muted">Tokoh diisi di sini supaya adaptor tahu siapa yang bicara. Dubber ikut dari Glossarium, dan dipastikan lagi di Scripting.</p>
+        <div class="split">
+          <div class="card stack" id="cekpanel">${cekPanelHtml(e,edit)}</div>
+          <div class="card stack" id="finalbox">${finalBox(p,e,reds)}</div>
+        </div>
+      </div>
+    </div></div>`}
+function penHtml(pn){return `<div class="pen"><span class="chip ${pn.cls}">${pn.lab}${pn.k==='kosong'||pn.k==='mandarin'?'':` · <span class="meta">${pn.s} sk / ${pn.dur.toFixed(1).replace('.',',')} dtk</span>`}</span>${pn.manual?'<span class="chip warn" title="Ada angka atau singkatan. Jumlah suku kata hanya perkiraan.">cek manual: angka/singkatan</span>':''}</div>`}
+function redChipHtml(e){const reds=e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length, bl=blockers(e).length;
+  return `<span class="chip ${reds||bl?'bad':'ok'} num" id="redchip">${bl?bl+' baris kosong/belum diterjemahkan':''}${bl&&reds?' · ':''}${reds?reds+' baris merah':''}${!reds&&!bl?'Tidak ada penanda merah':''}</span>`}
+function cekPanelHtml(e,edit){const w=cekNama(e);
+  return `<div class="row" style="justify-content:space-between"><h3>Cek nama & istilah</h3><span class="chip ${w.length?'warn':'ok'}">${w.length?w.length+' temuan':'Aman'}</span></div>
+  ${w.length?`<div>${w.map((x,i)=>`<div class="warnitem"><span>Baris ${x.line.n}: <b>“${esc(x.salah)}”</b> → ${esc(x.benar)} <span class="muted small">(${x.jenis})</span></span>${edit?`<button class="btn sm" data-act="fixname" data-i="${i}">Perbaiki</button>`:''}</div>`).join('')}</div>`:'<p class="small muted">Semua nama dan istilah sesuai daftar Karakter & istilah.</p>'}`}
+function finalBox(p,e,reds){
+  if(e.status==='final') return `<h3>Naskah final</h3><p class="small">Terkunci dan sudah tampil di Recording Session.</p>${CAN.unlock(S.role)?`<button class="btn" data-act="unlock">Buka kunci untuk revisi</button>`:'<p class="small muted">Hanya PM yang bisa membuka kunci.</p>'}`;
+  if(!CAN.naskahEdit(S.role)) return `<h3>Naskah final</h3><p class="small muted">Episode ini belum diunggah sebagai naskah final.</p>`;
+  const bl=blockers(e);
+  if(bl.length) return `<h3>Naskah final</h3><div class="errbox" role="alert"><b>Belum bisa dikunci.</b> Baris ${bl.map(l=>l.n).join(', ')} masih kosong, hanya berisi simbol, atau masih huruf Mandarin. Isi dulu dengan kalimat Indonesia supaya tidak ada subtitle kosong di akhir.</div><button class="btn gold" disabled>Unggah sebagai naskah final</button>`;
+  if(UI.confirm==='final') return `<div class="confirm"><b>Unggah Ep ${e.no} sebagai naskah final?</b><span class="small">${reds?`Masih ada ${reds} baris bertanda merah. `:''}Setelah diunggah, naskah dikunci dan langsung masuk ke Recording Session.</span><div class="row"><button class="btn primary" data-act="dofinal">Ya, unggah dan kunci</button><button class="btn" data-act="cancel">Batal</button></div></div>`;
+  return `<h3>Naskah final</h3><p class="small muted">${reds?`${reds} baris masih bertanda merah.`:'Tidak ada penanda merah.'}</p><button class="btn gold" data-act="askfinal">Unggah sebagai naskah final</button>`}
+
+function vGlossarium(){const ed=CAN.karakterEdit(S.role);
+  return `<div class="vh"><div><h1>Glossarium</h1><p class="sub">Satu acuan untuk semua episode: nama tokoh, cara bacanya, dan istilah. Cek nama di Script Adaptation memakai daftar ini.</p></div></div>
+  ${ed?'':readOnlyNote('Yang bisa mengubah: PM, translator & adaptor, lip-sync fitter, scripting.')}
+  <div class="stack" style="margin-top:14px">
+  <div class="card stack"><div class="row" style="justify-content:space-between"><h2>Cara baca nama Mandarin</h2><span class="chip">Acuan tetap</span></div>
+    <p class="small muted">Dipakai dubber dan operator saat membaca nama tokoh. Huruf di kiri dibaca jadi huruf di kanan.</p>
+    <div class="rules">${BACA.map(([a,b,c])=>`<div class="rule"><div class="k">${esc(a)} &rarr; ${esc(b)}</div><div class="small muted">${esc(c)}</div></div>`).join('')}</div></div>
+  <div class="card stack"><h2>Tokoh</h2><div class="tblwrap"><table class="t"><thead><tr><th>Nama dipakai</th><th>Cara baca</th><th>Keterangan</th><th>Screenshot karakter</th><th>Penulisan yang salah</th><th>Dubber utama</th>${ed?'<th></th>':''}</tr></thead><tbody>
+    ${S.karakter.map(k=>`<tr><td><b>${esc(k.nama)}</b></td>
+      <td>${ed?`<input type="text" id="bc-${k.id}" data-chg="baca" data-id="${k.id}" value="${esc(k.baca||'')}" placeholder="cara baca" style="min-width:110px">`:(esc(k.baca)||'<span class="muted">-</span>')}</td>
+      <td>${esc(k.ket)}</td>
+      <td><div class="glosss">${k.ss?`<figure class="ssfig">${k.ssUrl?`<img src="${k.ssUrl}" alt="Screenshot ${esc(k.nama)}">`:`<div class="ssph" aria-hidden="true">${esc(k.nama.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`}<figcaption><b>${esc(k.ss)}</b>${k.ssUrl?'':'<span class="muted"> · contoh</span>'}${ed?`<button class="btn sm ghost" data-act="delss" data-id="${k.id}" aria-label="Hapus screenshot ${esc(k.nama)}">×</button>`:''}</figcaption></figure>`:'<span class="small muted">Belum ada</span>'}
+        ${ed?`<label class="upl">${k.ss?'Ganti gambar':'+ Unggah gambar'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-ss="${k.id}" aria-label="Unggah screenshot ${esc(k.nama)}"></label>`:''}</div></td>
+      <td class="muted">${esc(k.varian)||'-'}</td><td>${esc(k.dubber)||'-'}</td>${ed?`<td><button class="btn sm ghost" data-act="delkar" data-id="${k.id}">Hapus</button></td>`:''}</tr>`).join('')}
+  </tbody></table></div>
+  <p class="small muted">Screenshot dari video dipakai supaya semua orang tahu tokoh mana yang dimaksud (misalnya wajah Chen Mo). Format JPG, PNG, atau WEBP, maks. 5 MB. Gambar hanya tampil di layar ini dan hilang saat halaman ditutup. Kotak berinisial adalah contoh tanpa gambar asli.</p>
+  ${ed?`<form class="grid-form" data-submit="addkar"><label class="f">Nama<input type="text" id="k-nama" required></label><label class="f">Cara baca<input type="text" id="k-baca" placeholder="Contoh: Cen Mo"></label><label class="f">Keterangan<input type="text" id="k-ket"></label><label class="f">Penulisan salah (pisah koma)<input type="text" id="k-var"></label><label class="f">Dubber utama<input type="text" id="k-dub"></label><div class="row" style="align-items:flex-end"><button class="btn primary" type="submit">Tambah tokoh</button></div></form>`:''}</div>
+  <div class="card stack"><h2>Istilah</h2><div class="tblwrap"><table class="t"><thead><tr><th>Asal</th><th>Dipakai</th><th>Hindari</th>${ed?'<th></th>':''}</tr></thead><tbody>
+    ${S.istilah.map(t=>`<tr><td class="zh">${esc(t.asal)}</td><td><b>${esc(t.pakai)}</b></td><td class="muted">${esc(t.hindari)||'-'}</td>${ed?`<td><button class="btn sm ghost" data-act="delist" data-id="${t.id}">Hapus</button></td>`:''}</tr>`).join('')}
+  </tbody></table></div>
+  ${ed?`<form class="grid-form" data-submit="addist"><label class="f">Asal (Mandarin)<input type="text" id="i-asal" required></label><label class="f">Dipakai<input type="text" id="i-pakai" required></label><label class="f">Hindari (pisah koma)<input type="text" id="i-hindari"></label><div class="row" style="align-items:flex-end"><button class="btn primary" type="submit">Tambah istilah</button></div></form>`:''}</div></div>`}
+
+function finalEps(p){return p.eps.filter(e=>e.status==='final')}
+function epSelect(list,cur,mark){return `<label class="f" style="max-width:220px">Episode<select id="pick-ep" data-chg="ep">${list.map(e=>`<option value="${e.no}" ${e.no===cur.no?'selected':''}>Ep ${e.no}${mark?mark(e):''}</option>`).join('')}</select></label>`}
+function vScripting(){const p=proj(); const list=finalEps(p); const ed=CAN.scriptingEdit(S.role);
+  if(!list.length) return `<div class="vh"><h1>Scripting</h1>${projPicker()}</div><div class="empty">Belum ada naskah final di proyek ini.</div>`;
+  let e=curEp(p); if(e.status!=='final'){e=list[0]; setEp(p,e.no)}
+  const empty=e.lines.filter(l=>!l.tokoh||!l.dubber).length;
+  return `<div class="vh"><div><h1>Scripting</h1><p class="sub">Menandai tokoh di tiap baris dan menentukan dubber-nya. Hanya naskah final yang muncul di sini.</p></div><div class="row">${projPicker()}${epSelect(list,e,x=>x.scripted?' ✓':'')}</div></div>
+  ${ed?'':readOnlyNote('Yang bisa mengisi: tim scripting.')}
+  <div class="tblwrap" style="margin-top:14px"><table class="t"><thead><tr><th>#</th><th>Naskah final</th><th>Tokoh</th><th>Dubber</th></tr></thead><tbody>
+  ${e.lines.map(l=>`<tr><td class="num">${l.n}</td><td>${esc(l.text)}</td>
+    <td>${ed?`<select id="tk-${l.id}" data-chg="tokoh" data-id="${l.id}"><option value="">Pilih tokoh</option>${S.karakter.map(k=>`<option ${l.tokoh===k.nama?'selected':''}>${esc(k.nama)}</option>`).join('')}</select>`:esc(l.tokoh)||'<span class="muted">-</span>'}</td>
+    <td>${ed?`<input type="text" id="db-${l.id}" data-chg="dubber" data-id="${l.id}" value="${esc(l.dubber)}" placeholder="Nama dubber">`:esc(l.dubber)||'<span class="muted">-</span>'}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="row" style="margin-top:12px; justify-content:space-between"><span class="small muted">${e.scripted?'Episode ini sudah selesai scripting.':empty?`${empty} baris belum lengkap.`:'Semua baris lengkap.'}</span>
+  ${ed?`<div class="row"><button class="btn" data-act="autodub">Isi dubber dari daftar karakter</button><button class="btn primary" data-act="scriptdone" ${empty?'disabled':''}>Tandai selesai scripting</button></div>`:''}</div>`}
+
+function vRecording(){const p=proj(); const list=p.eps.filter(e=>e.status==='final'&&e.scripted); const ed=CAN.recEdit(S.role);
+  if(!list.length) return `<div class="vh"><h1>Recording Session</h1>${projPicker()}</div><div class="empty">Belum ada episode yang final dan selesai scripting.</div>`;
+  let e=curEp(p); if(!(e.status==='final'&&e.scripted)){e=list[0]; setEp(p,e.no)}
+  const dubs=[...new Set(e.lines.map(l=>l.dubber).filter(Boolean))];
+  const lines=e.lines.filter(l=>!UI.recDub||l.dubber===UI.recDub);
+  let sel=e.lines.find(l=>l.id===S.selLine); if(!sel){sel=lines[0]; S.selLine=sel&&sel.id}
+  const tot=e.lines.reduce((a,l)=>a+l.retake,0);
+  return `<div class="vh"><div><h1>Recording Session</h1><p class="sub">Naskah final tampil apa adanya dan tidak berubah. Kalau kalimat diganti di booth, operator menulisnya di kolom Keterangan.</p></div><div class="row">${projPicker()}${epSelect(list,e,x=>x.recorded?' ✓':'')}</div></div>
+  ${ed?'':readOnlyNote('Yang bisa mengisi: operator recording.')}
+  <div class="row" style="margin:14px 0 10px"><span class="small muted">Dubber:</span><div class="seg" role="group" aria-label="Saring dubber"><button type="button" data-act="recdub" data-k="" aria-pressed="${!UI.recDub}">Semua</button>${dubs.map(d=>`<button type="button" data-act="recdub" data-k="${esc(d)}" aria-pressed="${UI.recDub===d}">${esc(d)}</button>`).join('')}</div><span class="chip num">Retake ep ini: ${tot}</span>${e.recorded?'<span class="chip ok">Selesai direkam</span>':''}</div>
+  <div class="split">
+    <div class="tblwrap"><table class="t"><thead><tr><th>#</th><th>Tokoh</th><th>Dubber</th><th style="min-width:160px">Naskah final</th><th style="min-width:160px">Keterangan: diganti jadi</th><th>Retake</th></tr></thead><tbody>
+    ${lines.map(l=>`<tr class="click ${sel&&l.id===sel.id?'sel':''}" data-act="selline" data-id="${l.id}"><td class="num">${l.n}</td><td>${esc(l.tokoh)}</td><td>${esc(l.dubber)}</td><td>${esc(l.text)}</td><td>${l.ganti?`<b>${esc(l.ganti)}</b>`:'<span class="muted">-</span>'}</td><td class="num"><b>${l.retake}</b>${l.alasan?`<div class="small muted">${esc(alasanLabel(l.alasan))}</div>`:''}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${sel?lineDetail(e,sel,ed):'<div class="empty">Pilih baris.</div>'}
+  </div>
+  <div class="row" style="margin-top:14px; justify-content:space-between"><span class="small muted">${ed?'Pintasan: tekan <kbd>R</kbd> untuk menambah retake di baris terpilih, <kbd>↓</kbd> <kbd>↑</kbd> untuk pindah baris.':''}</span>
+  ${ed?(e.recorded?`<button class="btn" data-act="unrec">Batalkan tanda selesai</button>`:`<button class="btn primary" data-act="recdone">Tandai Ep ${e.no} selesai direkam</button>`):''}</div>`}
+function lineDetail(e,l,ed){
+  return `<div class="card stack" id="linedetail"><div class="row" style="justify-content:space-between"><span class="small muted">Ep ${e.no} · baris ${l.n} · ${tc(l.start)}</span><span class="chip">${esc(l.tokoh)} · ${esc(l.dubber)}</span></div>
+  <div><span class="who">Naskah final</span><p class="booth">${esc(l.text)}</p></div>
+  ${l.ganti?`<div class="note" style="color:var(--fg)"><span class="who">Keterangan: diganti jadi</span><div style="font-size:16px; font-weight:600; margin-top:2px">${esc(l.ganti)}</div></div>`:''}
+  <div><h3 style="margin-bottom:6px">Hitung retake</h3><div class="counter"><button data-act="ret" data-d="-1" ${ed?'':'disabled'} aria-label="Kurangi retake">−</button><span class="n num" aria-live="polite">${l.retake}</span><button class="plus" data-act="ret" data-d="1" ${ed?'':'disabled'} aria-label="Tambah retake">+</button></div></div>
+  <div><h3 style="margin-bottom:6px">Alasan <span class="muted small">(tidak wajib)</span></h3><div class="reason" role="group" aria-label="Alasan retake">${ALASAN.map(([k,lab])=>`<button type="button" data-act="alasan" data-k="${k}" aria-pressed="${l.alasan===k}" ${ed?'':'disabled'}>${lab}</button>`).join('')}</div><p class="small muted" style="margin-top:6px">Tidak dipilih berarti tidak dapat ditentukan.</p></div>
+  ${ed?`<div class="stack" style="gap:6px"><h3>Keterangan: diganti jadi</h3><p class="small muted">Tulis kalimat yang benar-benar diucapkan dubber. Naskah final tidak ikut berubah.</p><textarea id="recedit" rows="2" aria-label="Kalimat pengganti" placeholder="Contoh: ${esc(l.text)}">${esc(l.ganti||'')}</textarea><div class="row"><button class="btn primary" data-act="recsave">Simpan keterangan</button>${l.ganti?'<button class="btn" data-act="recclear">Hapus keterangan</button>':''}<span class="small muted">Baris otomatis ditandai masalah naskah.</span></div></div>`:''}
+  ${l.hist.length?`<div class="hist"><b>Riwayat edit</b>${l.hist.map(h=>`<div><div class="strike">${esc(h.dari)}</div><div>${esc(h.ke)}</div><div class="small muted">${esc(h.oleh)} · ${esc(h.at)}</div></div>`).join('')}</div>`:''}
+  </div>`}
+
+function vFinishing(){const p=proj(); const list=p.eps.filter(e=>e.recorded); const ed=CAN.finEdit(S.role);
+  if(!list.length) return `<div class="vh"><h1>Subtitle Finishing</h1>${projPicker()}</div><div class="empty">Belum ada episode yang selesai direkam di proyek ini.</div>`;
+  let e=curEp(p); if(!e.recorded){e=list[0]; setEp(p,e.no)}
+  const changed=e.lines.filter(l=>l.ganti).length;
+  return `<div class="vh"><div><h1>Subtitle Finishing</h1><p class="sub">Subtitle memakai kalimat yang diucapkan: keterangan dari recording kalau ada, kalau tidak naskah final. Ekspor SRT untuk video high-res.</p></div><div class="row">${projPicker()}${epSelect(list,e,x=>x.subtitled?' ✓':'')}</div></div>
+  ${ed?'':readOnlyNote('Yang bisa menandai subtitle: tim finishing.')}
+  <div class="row" style="margin:14px 0 10px">${changed?`<span class="chip warn">${changed} baris diganti di recording</span>`:'<span class="chip ok">Tidak ada perubahan dari recording</span>'}${e.subtitled?'<span class="chip ok">Subtitle terpasang</span>':''}</div>
+  <div class="split"><div class="tblwrap"><table class="t"><thead><tr><th>#</th><th>Waktu</th><th>Naskah final</th><th>Dipakai di subtitle</th></tr></thead><tbody>
+    ${e.lines.map(l=>`<tr><td class="num">${l.n}</td><td class="num small">${tc(l.start)} → ${tc(l.end)}</td><td class="${l.ganti?'strike':''}">${esc(l.text)}</td><td>${esc(spoken(l))}${l.ganti?' <span class="chip warn">diganti di recording</span>':''}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="card stack"><h3>Subtitle</h3>
+    <div class="row"><button class="btn" data-act="srt">${UI.showSrt?'Tutup SRT':'Lihat SRT'}</button><button class="btn" data-act="copysrt">Salin SRT</button></div>
+    ${UI.showSrt?`<pre class="srt" id="srttext">${esc(makeSrt(e))}</pre>`:''}
+    ${ed?(e.subtitled?`<button class="btn" data-act="unsub">Batalkan tanda terpasang</button>`:`<button class="btn primary" data-act="subdone">Tandai subtitle terpasang</button>`):''}
+    <button class="btn ghost" data-act="toredub">+ Catatan redub untuk Ep ${e.no}</button>
+  </div></div>`}
+/* Subtitle mengikuti kalimat yang benar-benar diucapkan: keterangan recording bila ada, kalau tidak naskah final. */
+const spoken=l=>(l.ganti&&String(l.ganti).trim())?l.ganti:l.text;
+function makeSrt(e){return e.lines.map((l,i)=>`${i+1}\n${srtTime(l.start)} --> ${srtTime(l.end)}\n${spoken(l)}\n`).join('\n')}
+
+function vRedub(){const add=CAN.redubAdd(S.role), canSt=CAN.redubStatus(S.role);
+  const rows=S.redub.filter(r=>(!UI.redubPid||r.pid===UI.redubPid)&&(UI.redubDep==='semua'||r.dep===UI.redubDep)&&(UI.redubStatus==='semua'||r.status===UI.redubStatus));
+  const base=S.redub.filter(r=>!UI.redubPid||r.pid===UI.redubPid);
+  const cnt=d=>base.filter(r=>d==='semua'||r.dep===d).length;
+  const pf=UI.prefill||{}; const myDep=S.role==='qc'?'QC':S.role==='mixing'?'Mixing':S.role==='finishing'?'Finishing':'';
+  const stChip=s=>s==='selesai'?'<span class="chip ok">Selesai</span>':s==='dijadwalkan'?'<span class="chip gold">Dijadwalkan</span>':'<span class="chip bad">Belum</span>';
+  return `<div class="vh"><div><h1>Redub Request</h1><p class="sub">Satu tempat untuk catatan redub dari QC, mixing, dan finishing. Semua catatan masuk ke PM.</p></div>${projPicker({all:true})}</div>
+  <div class="row" style="margin-bottom:10px"><div class="seg" role="group" aria-label="Saring departemen">${['semua',...DEPTS].map(d=>`<button type="button" data-act="rdep" data-k="${d}" aria-pressed="${UI.redubDep===d}">${d==='semua'?'Semua':d} <span class="num">${cnt(d)}</span></button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Saring status">${[['semua','Semua status'],['belum','Belum'],['dijadwalkan','Dijadwalkan'],['selesai','Selesai']].map(([k,l])=>`<button type="button" data-act="rst" data-k="${k}" aria-pressed="${UI.redubStatus===k}">${l}</button>`).join('')}</div>
+  <button class="btn" data-act="aisum" ${UI.busy==='aisum'?'disabled':''}>${UI.busy==='aisum'?'<span class="loading"><i></i>Meringkas…</span>':'Ringkas catatan (AI simulasi)'}</button></div>
+  ${UI.aiSum?aiSummary(base):''}
+  <div class="tblwrap"><table class="t"><thead><tr><th>Asal</th>${UI.redubPid?'':'<th>Proyek</th>'}<th>Ep</th><th>Waktu</th><th>Tokoh</th><th style="min-width:220px">Catatan</th><th>Status</th><th>Dicatat</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><span class="chip">${esc(r.dep)}</span></td>${UI.redubPid?'':`<td class="small">${esc(pname(proj(r.pid)))}</td>`}<td class="num">${r.ep}</td><td class="num">${esc(r.waktu)}</td><td>${esc(r.tokoh)||'-'}</td><td>${esc(r.catatan)}</td>
+    <td>${canSt?`<select id="st-${r.id}" data-chg="rstatus" data-id="${r.id}" style="width:auto"><option value="belum" ${r.status==='belum'?'selected':''}>Belum</option><option value="dijadwalkan" ${r.status==='dijadwalkan'?'selected':''}>Dijadwalkan</option><option value="selesai" ${r.status==='selesai'?'selected':''}>Selesai</option></select>`:stChip(r.status)}</td>
+    <td class="small muted">${esc(r.oleh)}<br>${esc(r.at)}</td></tr>`).join('')||`<tr><td colspan="8"><div class="empty" style="border:0; padding:18px">Tidak ada catatan redub untuk saringan ini${base.length?` (ada ${base.length} catatan di saringan lain)`:''}.<div style="margin-top:10px"><button class="btn sm" data-act="resetfilter">Tampilkan semua catatan</button></div></div></td></tr>`}
+  </tbody></table></div>
+  ${canSt?'':'<p class="small muted" style="margin-top:8px">Status diubah oleh PM setelah menghubungi dubber.</p>'}
+  ${add?`<form class="card stack" style="margin-top:16px" data-submit="addredub"><h3>Catatan baru</h3><div class="grid-form">
+    <label class="f">Departemen<select id="rd-dep">${DEPTS.map(d=>`<option ${(pf.dep||myDep)===d?'selected':''}>${d}</option>`).join('')}</select></label>
+    <label class="f">Proyek<select id="rd-pid">${S.projects.map(p=>`<option value="${p.id}" ${(pf.pid||UI.redubPid||S.pid)===p.id?'selected':''}>${esc(pname(p))}</option>`).join('')}</select></label>
+    <label class="f">Episode<input type="number" id="rd-ep" min="1" value="${pf.ep||''}" required></label>
+    <label class="f">Waktu (mm:ss)<input type="text" id="rd-waktu" placeholder="00:41" required></label>
+    <label class="f">Tokoh<select id="rd-tokoh"><option value="">-</option>${S.karakter.map(k=>`<option>${esc(k.nama)}</option>`).join('')}</select></label>
+    <label class="f" style="grid-column:1/-1">Catatan<textarea id="rd-catatan" rows="2" placeholder="Tulis apa yang perlu diredub dan kenapa" required></textarea></label>
+  </div><div class="row"><button class="btn primary" type="submit">Kirim ke PM</button></div></form>`:''}`}
+function aiSummary(list){const open=list.filter(r=>r.status!=='selesai'); const by={}; open.forEach(r=>by[r.dep]=(by[r.dep]||0)+1);
+  const tk={}; open.forEach(r=>{if(r.tokoh) tk[r.tokoh]=(tk[r.tokoh]||0)+1}); const topT=Object.entries(tk).sort((a,b)=>b[1]-a[1])[0];
+  const words={}; open.forEach(r=>r.catatan.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4&&!['harusnya','tengah','kalimat'].includes(w)).forEach(w=>words[w]=(words[w]||0)+1));
+  const topW=Object.entries(words).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const depTop=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  return `<div class="note" style="margin-bottom:12px"><b style="color:var(--fg)">Ringkasan:</b> ${open.length} catatan belum selesai${depTop?`, terbanyak dari ${esc(depTop[0])} (${depTop[1]})`:''}.${topT?` Tokoh paling sering: ${esc(topT[0])} (${topT[1]}).`:''}${topW.length?` Kata yang sering muncul: ${topW.map(esc).join(', ')}.`:''} <span class="small">(Simulasi fungsi AI di prototipe, belum terhubung ke model AI.)</span></div>`}
+
+function vChat(){const p=proj(); const msgs=S.chat[p.id]||[]; const me=roleLabel(S.role);
+  return `<div class="vh"><div><h1>Chat</h1><p class="sub">Satu ruang obrolan per proyek. Pesan bisa ditautkan ke episode supaya diskusinya tidak tercecer.</p></div>${projPicker()}</div>
+  <div class="split"><div class="card stack"><div class="chat" id="chatbox">${msgs.map(m=>`<div class="msg ${m.who===me?'me':''}"><div><span class="who">${esc(m.who)}</span>${m.ref?`<span class="ref">${esc(m.ref)}</span>`:''} <span class="small muted">${esc(m.at)}</span></div><div>${esc(m.text)}</div></div>`).join('')||'<p class="muted">Belum ada pesan.</p>'}</div>
+    <form class="row" data-submit="chat" style="flex-wrap:nowrap"><input type="text" id="chat-ref" placeholder="Ep" style="width:70px" aria-label="Tautkan episode" value="${esc(UI.chatRef)}"><input type="text" id="chat-text" placeholder="Tulis pesan sebagai ${esc(me)}" aria-label="Pesan" required><button class="btn primary" type="submit">Kirim</button></form></div>
+  <div class="card stack"><h3>Aktivitas terbaru</h3>${S.events.filter(ev=>ev.pid===p.id).slice(-8).reverse().map(ev=>`<div class="small"><div>${esc(ev.text)}</div><div class="muted">${esc(ev.at)}</div></div>`).join('')||'<p class="small muted">Belum ada aktivitas.</p>'}</div></div>`}
+
+function vAlur(){const r=S.role, j=JOURNEY[r], p=proj();
+  return `<div class="vh"><div><h1>SOP Journey</h1><p class="sub">Halaman pertama yang dibuka tiap peran: apa yang harus dikerjakan, dengan urutannya.</p></div>${projPicker()}</div>
+  <div class="stack">
+  <div class="card stack"><div class="row" style="justify-content:space-between"><h2>Yang kamu kerjakan sebagai ${esc(roleLabel(r))}</h2><span class="chip gold">${j?j.steps.length+' langkah':'-'}</span></div>
+    ${j?`<div class="handoff"><span class="chip">Diterima dari: ${esc(j.dari)}</span><span class="chip">Diteruskan ke: ${esc(j.ke)}</span></div>
+    <div class="jsteps">${j.steps.map(([t,m],i)=>`<div class="jstep"><span class="n num">${i+1}</span><span>${esc(t)}</span><button class="btn sm" data-act="go" data-m="${m}">Buka</button></div>`).join('')}</div>`:'<p class="muted">Belum ada alur untuk peran ini.</p>'}
+    <p class="small muted">Ganti peran di kanan atas untuk melihat alur peran lain.</p></div>
+  <div class="card stack"><h2>Alur 9 hari satu proyek</h2>
+    <div class="flow"><div style="background:var(--accent);color:var(--accent-fg)">Naskah · hari 1-3</div><div style="background:var(--teal);color:#fff">Recording · hari 4-6</div><div style="background:#8fb3ae;color:#003737">Mixing · 7-8</div><div style="background:#c9c7c2;color:#003737">Cek · 9</div></div>
+    <p class="small muted">Batas 9 hari datang dari klien. Naskah selesai, besoknya recording langsung jalan, jadi tidak ada hari cadangan.</p></div>
+  <div class="card stack"><h2>Urutan pembangunan platform</h2>
+    <p class="small muted">Platformnya tidak dibangun sekaligus. Yang dikerjakan lebih dulu adalah bagian yang paling menentukan mutu naskah.</p>
+    ${URUT.map(([k,t],i)=>`<div class="jstep"><span class="n num">${i+1}</span><span><b>${esc(k)}</b><br><span class="muted">${esc(t)}</span></span><span></span></div>`).join('')}</div>
+  <div class="card stack"><h2>Isi SOP per tahap</h2><p class="small muted">Panduan tertulisnya, dibaca saja. Versi rancangan, isi final menunggu hasil uji.</p>
+  ${SOP.map(st=>`<div class="stack" style="gap:6px; border-top:1px solid var(--line); padding-top:12px"><div class="row" style="justify-content:space-between"><h3>${esc(st.title)}</h3><span class="chip">${esc(st.days)}</span></div>
+    ${st.steps.map(x=>`<div class="row" style="justify-content:space-between; align-items:flex-start; flex-wrap:nowrap; gap:12px"><span class="small"><span class="who">${esc(x.who)}</span> · ${esc(x.text)}</span><button class="btn sm ghost" data-act="go" data-m="${x.m}">Buka</button></div>`).join('')}</div>`).join('')}</div>
+  <div class="note">Peran lip-sync fitter mengikuti hasil uji penelitian. Kalau hasil uji tidak mendukung pemisahan peran, langkah lip-sync dikerjakan translator &amp; adaptor.</div>
+  </div>`}
+
+function vEvaluasi(){const p=proj(), ed=CAN.evalEdit(S.role), sk=skorProj(p), rs=retakeStats(p);
+  const rd=S.redub.filter(r=>r.pid===p.id); const open=UI.evalEp?skorEp(p,UI.evalEp):null; const ev=UI.evalEp?(S.evaluasi[p.id]||{})[UI.evalEp]:null;
+  const belum=p.eps.filter(e=>e.status==='final'&&!((S.evaluasi[p.id]||{})[e.no]));
+  return `<div class="vh"><div><h1>Script Quality Evaluation</h1><p class="sub">Dinilai di luar alur produksi, jadi penilaian tidak menahan recording. Hasilnya satu skor per proyek.</p></div>${projPicker()}</div>
+  ${ed?'':readOnlyNote('Yang bisa menilai: PM dan pimpinan studio.')}
+  <div class="stack" style="margin-top:14px">
+  <div class="split">
+    <div class="card stack"><h3>Skor mutu naskah ${esc(pname(p))}</h3>
+      <div class="row" style="align-items:flex-end; gap:14px"><span class="scorebig num" id="skorbig">${sk?sk.skor.toFixed(1).replace('.',','):'—'}</span><span class="muted">dari 100</span></div>
+      ${sk&&sk.n<3?`<div class="note"><b>Sampel kecil.</b> Baru ${sk.n} episode dinilai, skor ini belum bisa mewakili proyek.</div>`:''}
+      ${sk?`<p class="small muted num" id="evmeta">${sk.n} episode dinilai dari ${p.n} · ${sk.err} kesalahan dari ${sk.w} kata</p>
+      <div class="bar"><i id="skorbar" style="width:${sk.skor}%"></i></div>`:'<p class="small muted">Belum ada episode yang dinilai di proyek ini.</p>'}
+      <p class="small">Rumusnya: 100 dikurangi persen kesalahan terhadap jumlah kata. Kesalahan dan kata dari semua episode dijumlahkan dulu, baru dihitung, bukan rata-rata skor per episode.</p></div>
+    <div class="card stack"><h3>Yang tidak masuk ke dalam skor</h3>
+      <p class="small muted">Angka di bawah ini data operasional yang dikumpulkan platform sendiri. Ditampilkan di sebelah skor sebagai pendukung, tidak dimasukkan ke dalam rumusnya.</p>
+      <div class="hbar"><span>Retake per episode</span><div class="track"><i style="width:${Math.round(clamp(rs.perEp/5)*100)}%"></i></div><span class="num">${rs.perEp.toFixed(1).replace('.',',')}</span></div>
+      <div class="hbar"><span>Baris diganti di recording</span><div class="track"><i style="width:${Math.round(clamp(rs.edited/40)*100)}%"></i></div><span class="num">${rs.edited}</span></div>
+      <div class="hbar"><span>Catatan redub</span><div class="track"><i style="width:${Math.round(clamp(rd.length/20)*100)}%"></i></div><span class="num">${rd.length}</span></div>
+      <p class="small">Kalau angka-angka ini ikut dijumlahkan ke dalam skor, skornya jadi tidak bisa dibaca dan hubungan antara mutu naskah dan jumlah rekam ulang tidak bisa diuji lagi.</p></div>
+  </div>
+  ${open&&ev?`<div class="card stack"><div class="row" style="justify-content:space-between"><h3>Menilai Ep ${open.no}</h3><button class="btn sm" data-act="evclose">Tutup</button></div>
+    <p class="small muted num" id="evsum">${open.w} kata · ${open.err} kesalahan · skor ${open.skor.toFixed(1).replace('.',',')}</p>
+    <div class="kodegrid">${KODE.map(([k,par,t])=>`<label class="f">${esc(k)} · ${esc(par)}<input type="number" min="0" max="999" id="kd-${k}" data-chg="kode" data-k="${k}" value="${+ev[k]||0}" ${ed?'':'disabled'}><span class="small muted" style="font-weight:400">${esc(t)}</span></label>`).join('')}</div>
+    <p class="small muted">Satu kesalahan ditandai satu kode. Jumlah kata dihitung otomatis dari naskah episode ini.</p></div>`:''}
+  <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Episode yang dinilai</h3>${ed&&belum.length?`<form class="row" data-submit="addeval" style="flex-wrap:nowrap"><select id="ev-ep" aria-label="Episode">${belum.slice(0,60).map(e=>`<option value="${e.no}">Ep ${e.no}</option>`).join('')}</select><button class="btn primary" type="submit">Tambah penilaian</button></form>`:''}</div>
+    ${sk?`<div class="tblwrap"><table class="t"><thead><tr><th>Episode</th><th>Kata</th><th>Kesalahan</th><th>Skor</th><th>Kode terbanyak</th>${ed?'<th></th>':''}</tr></thead><tbody>
+    ${sk.rows.map(x=>{const e2=(S.evaluasi[p.id]||{})[x.no]||{}; const top=KODE.map(k=>[k[0],+e2[k[0]]||0]).sort((a,b)=>b[1]-a[1])[0];
+      return `<tr class="click ${String(x.no)===String(UI.evalEp)?'sel':''}" data-act="evopen" data-no="${x.no}"><td class="num">Ep ${x.no}</td><td class="num">${x.w}</td><td class="num">${x.err}</td><td class="num"><b>${x.skor.toFixed(1).replace('.',',')}</b></td><td class="small">${top&&top[1]?esc(top[0])+' ('+top[1]+')':'-'}</td>${ed?`<td><button class="btn sm ghost" data-act="evdel" data-no="${x.no}">Hapus</button></td>`:''}</tr>`}).join('')}
+    </tbody></table></div><p class="small muted">Klik baris untuk membuka penilaiannya.</p>`:'<div class="empty">Belum ada episode yang dinilai. Tambahkan satu untuk mulai.</div>'}</div>
+  <div class="card stack"><h3>Sembilan kode kesalahan</h3><p class="small muted">Diadaptasi dari model Textual Parameters, Spiteri Miggiani (2022).</p>
+    <div class="tblwrap"><table class="t"><thead><tr><th>Kode</th><th>Parameter</th><th>Kesalahan</th></tr></thead><tbody>
+    ${KODE.map(([k,par,t])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(par)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>`}
+
+function vInsight(){const p=proj(); const g=prog(p), s=status(p), rs=retakeStats(p); const rd=S.redub.filter(r=>r.pid===p.id); const d=dayOf(p); const sk=skorProj(p);
+  const maxBy=Math.max(1,...Object.values(rs.by)); const depC=DEPTS.map(x=>[x,rd.filter(r=>r.dep===x).length]); const maxD=Math.max(1,...depC.map(x=>x[1]));
+  const feeRoles=['translator','fitter','scripting','operator','qc','mixing','finishing'];
+  const cost=feeRoles.reduce((a,k)=>a+(+S.fee[k]||0)*p.menit/30,0);
+  return `<div class="vh"><div><h1>Project Insight</h1><p class="sub">Performa per proyek dalam satu layar. Datanya bisa disalin untuk diolah lagi.</p></div><div class="row">${projPicker()}<button class="btn" data-act="csv">Salin data CSV</button></div></div>
+  <div class="stack">
+  <div class="kpis">
+    <div class="card kpi"><div class="v num">${milestone(p)}%</div><div class="l">Milestone proyek</div><div class="bar" style="margin-top:8px"><i style="width:${milestone(p)}%"></i></div></div>
+    <div class="card kpi"><div class="v num">${d<1?'Belum mulai':d>9?'Lewat '+(d-9)+' hari':'Hari '+d+'/9'}</div><div class="l"><span class="chip ${s.k}">${s.t}</span></div></div>
+    <div class="card kpi">${rs.rec?`<div class="v num">${rs.total}</div><div class="l">Retake · ${rs.perEp.toFixed(1).replace('.',',')} per episode direkam</div>`:`<div class="v" style="font-size:18px">Tidak tersedia</div><div class="l">Retake · belum ada episode yang direkam, jadi bukan 0</div>`}</div>
+    <div class="card kpi"><div class="v num">${rd.length}</div><div class="l">Catatan redub · ${rd.filter(r=>r.status!=='selesai').length} belum selesai</div></div>
+    <div class="card kpi"><div class="v num">${sk?sk.skor.toFixed(1).replace('.',','):'—'}</div><div class="l">Skor mutu naskah${sk?' · '+sk.n+' episode dinilai':' · belum dinilai'}${sk&&sk.n<3?' <span class="chip warn">sampel kecil</span>':''}</div><button class="btn sm" style="margin-top:8px" data-act="go" data-m="evaluasi">Buka evaluasi</button></div>
+  </div>
+  <div class="note">Skor mutu naskah dihitung terpisah di Script Quality Evaluation, hanya dari 9 kode kesalahan. Angka retake dan redub di bawah adalah data pendukung dan tidak ikut masuk ke dalam skor.</div>
+  <div class="split" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card stack"><h3>Progres per tahap</h3>${[['Naskah final',g.naskah],['Scripting',g.scripting],['Recording',g.recording],['Mixing',g.mixing],['Subtitle',g.cek]].map(([l,v])=>`<div class="hbar"><span>${l}</span><div class="track"><i style="width:${Math.round(v*100)}%"></i></div><span class="num">${Math.round(v*100)}%</span></div>`).join('')}</div>
+    <div class="card stack"><h3>Retake menurut alasan</h3>${[...ALASAN,['','Tidak dapat ditentukan']].map(([k,l])=>`<div class="hbar"><span>${l}</span><div class="track"><i style="width:${Math.round(rs.by[k]/maxBy*100)}%; background:${k==='naskah'?'var(--accent)':'var(--teal)'}"></i></div><span class="num">${rs.by[k]}</span></div>`).join('')}<p class="small muted">${rs.edited} baris diganti di recording. Retake berlabel naskah jadi bahan perbaikan SOP berikutnya.</p></div>
+    <div class="card stack"><h3>Redub per departemen</h3>${depC.map(([l,v])=>`<div class="hbar"><span>${l}</span><div class="track"><i style="width:${Math.round(v/maxD*100)}%"></i></div><span class="num">${v}</span></div>`).join('')}</div>
+  </div>
+  ${CAN.cost(S.role)?`<div class="card stack"><div class="row" style="justify-content:space-between"><h3>Biaya tenaga kerja</h3><span class="chip">Hanya PM dan pimpinan</span></div>
+    <p class="small muted">Fee per 30 menit durasi. Angka contoh, ubah sesuai kesepakatan studio.</p>
+    <div class="grid-form">${feeRoles.map(k=>`<label class="f">${esc(roleLabel(k))}<input type="number" id="fee-${k}" min="0" step="10000" data-chg="fee" data-k="${k}" value="${+S.fee[k]||0}"></label>`).join('')}</div>
+    <div class="row" style="justify-content:space-between"><span>${p.menit} menit durasi</span><b class="num" style="font-size:20px">${rupiah(cost)}</b></div></div>`:''}
+  </div>`}
+function csvOf(p){const head='episode,status_naskah,scripting,direkam,subtitle,retake,baris_diedit,redub';
+  return head+'\n'+p.eps.map(e=>[e.no,e.status,e.scripted?1:0,e.recorded?1:0,e.subtitled?1:0,e.lines.reduce((a,l)=>a+l.retake,0),e.lines.filter(l=>l.ganti).length,S.redub.filter(r=>r.pid===p.id&&r.ep===e.no).length].join(',')).join('\n')}
+
+function vKlien(){return `<div class="vh"><div><h1>Client Portal</h1><p class="sub">Tahap 2, masih dieksplorasi.</p></div></div>
+  <div class="card stack" style="max-width:720px"><p>Rencananya, klien bisa mengirim order atau request langsung dari platform, lalu request itu otomatis menjadi proyek baru di Project Tracking dengan jadwal 9 hari.</p>
+  <div class="grid-form" aria-disabled="true" style="opacity:.6"><label class="f">Judul<input type="text" id="kl-judul" disabled placeholder="Judul drama"></label><label class="f">Jumlah episode<input type="number" id="kl-n" disabled></label><label class="f">Tenggat<input type="date" id="kl-date" disabled></label></div>
+  <p class="small muted">Yang masih perlu dicari tahu: cara klien mengirim file, persetujuan harga, dan siapa di studio yang menerima request.</p></div>`}
+
+function vLocked(m){return `<div class="card lockcard"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h2>${esc(m.label)} tidak dibuka untuk ${esc(roleLabel(S.role))}</h2><p class="muted" style="margin-top:6px">${esc(m.why||'')}</p><p class="small muted" style="margin-top:10px">Ganti peran di kanan atas untuk melihat ruang ini dari sisi lain.</p></div>`}
+
+/* ---------- Tab 2: penjelas interaktif ---------- */
+const T2STEPS=[
+ ['Masukan','SRT Mandarin dari klien (timecode dan teks tiap baris) dan draf terjemahan AI per baris. Draf AI dibuat sebelum episode dikerjakan dan tidak pernah ditimpa, jadi selalu bisa dibandingkan.'],
+ ['Rumus tetap','Platform menghitung penanda durasi (suku kata dibanding durasi baris asli) dan mencocokkan nama serta istilah dengan Glossarium. Hitungannya sama setiap kali dibuka, tidak memakai AI.'],
+ ['Cek manusia','Translator & adaptor dan lip-sync fitter memutuskan sendiri: makna, sapaan, gaya bahasa, dan gerak bibir pada adegan close-up. Penanda durasi hanya perkiraan dan bisa salah hitung (lihat kasus gagal di bawah).'],
+ ['Hasil','Naskah final dikunci (baris kosong atau masih Mandarin ditahan) lalu masuk ke Scripting dan Recording. Naskah final tidak pernah ditimpa: kalimat yang diganti di booth dicatat di kolom Keterangan, dan subtitle (SRT) memakai kalimat yang benar-benar diucapkan. Retake dan riwayat tercatat sebagai bahan SOP v1.1. Skor mutu dihitung dari naskah final, terpisah dari produksi.']];
+function calcOut(){const c=UI.calc; const txt=String(c.txt==null?'Kontraknya mau diteken nggak?':c.txt); const dur=+c.dur, rate=+c.rate;
+  if(!(dur>0)||!(rate>0)) return `<div class="errbox" role="alert"><b>Belum bisa dihitung.</b> Durasi dan acuan kecepatan harus angka lebih dari 0. Contoh durasi: 1,6 (detik). Pakai titik, bukan koma.</div>`;
+  if(dur>30||rate>15) return `<div class="errbox" role="alert"><b>Angkanya tidak wajar.</b> Satu baris dialog microdrama biasanya di bawah 30 detik, dan orang bicara paling cepat sekitar 8 sampai 10 suku kata per detik. Cek lagi isiannya.</div>`;
+  if(!txt.trim()) return `<div class="note">Kalimat masih kosong. Penanda akan menulis <b>Kosong</b>, bukan 0 suku kata yang dianggap pas.</div>`;
+  const pn=penanda({start:0,end:dur,text:txt,zh:''},rate); const need=pn.s/rate, r=need/dur;
+  return `<div class="stack" style="gap:8px"><div class="formula">suku kata terhitung = ${pn.s} · waktu bicara = ${pn.s} ÷ ${rate} = ${need.toFixed(2)} dtk · rasio = ${need.toFixed(2)} ÷ ${dur} = <b>${r.toFixed(2)}</b></div>
+    <div class="row"><span class="chip ${pn.cls}">${pn.lab}</span>${pn.manual?'<span class="chip warn">cek manual: angka/singkatan</span>':''}<span class="small muted">Hitung ulang di kalkulator HP: angkanya harus sama.</span></div></div>`}
+function vPenjelas(){const st=T2STEPS[UI.t2step-1]; const c=UI.calc;
+  return `<div class="stack" style="gap:18px">
+  <div class="vh" style="margin:0"><div><h1>Penjelas Interaktif</h1><p class="sub">Bagaimana platform ini bekerja, apa yang dihitung rumus, apa yang dikerjakan AI, dan apa yang tetap harus dicek manusia.</p></div><button class="btn primary" data-act="tab" data-k="coba">Coba di Tab 1</button></div>
+  <div class="decision stack" style="gap:6px"><span class="who">Keputusan yang dibantu</span>
+    <p style="font-size:16px"><b>Lip-sync fitter</b> memutuskan baris mana yang harus dipendekkan atau dipanjangkan sebelum naskah satu episode dikunci, setiap episode selama hari 1 sampai 3 dari batas 9 hari.</p>
+    <p class="small muted">Yang membantu: penanda durasi per baris dan cek nama-istilah di Script Adaptation. Di tingkat studio, pimpinan memakai skor mutu naskah hasil uji untuk memutuskan perlu tidaknya menambah peran lip-sync fitter.</p></div>
+  <div class="card stack"><h2>Alur data 4 tahap</h2><p class="small muted">Pilih tiap tahap untuk membaca penjelasannya.</p>
+    <div class="flow4" role="group" aria-label="Alur data">${T2STEPS.map(([t],i)=>`<button data-act="t2step" data-n="${i+1}" aria-pressed="${UI.t2step===i+1}"><span class="n">${i+1}</span><b>${t}</b></button>`).join('')}</div>
+    <div class="note" style="color:var(--fg)"><b>${UI.t2step}. ${st[0]}.</b> ${st[1]}</div></div>
+  <div class="split" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card stack"><h2>Rumus terbuka</h2>
+      <div><b class="small">Penanda durasi (Script Adaptation)</b><div class="formula">rasio = (suku kata ÷ acuan sk/detik) ÷ durasi baris asli</div>
+      <p class="small muted" style="margin-top:4px">Lebih dari 1,15 = Terlalu panjang · 1,0 sampai 1,15 = Mepet · di bawah 0,6 dan jauh lebih sedikit dari suku kata Mandarin = Terlalu pendek · selain itu Pas.</p></div>
+      <div><b class="small">Skor mutu naskah (Script Quality Evaluation)</b><div class="formula">S% = 100 − (kesalahan ÷ jumlah kata) × 100</div></div>
+      <div><b class="small">Milestone proyek (Project Tracking)</b><div class="formula">25% naskah final + 10% scripting + 30% recording + 20% mixing + 15% subtitle</div></div></div>
+    <div class="card stack"><h2>Uji hitung ulang penanda durasi</h2>
+      <label class="f">Kalimat Indonesia<input type="text" id="calc-txt" data-calc="txt" value="${esc(c.txt==null?'Kontraknya mau diteken nggak?':c.txt)}"></label>
+      <div class="grid-form" style="grid-template-columns:1fr 1fr"><label class="f">Durasi baris asli (detik)<input type="number" id="calc-dur" data-calc="dur" step="0.1" value="${esc(c.dur)}"></label>
+      <label class="f">Acuan (suku kata/detik)<input type="number" id="calc-rate" data-calc="rate" step="1" value="${esc(c.rate)}"></label></div>
+      <div id="calcout">${calcOut()}</div>
+      <p class="small muted">Coba ketik <b>dia siapa</b> (5 suku kata), <b>Hmm</b>, atau <b>3 tahun</b> (muncul tanda cek manual). Lalu coba <b>maumu</b>: alat menghitung 3, padahal diucapkan 2. Itulah kenapa keputusan tetap di manusia.</p></div>
+  </div>
+  <div class="card stack"><h2>Pembagian kerja AI, rumus, dan manusia</h2>
+    <div class="tblwrap"><table class="t"><thead><tr><th>Pelaku</th><th>Yang dikerjakan</th><th>Status di prototipe</th></tr></thead><tbody>
+      <tr><td><b>AI (Gemini)</b></td><td>Draf terjemahan per baris dari SRT Mandarin</td><td>Draf contoh sudah terisi, belum tersambung ke model</td></tr>
+      <tr><td><b>AI</b></td><td>Ringkas catatan redub</td><td>Masih simulasi hitungan sederhana</td></tr>
+      <tr><td><b>Rumus tetap</b></td><td>Penanda durasi, cek nama dan istilah, status jadwal 9 hari, milestone, skor mutu, biaya per 30 menit</td><td>Berjalan di browser</td></tr>
+      <tr><td><b>Manusia</b></td><td>Makna, sapaan, gaya bahasa, gerak bibir close-up, unggah naskah final, isi kode kesalahan, jadwal redub</td><td>Wajib, tidak bisa diganti rumus</td></tr>
+    </tbody></table></div></div>
+  <div class="card stack"><h2>Kasus gagal yang wajib dicek manusia</h2>
+    <div class="jsteps">${[
+      ['Diftong di tengah kata','Vokal berurutan sudah dipisah ("di-a", "si-a-pa"), dan ai/au/oi/ei di akhir kata dihitung satu ("kalau", "pakai"). Tapi diftong di tengah kata seperti "maumu" atau "santainya" masih terhitung lebih 1.'],
+      ['Angka dan singkatan hanya perkiraan','"3" dibaca "tiga" dan "PT" dieja "pe-te", lalu diberi tanda cek manual. Singkatan yang dibaca gaya Inggris ("CEO" = si-i-o) atau angka tahun ("2026") bisa beda dari ucapan dubber.'],
+      ['Gerak bibir close-up belum dicek','Bunyi akhir baris dan huruf b, p, m pada adegan close-up harus dilihat langsung di video. Kode [V] dari skripsi belum ada di platform.'],
+      ['Nama yang tertulis benar tapi dibaca salah','Cek nama hanya menangkap penulisan salah yang sudah terdaftar di Glossarium. Cara baca tetap dicek dubber dan operator.'],
+      ['Nada dan sapaan draf AI','Contoh: "Terima kasih padamu" benar arti tapi kaku. Rumus tidak bisa menilai rasa bahasa.']
+    ].map(([a,b],i)=>`<div class="jstep"><span class="n num">${i+1}</span><span><b>${a}</b><br><span class="small muted">${b}</span></span><span></span></div>`).join('')}</div></div>
+  <div class="card stack"><h2>Sumber data, izin, dan batas uji</h2>
+    <div class="tblwrap"><table class="t"><thead><tr><th>Data</th><th>Asal dan izin</th></tr></thead><tbody>
+      <tr><td>3 proyek, 24 baris dialog, nama tokoh, dubber, staf</td><td>Dibuat sendiri untuk latihan (DATA CONTOH BUATAN). Bukan judul, naskah, atau orang RHS Studio.</td></tr>
+      <tr><td>Video dan SRT Mandarin klien</td><td>Belum dipakai. Wajib izin RHS Studio dan klien sebelum diunggah ke mana pun.</td></tr>
+      <tr><td>Data uji skripsi (112 episode)</td><td>Disimpan di Google Sheets peneliti, tidak di platform, supaya penilaian tetap buta terhadap model.</td></tr>
+      <tr><td>Kode kesalahan naskah</td><td>Diadaptasi dari model Textual Parameters, Spiteri Miggiani (2022).</td></tr>
+    </tbody></table></div>
+    <ul class="small muted" style="margin:0; padding-left:18px">
+      <li>Ambang penanda (1,0 · 1,15 · 0,6) dan acuan 6/7/8 suku kata per detik masih asumsi latihan, belum diuji di studio.</li>
+      <li>Upload file dan video masih simulasi. Data tidak disimpan setelah halaman ditutup, dan belum ada login atau server.</li>
+      <li>Rubrik di platform berisi 9 kode, skripsi memakai 10 kode (kode [V] menyusul).</li></ul></div>
+  </div>`}
+
+const VIEWS={alur:vAlur,papan:vPapan,penerimaan:vPenerimaan,naskah:vNaskah,glosarium:vGlossarium,scripting:vScripting,recording:vRecording,finishing:vFinishing,redub:vRedub,obrolan:vChat,evaluasi:vEvaluasi,insight:vInsight,klien:vKlien};
+
+function render(){
+  const m=MODULES.find(x=>x.k===UI.module)||MODULES[0];
+  const unread=Math.max(0,S.events.length-S.seen);
+  document.getElementById('app').innerHTML=`
+  <header class="top"><div class="brand"><b>FlowDub <span style="font-weight:400;opacity:.75">· RHS Studio</span></b><span class="proto">Prototipe v2</span></div>
+    <div class="tabs" role="tablist" aria-label="Bagian aplikasi"><button role="tab" data-act="tab" data-k="coba" aria-selected="${UI.tab==='coba'}">Tab 1 · Coba Produk</button><button role="tab" data-act="tab" data-k="jelas" aria-selected="${UI.tab==='jelas'}">Tab 2 · Penjelas Interaktif</button></div>
+    <span class="spacer"></span>
+    ${UI.tab==='jelas'?'':`<label class="rolebox">Masuk sebagai<select id="role" data-chg="role">${ROLES.map(([k,l])=>`<option value="${k}" ${S.role===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    <button class="iconbtn" data-act="notif" aria-expanded="${UI.notif}" aria-label="Notifikasi">Notifikasi${unread?`<span class="dot num">${unread}</span>`:''}</button>
+    <button class="iconbtn" data-act="askreset">Atur ulang</button>`}
+    ${UI.notif?`<div class="popover"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Notifikasi</h3><button class="btn sm" data-act="notif">Tutup</button></div>${S.events.slice(-12).reverse().map(ev=>`<div class="ev"><div>${esc(ev.text)}</div><div class="small muted">${esc(ev.at)}</div></div>`).join('')}</div>`:''}
+    ${UI.confirm==='reset'?`<div class="popover"><div class="stack"><b>Kembalikan semua data contoh?</b><span class="small muted">Semua isian sejak halaman dibuka akan hilang. Data juga kembali ke contoh setiap kali halaman dibuka ulang.</span><div class="row"><button class="btn primary" data-act="doreset">Atur ulang</button><button class="btn" data-act="cancel">Batal</button></div></div></div>`:''}
+  </header>
+  <div class="honest" role="note">DATA CONTOH BUATAN · 3 PROYEK FIKTIF · TANGGAL MENGIKUTI HARI INI <span>· nama orang, tokoh, dan naskah bukan data RHS Studio · isian tidak disimpan setelah halaman ditutup</span></div>
+  ${UI.tab==='jelas'?`<main class="t2" id="main">${vPenjelas()}</main>`:`<div class="shell"><nav class="nav" aria-label="Modul">${MODULES.map(x=>x.k==='sep'?'<div class="sep"></div>':`<button data-act="go" data-m="${x.k}" ${x.k===m.k?'aria-current="page"':''}><span>${x.label}</span>${!x.view(S.role)?'<span class="lock">terkunci</span>':x.stage2?'<span class="tag">Tahap 2</span>':x.tag?`<span class="tag">${x.tag}</span>`:''}</button>`).join('')}</nav>
+  <main class="main" id="main">${m.view(S.role)?VIEWS[m.k]():vLocked(m)}</main></div>`}`;
+  if(UI.module==='obrolan'){const cb=document.getElementById('chatbox'); if(cb) cb.scrollTop=cb.scrollHeight}
+  const el=document.getElementById('eplist'), cur=el&&el.querySelector('[aria-current="true"]'); if(el&&cur){const top=cur.offsetTop-el.offsetTop; if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-40) el.scrollTop=top-el.clientHeight/2}
+  paintToast();
+}
+
+/* ---------- actions ---------- */
+function commit(){save(); render()}
+function go(k){UI.module=k; UI.confirm=null; UI.notif=false; UI.showSrt=false; UI.aiSum=false; if(k!=='redub') UI.prefill=null; stopPlay(); try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k} render(); window.scrollTo(0,0)}
+function findLine(id){for(const p of S.projects) for(const e of p.eps){const l=e.lines.find(x=>x.id===id); if(l) return {p,e,l}} return null}
+function stopPlay(){if(UI.play){clearInterval(UI.play.timer); UI.play=null}}
+function startPlay(){const p=proj(), e=curEp(p); const end=e.lines[e.lines.length-1].end+1; const startT=Date.now();
+  UI.play={t:0,timer:setInterval(()=>{UI.play.t=(Date.now()-startT)/1000; const t=UI.play.t; if(t>=end){stopPlay(); render(); return}
+    const el=document.getElementById('vtc'); if(el) el.textContent=tc(t); const pr=document.getElementById('vprog'); if(pr) pr.style.width=(t/end*100)+'%';
+    let cur=null; e.lines.forEach(l=>{const row=document.getElementById('row-'+l.id); const on=t>=l.start&&t<=l.end; if(on) cur=l; if(row) row.classList.toggle('now',on)});
+    const sub=document.getElementById('vsub'); if(sub) sub.textContent=cur?cur.text:''},100)}}
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act; const p=proj();
+  switch(a){
+    case 'tab': UI.tab=b.dataset.k; UI.notif=false; UI.confirm=null; stopPlay(); render(); window.scrollTo(0,0); break;
+    case 't2step': UI.t2step=+b.dataset.n; render(); break;
+    case 'resetfilter': UI.epFilter='semua'; UI.redubDep='semua'; UI.redubStatus='semua'; render(); break;
+    case 'go': go(b.dataset.m); break;
+    case 'notif': UI.notif=!UI.notif; UI.confirm=null; if(UI.notif) S.seen=S.events.length; commit(); break;
+    case 'askreset': UI.confirm=UI.confirm==='reset'?null:'reset'; UI.notif=false; render(); break;
+    case 'doreset': S=seed(); UI.confirm=null; UI.form=null; save(); go('papan'); toast('Data contoh dikembalikan.'); break;
+    case 'cancel': UI.confirm=null; render(); break;
+    case 'selproj': S.pid=b.dataset.id; commit(); break;
+    case 'epfilter': UI.epFilter=b.dataset.k; render(); break;
+    case 'selep': stopPlay(); setEp(p,+b.dataset.no); UI.confirm=null; commit(); break;
+    case 'play': if(UI.play){stopPlay(); render()} else {startPlay(); render()} break;
+    case 'useai': {const f=findLine(b.dataset.id); f.l.text=f.l.ai; if(f.e.status==='draf') f.e.status='kerja'; commit(); break}
+    case 'fixname': {const e=curEp(p); const w=cekNama(e)[+b.dataset.i]; if(w){const re=new RegExp(w.salah.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'); w.line.text=w.line.text.replace(re,w.benar); if(e.status==='draf') e.status='kerja'; toast('Baris '+w.line.n+' diperbaiki.')} commit(); break}
+    case 'askfinal': UI.confirm='final'; render(); break;
+    case 'dofinal': {const e=curEp(p); if(blockers(e).length){UI.confirm=null; render(); toast('Masih ada baris kosong atau belum diterjemahkan.'); break} e.status='final'; e.finalBy=roleLabel(S.role); e.finalAt=stamp(); UI.confirm=null; log(pname(p)+': Ep '+e.no+' diunggah sebagai naskah final'); commit(); toast('Ep '+e.no+' terkunci dan masuk ke Recording Session.'); break}
+    case 'unlock': {const e=curEp(p); e.status='kerja'; e.scripted=false; log(pname(p)+': PM membuka kunci Ep '+e.no+' untuk revisi'); commit(); toast('Kunci dibuka. Scripting perlu dicek ulang.'); break}
+    case 'delkar': S.karakter=S.karakter.filter(k=>k.id!==b.dataset.id); commit(); break;
+    case 'delss': {const k=S.karakter.find(x=>x.id===b.dataset.id); if(k){ if(k.ssUrl) URL.revokeObjectURL(k.ssUrl); k.ss=''; k.ssUrl='' } commit(); break}
+    case 'evopen': UI.evalEp=+b.dataset.no; render(); break;
+    case 'evclose': UI.evalEp=null; render(); break;
+    case 'evdel': {const m=S.evaluasi[p.id]||{}; delete m[+b.dataset.no]; if(UI.evalEp===+b.dataset.no) UI.evalEp=null; commit(); toast('Penilaian Ep '+b.dataset.no+' dihapus.'); break}
+    case 'delist': S.istilah=S.istilah.filter(k=>k.id!==b.dataset.id); commit(); break;
+    case 'autodub': {const e=curEp(p); const m={}; S.karakter.forEach(k=>m[k.nama]=k.dubber); e.lines.forEach(l=>{if(l.tokoh&&m[l.tokoh]) l.dubber=m[l.tokoh]}); commit(); toast('Dubber diisi dari daftar karakter.'); break}
+    case 'scriptdone': {const e=curEp(p); e.scripted=true; log(pname(p)+': Ep '+e.no+' selesai scripting'); commit(); toast('Ep '+e.no+' siap direkam.'); break}
+    case 'recdub': UI.recDub=b.dataset.k; S.selLine=null; render(); break;
+    case 'selline': S.selLine=b.dataset.id; render(); break;
+    case 'ret': {const f=findLine(S.selLine); if(f){f.l.retake=Math.max(0,f.l.retake+(+b.dataset.d))} commit(); break}
+    case 'alasan': {const f=findLine(S.selLine); if(f){f.l.alasan=f.l.alasan===b.dataset.k?'':b.dataset.k} commit(); break}
+    case 'recsave': {const f=findLine(S.selLine); const v=((document.getElementById('recedit')||{}).value||'').trim(); if(!f) break;
+      if(!v){toast('Keterangan masih kosong. Tulis kalimat pengganti, atau biarkan kosong kalau tidak diganti.'); break}
+      if(v===f.l.text){toast('Kalimatnya sama dengan naskah final, jadi tidak perlu keterangan.'); break}
+      if(v===f.l.ganti){toast('Tidak ada perubahan.'); break}
+      f.l.hist.push({dari:spoken(f.l),ke:v,oleh:'Operator recording',at:stamp()}); f.l.ganti=v; f.l.alasan='naskah'; log(pname(f.p)+': Ep '+f.e.no+' baris '+f.l.n+' diganti di recording'); commit(); toast('Keterangan tersimpan. Subtitle di Finishing ikut memakai kalimat ini.'); break}
+    case 'recclear': {const f=findLine(S.selLine); if(f&&f.l.ganti){f.l.hist.push({dari:f.l.ganti,ke:f.l.text+' (kembali ke naskah final)',oleh:'Operator recording',at:stamp()}); f.l.ganti=''; commit(); toast('Keterangan dihapus. Subtitle kembali memakai naskah final.')} break}
+    case 'recdone': {const e=curEp(p); e.recorded=true; log(pname(p)+': Ep '+e.no+' selesai direkam'); commit(); toast('Ep '+e.no+' masuk ke Subtitle Finishing.'); break}
+    case 'unrec': {const e=curEp(p); e.recorded=false; e.subtitled=false; commit(); break}
+    case 'srt': UI.showSrt=!UI.showSrt; render(); break;
+    case 'copysrt': {const e=curEp(p); copy(makeSrt(e),'SRT disalin.'); break}
+    case 'subdone': {const e=curEp(p); e.subtitled=true; log(pname(p)+': subtitle Ep '+e.no+' terpasang'); commit(); toast('Subtitle Ep '+e.no+' ditandai terpasang.'); break}
+    case 'unsub': {const e=curEp(p); e.subtitled=false; commit(); break}
+    case 'toredub': {const e=curEp(p); UI.prefill={pid:p.id,ep:e.no,dep:'Finishing'}; UI.redubPid=p.id; const keep=UI.prefill; go('redub'); UI.prefill=keep; render(); break}
+    case 'rdep': UI.redubDep=b.dataset.k; render(); break;
+    case 'rst': UI.redubStatus=b.dataset.k; render(); break;
+    case 'aisum': if(UI.aiSum){UI.aiSum=false; render(); break} UI.busy='aisum'; render(); setTimeout(()=>{UI.busy=''; UI.aiSum=true; render()},700); break;
+    case 'csv': copy(csvOf(p),'Data CSV '+pname(p)+' disalin.'); break;
+  }
+});
+function copy(text,msg){
+  const done=()=>toast(msg);
+  try{ navigator.clipboard.writeText(text).then(done,()=>fallback()) }catch(e){fallback()}
+  function fallback(){UI.showSrt=true; render(); const pre=document.getElementById('srttext'); if(pre&&text.startsWith('1\n')){const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Teks sudah dipilih. Salin dengan Ctrl/Cmd + C.')} else {const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done()}catch(e){toast('Gagal menyalin.')} ta.remove()}}
+}
+document.addEventListener('change',ev=>{
+  const t=ev.target; const c=t.dataset.chg; const p=proj();
+  if(t.dataset.form!==undefined){UI.form[t.dataset.form]=t.type==='number'?+t.value:t.value; render(); return}
+  if(t.dataset.ss!==undefined){const k=S.karakter.find(x=>x.id===t.dataset.ss); if(k&&t.files&&t.files[0]){const f=t.files[0];
+      if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){t.value=''; toast('File harus gambar JPG, PNG, atau WEBP. Video tidak diterima di sini.'); return}
+      if(f.size>5*1024*1024){t.value=''; toast('Gambar terlalu besar (maks. 5 MB). Perkecil dulu screenshot-nya.'); return}
+      if(k.ssUrl) URL.revokeObjectURL(k.ssUrl); k.ss=f.name; k.ssUrl=URL.createObjectURL(f); commit(); toast('Screenshot '+k.nama+' terpasang. Hilang saat halaman ditutup.')} return}
+  if(t.dataset.file){UI.form[t.dataset.file]=t.files&&t.files[0]?t.files[0].name:''; return}
+  if(!c) return;
+  switch(c){
+    case 'role': S.role=t.value; UI.confirm=null; S.selLine=null; commit(); toast('Sekarang masuk sebagai '+roleLabel(S.role)+'.'); break;
+    case 'proj': if(UI.module==='redub'){UI.redubPid=t.value} else {S.pid=t.value; S.selLine=null; stopPlay()} commit(); break;
+    case 'ep': setEp(p,+t.value); S.selLine=null; UI.showSrt=false; commit(); break;
+    case 'rate': S.rate=+t.value; commit(); break;
+    case 'baca': {const k=S.karakter.find(x=>x.id===t.dataset.id); if(k) k.baca=t.value.trim(); save(); break}
+    case 'kode': {const m=S.evaluasi[p.id]=S.evaluasi[p.id]||{}; const o=m[UI.evalEp]=m[UI.evalEp]||{}; const raw=+t.value||0; o[t.dataset.k]=Math.max(0,Math.round(raw)); if(raw!==o[t.dataset.k]) toast('Jumlah kesalahan dihitung per kejadian, jadi dibulatkan ke '+o[t.dataset.k]+'.'); const id=t.id; commit();
+      const el=document.getElementById(id); if(el){el.focus(); try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}} break}
+    case 'mixing': {p.mixingDone=clamp(+t.value||0,0,p.n); log(pname(p)+': '+p.mixingDone+' dari '+p.n+' episode selesai mixing'); commit(); break}
+    case 'tokoh': {const f=findLine(t.dataset.id); f.l.tokoh=t.value; const k=S.karakter.find(k=>k.nama===t.value); if(k&&!f.l.dubber) f.l.dubber=k.dubber; commit(); break}
+    case 'dubber': {const f=findLine(t.dataset.id); f.l.dubber=t.value.trim(); commit(); break}
+    case 'rstatus': {const r=S.redub.find(x=>x.id===t.dataset.id); r.status=t.value; log(pname(proj(r.pid))+': redub Ep '+r.ep+' ('+r.dep+') '+t.value,r.pid); commit(); break}
+    case 'fee': {const v=+t.value||0; S.fee[t.dataset.k]=Math.max(0,v); if(v<0) toast('Fee tidak bisa minus, diganti jadi 0.'); commit(); break}
+  }
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.calc){UI.calc[t.dataset.calc]=t.value; const o=document.getElementById('calcout'); if(o) o.innerHTML=calcOut(); return}
+  if(t.dataset.chg==='kode'){const q=proj(); const m=S.evaluasi[q.id]=S.evaluasi[q.id]||{}; const o=m[UI.evalEp]=m[UI.evalEp]||{};
+    o[t.dataset.k]=Math.max(0,Math.round(+t.value||0)); save();
+    const sk=skorProj(q), one=skorEp(q,UI.evalEp);
+    const big=document.getElementById('skorbig'); if(big&&sk) big.textContent=sk.skor.toFixed(1).replace('.',',');
+    const bar=document.getElementById('skorbar'); if(bar&&sk) bar.style.width=sk.skor+'%';
+    const meta=document.getElementById('evmeta'); if(meta&&sk) meta.textContent=sk.n+' episode dinilai dari '+q.n+' · '+sk.err+' kesalahan dari '+sk.w+' kata';
+    const sum=document.getElementById('evsum'); if(sum&&one) sum.textContent=one.w+' kata · '+one.err+' kesalahan · skor '+one.skor.toFixed(1).replace('.',',');
+    return}
+  if(t.dataset.in!=='line') return;
+  const f=findLine(t.dataset.id); if(!f) return; f.l.text=t.value;
+  if(f.e.status==='draf'){f.e.status='kerja'; const chip=document.getElementById('epchip-'+f.e.no); if(chip) chip.innerHTML=epChip(f.e)}
+  const pen=document.getElementById('pen-'+f.l.id); if(pen) pen.innerHTML=penHtml(penanda(f.l,S.rate));
+  const cp=document.getElementById('cekpanel'); if(cp) cp.innerHTML=cekPanelHtml(f.e,true);
+  const rc=document.getElementById('redchip'); if(rc) rc.outerHTML=redChipHtml(f.e);
+  const fb=document.getElementById('finalbox'); if(fb){UI.confirm=null; fb.innerHTML=finalBox(f.p,f.e,f.e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length)}
+  save();
+});
+document.addEventListener('submit',ev=>{
+  const fm=ev.target; const k=fm.dataset.submit; if(!k) return; ev.preventDefault(); const val=id=>(document.getElementById(id)||{}).value||'';
+  if(k==='newproj'){const f=UI.form; if(UI.busy) return;
+    const errs=[]; if(!String(f.judul||'').trim()) errs.push('Judul proyek masih kosong.');
+    if(!(+f.n>=1&&+f.n<=200&&Number.isInteger(+f.n))) errs.push('Jumlah episode harus bilangan bulat 1 sampai 200.');
+    if(!(+f.menit>=1)) errs.push('Total durasi minimal 1 menit.');
+    if(!f.start) errs.push('Tanggal mulai belum dipilih.');
+    if(errs.length){UI.formErr=errs.join(' '); render(); return}
+    UI.formErr=''; UI.busy='newproj'; render(); setTimeout(()=>{UI.busy='';
+    const id='p'+Date.now().toString(36); const n=clamp(+f.n||1,1,200);
+    const np=makeProject({id,seed:n*7,judul:f.judul.trim(),n,menit:+f.menit||n,ago:Math.round((today0()-parseIso(f.start))/DAY),final:0,kerja:0,scripted:0,recorded:0,subtitled:0,mixing:0,team:{translator:f.translator,fitter:f.fitter,scripting:f.scripting,operator:f.operator}},S.karakter);
+    if(f.video) np.files.video=f.video; if(f.srt) np.files.srt=f.srt;
+    S.projects.push(np); S.pid=id; S.ep[id]=1; S.chat[id]=[]; S.evaluasi[id]={}; log(pname(np)+' dibuat: '+np.judul+', '+n+' episode',id); UI.form=null;
+    save(); go('papan'); toast('Proyek dibuat. Batas kirim '+fmtD(addDays(parseIso(np.start),8))+'.')},600); return}
+  if(k==='addkar'){const nm=val('k-nama').trim().replace(/\s+/g,' ');
+    if(!nm){toast('Nama tokoh masih kosong.'); return}
+    if(S.karakter.some(x=>x.nama.toLowerCase()===nm.toLowerCase())){toast('Tokoh "'+nm+'" sudah ada di daftar. Ubah datanya di tabel, jangan ditambah lagi.'); return}
+    S.karakter.push({id:'k'+Date.now().toString(36),nama:nm,ket:val('k-ket'),varian:val('k-var'),baca:val('k-baca'),ss:'',dubber:val('k-dub')}); commit(); toast('Tokoh ditambahkan.'); return}
+  if(k==='addeval'){const q=proj(); const no=+val('ev-ep'); if(!no) return; const m=S.evaluasi[q.id]=S.evaluasi[q.id]||{};
+    if(!m[no]){const o={}; KODE.forEach(x=>o[x[0]]=0); m[no]=o} UI.evalEp=no; commit(); toast('Ep '+no+' siap dinilai.'); return}
+  if(k==='addist'){const asal=val('i-asal').trim(), pakai=val('i-pakai').trim(), hindari=val('i-hindari').split(',').map(s=>s.trim()).filter(Boolean);
+    if(!asal||!pakai){toast('Kolom Asal dan Dipakai wajib diisi.'); return}
+    const pendek=hindari.filter(h=>h.length<3); if(pendek.length){toast('Kata yang dihindari minimal 3 huruf ("'+pendek.join('", "')+'" terlalu pendek, nanti cek nama salah tangkap).'); return}
+    if(S.istilah.some(x=>x.asal===asal)){toast('Istilah '+asal+' sudah ada.'); return}
+    S.istilah.push({id:'i'+Date.now().toString(36),asal,pakai,hindari:hindari.join(', ')}); commit(); toast('Istilah ditambahkan.'); return}
+  if(k==='addredub'){const rp=proj(val('rd-pid')), epn=+val('rd-ep'), wk=val('rd-waktu').trim(), ct=val('rd-catatan').trim();
+    if(!(Number.isInteger(epn)&&epn>=1&&epn<=rp.n)){toast('Nomor episode harus 1 sampai '+rp.n+' ('+pname(rp)+' punya '+rp.n+' episode).'); return}
+    const mw=wk.match(/^(\d{1,2}):(\d{2})$/); if(!mw||+mw[2]>59){toast('Waktu ditulis menit:detik, contoh 00:41 atau 1:05.'); return}
+    if(!ct){toast('Catatan masih kosong. Tulis apa yang perlu diredub dan kenapa.'); return}
+    const r={id:'r'+Date.now().toString(36),pid:val('rd-pid'),dep:val('rd-dep'),ep:+val('rd-ep'),waktu:val('rd-waktu'),tokoh:val('rd-tokoh'),catatan:val('rd-catatan').trim(),status:'belum',oleh:roleLabel(S.role),at:stamp()};
+    S.redub.unshift(r); UI.prefill=null; log('Catatan redub baru dari '+r.dep+' di '+pname(proj(r.pid))+', Ep '+r.ep,r.pid); commit(); toast('Catatan terkirim ke PM.'); return}
+  if(k==='chat'){const p=proj(); const text=val('chat-text').trim(); if(!text) return; const ref=val('chat-ref').trim();
+    if(ref){const rn=+ref.replace(/^ep\s*/i,''); if(!(Number.isInteger(rn)&&rn>=1&&rn<=p.n)){toast('Episode '+ref+' tidak ada. Proyek ini punya '+p.n+' episode.'); return}} (S.chat[p.id]=S.chat[p.id]||[]).push({who:roleLabel(S.role),text,ref:ref?('Ep '+ref.replace(/^ep\s*/i,'')):'',at:stamp()}); UI.chatRef=''; commit(); const ip=document.getElementById('chat-text'); if(ip) ip.focus(); return}
+});
+document.addEventListener('keydown',ev=>{
+  if(UI.module!=='recording'||!CAN.recEdit(S.role)) return; const tag=(ev.target.tagName||'').toLowerCase(); if(['input','textarea','select'].includes(tag)) return;
+  const p=proj(), e=curEp(p); const lines=e.lines.filter(l=>!UI.recDub||l.dubber===UI.recDub); const i=lines.findIndex(l=>l.id===S.selLine);
+  if(ev.key==='r'||ev.key==='R'){const f=findLine(S.selLine); if(f){f.l.retake++; commit(); ev.preventDefault()}}
+  else if(ev.key==='ArrowDown'&&i<lines.length-1){S.selLine=lines[i+1].id; render(); ev.preventDefault()}
+  else if(ev.key==='ArrowUp'&&i>0){S.selLine=lines[i-1].id; render(); ev.preventDefault()}
+});
+function fromHash(){const h=(location.hash||'').replace('#',''); if(MODULES.some(m=>m.k===h&&m.k!=='sep')) UI.module=h}
+window.addEventListener('hashchange',()=>{fromHash(); render()});
+
+function start(data){S=(data&&data.S)||load(); fromHash(); render()}
+if(window.claude&&window.claude.hot){try{window.claude.hot.snapshot(()=>({S}))}catch(e){}}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready){window.claude.hot.ready(start)} else {start((window.claude&&window.claude.hot&&window.claude.hot.data)||{})}
+})();
+</script>
+
+</body></html>
