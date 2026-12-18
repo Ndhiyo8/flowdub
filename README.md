@@ -2,7 +2,9 @@
 
 Prototipe platform kerja SOP pra-produksi naskah dubbing microdrama China, dibuat untuk Tugas Akhir mata kuliah *Product Development for Media Intelligence & OTT Media* (Produksi Media, Vokasi UI).
 
-**Coba langsung:** buka tautan GitHub Pages repositori ini (Settings → Pages), atau unduh `index.html` lalu buka di browser. Tidak perlu instalasi.
+> *Perbaiki naskahnya, ringankan beban sesudahnya.*
+
+**Coba langsung:** **https://ndhiyo8.github.io/flowdub/** (tanpa login, tanpa instalasi).
 
 > ⚠️ **DATA CONTOH BUATAN.** Semua proyek, judul, naskah, nama tokoh, dubber, dan staf di aplikasi ini fiktif dan dibuat sendiri untuk latihan. Bukan data, naskah, atau orang RHS Studio.
 
@@ -79,7 +81,7 @@ Nilai kosong ditampilkan jujur: retake untuk episode yang belum direkam tertulis
 
 ## 7. Cara menjalankan
 
-**Online:** buka tautan GitHub Pages repositori ini.
+**Online:** buka https://ndhiyo8.github.io/flowdub/
 
 **Lokal:**
 1. Unduh `index.html` (tombol *Code → Download ZIP*, lalu ekstrak).
