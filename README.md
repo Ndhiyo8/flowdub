@@ -27,6 +27,8 @@ Halaman depan adalah landing page produk. Tombol **Coba demo** membuka halaman p
 | Operator recording, Mixing, QC, Finishing | Lembar recording, retake, catatan redub, mixing, subtitle |
 | Pimpinan studio | Progres semua proyek, skor mutu naskah, biaya |
 
+Menu **Settings** (ikon roda gigi di kanan atas) mengatur tema **Sistem / Terang / Gelap** dan bahasa **Indonesia / English**. Nama tools tetap English di kedua bahasa; isi naskah (dialog, nama tokoh, judul proyek, chat) tidak diterjemahkan.
+
 Setiap peran punya **Tugas Saya** (daftar pekerjaan + notifikasi serah-terima) dan **SOP Journey** (langkah kerja berurutan). **Chat** dibagi per room: Umum untuk semua tim dan room PM untuk tiap tim. Peran lain bisa dihubungi dengan tag `@peran`, dan yang di-tag mendapat notifikasi.
 
 ## 3. Arsitektur
