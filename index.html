@@ -56,7 +56,7 @@ button,select,input,textarea{font:inherit; color:inherit}
 .iconbtn{position:relative; background:var(--nav-2); color:#f3f2f1; border:1px solid #2c6262; border-radius:8px; padding:6px 10px; cursor:pointer; white-space:nowrap}
 .iconbtn .dot{position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; border-radius:9px; background:var(--accent); color:var(--accent-fg); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px}
 .shell{display:grid; grid-template-columns:232px minmax(0,1fr); align-items:start}
-.nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 56px); max-height:calc(100vh - 56px); overflow:auto; background:var(--nav-2); padding:12px 10px 20px; display:flex; flex-direction:column; gap:2px; min-height:calc(100vh - 56px)}
+.nav{position:sticky; top:var(--toph,56px); max-height:calc(100vh - var(--toph,56px)); overflow:auto; background:var(--nav-2); padding:12px 10px 20px; display:flex; flex-direction:column; gap:2px; min-height:calc(100vh - var(--toph,56px))}
 .nav button{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; text-align:left; background:transparent; border:0; color:var(--nav-fg); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px}
 .nav button:hover{background:rgba(255,255,255,.06)}
 .nav button[aria-current="page"]{background:var(--accent); color:var(--accent-fg); font-weight:600}
@@ -113,7 +113,7 @@ table.t tr.click:hover td{background:var(--surface-2)}
 .bar{height:8px; border-radius:4px; background:var(--surface-2); overflow:hidden}
 .bar > i{display:block; height:100%; background:var(--teal); border-radius:4px}
 .empty{padding:28px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:12px}
-.note{border-left:4px solid var(--accent); background:var(--surface); padding:10px 14px; border-radius:8px; font-size:13px; color:var(--muted)}
+.note{border:1px solid color-mix(in srgb, var(--accent) 70%, var(--line)); background:color-mix(in srgb, var(--accent) 14%, var(--surface)); padding:10px 14px; border-radius:8px; font-size:13px; color:var(--fg)}
 .lockcard{max-width:560px; margin:40px auto; text-align:center}
 .lockcard .ic{width:48px; height:48px; border-radius:24px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; margin:0 auto 12px}
 .confirm{border:1px solid var(--warn); background:var(--warn-soft); color:var(--fg); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px}
@@ -141,7 +141,10 @@ table.t tr.click:hover td{background:var(--surface-2)}
 /* naskah */
 .work{display:grid; grid-template-columns:168px minmax(0,1fr); gap:16px; align-items:start}
 @media (max-width:1000px){ .work{grid-template-columns:minmax(0,1fr)} }
-.videocol{position:sticky; top:calc(env(safe-area-inset-top,0px) + 68px); display:flex; flex-direction:column; gap:10px; min-width:0}
+/* kolom video setinggi tabel, jadi pemutar tetap menempel di bawah header sampai baris terakhir */
+.vcolwrap{align-self:stretch; min-width:0}
+.videocol .small.muted{font-size:12px}
+.videocol{position:sticky; top:calc(var(--toph,56px) + 12px); max-height:calc(100vh - var(--toph,56px) - 90px); overflow-y:auto; scrollbar-width:thin; display:flex; flex-direction:column; gap:10px; min-width:0}
 @media (max-width:1000px){ .videocol{position:static; flex-direction:row; align-items:flex-start; flex-wrap:wrap} }
 .videocol .video{width:100%; max-width:168px}
 .eplist{display:flex; flex-direction:column; gap:2px; max-height:560px; overflow:auto; padding-right:4px}
@@ -219,6 +222,105 @@ pre.srt{font-family:var(--f-mono); font-size:12.5px; background:var(--surface-2)
 /* v2: banner kejujuran, 2 tab, penjelas */
 .honest{background:var(--accent); color:var(--accent-fg); font-size:12.5px; font-weight:700; letter-spacing:.03em; text-align:center; padding:6px 16px; line-height:1.4}
 .honest span{font-weight:500; letter-spacing:0}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+/* Glossarium: video kiri, kartu tokoh kanan */
+.glosgrid{display:grid; grid-template-columns:minmax(260px,320px) minmax(0,1fr); gap:16px; align-items:start; margin-top:14px}
+.glosvid{position:sticky; top:calc(var(--toph,56px) + 12px)}
+.glosvid video{width:100%; max-height:52vh; background:#000; border-radius:10px; display:block}
+.epnav{display:flex; gap:6px; align-items:center}
+.glosstat{display:flex; flex-wrap:wrap; gap:4px 12px; color:var(--muted)}
+.kgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px}
+.kcard{display:flex; gap:12px; border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--surface)}
+.kcard.pending{border-color:var(--warn)}
+.kfoto{flex:0 0 84px}
+.kfoto img,.kfoto .ssph{width:84px; height:112px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; color:var(--muted)}
+.kmain{display:flex; flex-direction:column; gap:5px; min-width:0; flex:1}
+.kname{font-size:15px}
+.kedit{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:6px; margin-top:4px}
+.kedit .f{font-size:12px}
+.kact{gap:6px; margin-top:4px}
+.kact select{max-width:140px}
+.scgrid{display:grid; grid-template-columns:minmax(240px,300px) minmax(0,1fr); gap:16px; align-items:start; margin-top:14px}
+.kmini{display:flex; flex-direction:column; gap:6px; max-height:32vh; overflow:auto}
+.kchip{display:flex; gap:8px; align-items:center; font-size:12px; line-height:1.3}
+.kchip img,.kchip .ssph{width:30px; height:38px; flex:0 0 30px; object-fit:cover; border-radius:6px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; color:var(--muted)}
+@media (max-width:860px){ .scgrid{grid-template-columns:1fr} }
+@media (max-width:860px){ .glosgrid{grid-template-columns:1fr} .glosvid{position:static} }
+.glostbl th.grp{font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--teal); border-bottom:1px solid var(--line)}
+.glostbl td{vertical-align:top}
+.glostbl input,.glostbl select{width:100%; box-sizing:border-box}
+.chatgrid{display:grid; grid-template-columns:minmax(200px,250px) minmax(0,1fr); gap:16px; align-items:start; margin-top:14px}
+.roomlist{gap:4px}
+.room{display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; text-align:left; padding:8px 10px; border-radius:8px; border:1px solid transparent; background:transparent; color:inherit; font:inherit; cursor:pointer}
+.room:hover{background:var(--surface-2)}
+.room.on{background:var(--teal-soft); border-color:var(--teal); font-weight:600}
+/* landing page */
+.lp{max-width:1180px; margin:0 auto; padding:0 max(20px, env(safe-area-inset-left,0px)) 40px}
+.lphero{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:48px; align-items:center; padding:64px 0 72px}
+.lpeyebrow{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px}
+.lphero h1{font-size:clamp(32px,4.2vw,52px); line-height:1.08; letter-spacing:-.02em; font-weight:800}
+.lplead{font-size:17.5px; line-height:1.6; color:var(--muted); margin:18px 0 26px; max-width:56ch}
+.lpcta{gap:10px; margin-bottom:12px}
+.btn.lg{padding:12px 22px; font-size:15.5px; border-radius:12px; text-decoration:none}
+.lpmock{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.35); overflow:hidden; font-size:13.5px}
+.lpmock-bar{display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--surface-2)}
+.lpmock-bar span{width:9px; height:9px; border-radius:50%; background:var(--line)}
+.lpmock-bar b{margin-left:8px; font-size:12.5px}
+.lpmock-row{display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 14px; border-bottom:1px solid var(--line)}
+.lpmock-row:nth-child(3){background:var(--bad-soft)}
+.lpmock-foot{display:flex; gap:10px; align-items:center; padding:12px 14px}
+.lpflag{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap}
+.lpflag.ok{background:var(--ok-soft); color:var(--ok)}
+.lpflag.warn{background:var(--warn-soft); color:var(--warn)}
+.lpflag.bad{background:var(--bad-soft); color:var(--bad)}
+.lpsec{padding:56px 0; border-top:1px solid var(--line); scroll-margin-top:calc(var(--toph,60px) + 8px)}
+.lph2{font-size:clamp(22px,2.4vw,30px); font-weight:800; letter-spacing:-.01em; margin-bottom:22px}
+.lpsub{max-width:60ch; margin:-10px 0 24px; font-size:15.5px}
+.lpgrid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.lpgrid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.lpcard,.lpfeat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px}
+.lpcard h3,.lpfeat h3{font-size:16.5px}
+.lpcard p,.lpfeat p{font-size:14.5px; line-height:1.55}
+.lpsol{margin-top:auto; padding-top:10px; border-top:1px dashed var(--line)}
+.lpsol b{color:var(--accent)}
+.lpnum{font-size:13px; font-weight:700; color:var(--accent)}
+.lpflow{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; counter-reset:none}
+.lpflow li{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 12px; display:flex; flex-direction:column; gap:6px; position:relative}
+.lpflow li span{width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-fg); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center}
+.lpflow li b{font-size:14px; line-height:1.3}
+.lpband{display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin:24px 0 8px; padding:32px; border-radius:18px; background:var(--teal-soft); border:1px solid var(--teal)}
+.lpband h2{font-size:26px; font-weight:800; margin-bottom:6px}
+.lpband p{color:var(--muted)}
+.lpfoot{padding:24px 0 8px; text-align:center}
+.lpnav{display:flex; gap:18px}
+.lpnav a{color:var(--nav-fg); text-decoration:none; font-weight:600}
+.lpnav a:hover{text-decoration:underline}
+@media (max-width:980px){ .lphero{grid-template-columns:1fr; padding:40px 0 48px} .lpgrid3{grid-template-columns:1fr} .lpflow{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .lpgrid2{grid-template-columns:1fr} .lpnav{display:none} .lpmock-row{grid-template-columns:52px minmax(0,1fr)} .lpmock-row .lpflag{grid-column:2; justify-self:start} }
+.loginwrap.loginsplit{flex-direction:unset}
+.loginpick{display:flex; flex-direction:column; gap:22px; min-width:0}
+.loginwrap.loginsplit{display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,400px); gap:28px; align-items:start; max-width:1180px}
+.about{position:sticky; top:calc(var(--toph,56px) + 16px); gap:14px}
+.about h2{margin:0}
+.aboutlead{margin:0; font-size:15px}
+.aboutlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.aboutlist li{display:flex; flex-direction:column; gap:2px; padding-left:12px; border-left:3px solid var(--teal)}
+.aboutlist li span{color:var(--muted); font-size:13.5px; line-height:1.45}
+.flowline{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px; font-size:12.5px}
+.flowline li{padding:3px 8px; border:1px solid var(--line); border-radius:999px}
+.flowline li:not(:last-child)::after{content:"→"; margin-left:8px; color:var(--muted)}
+.aboutout{margin:0; font-weight:600; color:var(--accent)}
+@media (max-width:900px){ .loginsplit{grid-template-columns:1fr} .about{position:static} }
+.brandlink{color:inherit; text-decoration:none}
+.brandlink:hover b{text-decoration:underline; text-underline-offset:3px}
+.mention{color:var(--teal); font-weight:700}
+.attach{display:inline-block; margin-top:4px; padding:4px 8px; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:inherit; font-size:13px}
+@media (max-width:760px){ .chatgrid{grid-template-columns:1fr} }
+.crewrow{border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:8px}
+.crewrange{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.crewrange input{width:76px}
+/* catatan data menempel di header, mengisi sisa baris (sebaris dengan tombol Atur ulang saat header terlipat) */
+.honest.inhead{flex:1 1 560px; min-width:0; border-radius:10px; text-align:left; padding:6px 12px; font-size:12px}
 .tabs{display:inline-flex; gap:4px; background:var(--nav-2); border:1px solid #2c6262; border-radius:10px; padding:3px}
 .tabs button{border:0; background:transparent; color:var(--nav-fg); padding:5px 12px; border-radius:7px; cursor:pointer; font-size:13px; white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--accent); color:var(--accent-fg); font-weight:700}
@@ -234,6 +336,98 @@ pre.srt{font-family:var(--f-mono); font-size:12.5px; background:var(--surface-2)
 .loading{display:inline-flex; align-items:center; gap:8px}
 .loading i{width:14px; height:14px; border-radius:7px; border:2px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* polish (impeccable): permukaan browser, fokus di area gelap, transisi, target sentuh, daftar episode di layar sempit */
+::selection{background:var(--accent); color:var(--accent-fg)}
+html{accent-color:var(--teal); scrollbar-color:color-mix(in srgb, var(--muted) 55%, transparent) transparent}
+input,textarea{caret-color:var(--teal)}
+a{color:var(--teal); text-underline-offset:3px}
+.top :focus-visible,.nav :focus-visible,.honest :focus-visible{outline-color:var(--accent)}
+.nav{scrollbar-color:rgba(255,255,255,.22) transparent}
+.btn,.iconbtn,.nav button,.tabs button,.seg button,.eplist button,.reason button,.flow4 button,.upl,table.t tr.click td{transition:background-color .16s cubic-bezier(.22,1,.36,1), border-color .16s cubic-bezier(.22,1,.36,1), color .16s cubic-bezier(.22,1,.36,1), box-shadow .16s cubic-bezier(.22,1,.36,1)}
+.btn:disabled:hover{border-color:var(--line)}
+.btn.primary:disabled:hover{border-color:var(--brand)}
+.iconbtn:hover,.rolebox select:hover{border-color:#4f8f8f}
+.tabs button:not([aria-selected="true"]):hover{background:rgba(255,255,255,.08)}
+.dech{font-size:15px; font-weight:700; color:var(--teal)}
+@media (pointer:coarse){
+  .btn,.iconbtn,.tabs button,.seg button,.nav button,.eplist button,.reason button{min-height:40px}
+  .btn.sm{min-height:36px; padding-inline:12px}
+}
+@media (max-width:600px){ .top{position:relative} }
+/* menu samping bisa dibuka-tutup */
+.shell.navclosed{grid-template-columns:minmax(0,1fr)}
+.shell.navclosed .nav{display:none}
+.menubtn{display:inline-flex; align-items:center; gap:8px}
+.menubtn svg{flex-shrink:0}
+@media (max-width:860px){ .nav{flex-direction:column; overflow-x:visible} .nav button{width:100%} .nav .sep{height:1px; width:auto; margin:6px 4px} }
+/* tabel naskah: lebar tetap, tidak bisa digeser kanan-kiri, hanya scroll atas-bawah */
+/* clip (bukan hidden) supaya judul kolom bisa menempel di bawah header saat halaman di-scroll */
+.tblwrap.nohs{overflow-x:clip; overflow-y:visible}
+table.naskahtbl{table-layout:fixed; width:100%}
+table.naskahtbl thead th{top:var(--toph,0px); z-index:3; box-shadow:0 1px 0 var(--line)}
+table.naskahtbl td:first-child{white-space:nowrap; overflow-wrap:normal}
+table.naskahtbl th:nth-child(1){width:48px} table.naskahtbl th:nth-child(2){width:92px} table.naskahtbl th:nth-child(3){width:22%} table.naskahtbl th:nth-child(4){width:26%}
+table.naskahtbl td{overflow-wrap:anywhere}
+table.naskahtbl .lineedit{width:100%; box-sizing:border-box; resize:vertical}
+.lineedit.edited{border-color:var(--accent); box-shadow:inset 4px 0 0 var(--accent)}
+.editkey{display:inline-block; width:14px; height:14px; border:1px solid var(--accent); box-shadow:inset 3px 0 0 var(--accent); border-radius:3px; vertical-align:-2px; margin-right:4px}
+@media (max-width:640px){
+  table.naskahtbl thead{display:none}
+  table.naskahtbl tr{display:grid; grid-template-columns:auto 1fr; column-gap:8px; border-top:1px solid var(--line); padding:8px 10px}
+  table.naskahtbl td{display:block; border-top:0; padding:2px 0}
+  table.naskahtbl td:nth-child(3),table.naskahtbl td:nth-child(4),table.naskahtbl td:nth-child(5){grid-column:1 / -1}
+  table.naskahtbl td:nth-child(4)::before{content:'Draf AI'; display:block; font-size:11px; color:var(--muted)}
+  table.naskahtbl td:nth-child(5)::before{content:'Adaptasi'; display:block; font-size:11px; color:var(--muted); margin-top:4px}
+}
+/* pemutar video asli + sinkron baris */
+.realvid{display:flex; flex-direction:column; gap:6px; width:100%}
+.realvid video{width:100%; max-height:46vh; background:#001f1f; border-radius:12px; display:block}
+.capbox{min-height:2.6em; background:#002424; color:#f3f2f1; border-radius:8px; padding:6px 9px; font-size:13.5px; line-height:1.35; text-align:center}
+.nowbox{display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 10px}
+.nowbox b{font-family:var(--f-mono); font-size:13px; flex:1 1 100%}
+.tcbtn{border:0; background:none; padding:2px 4px; margin:-2px -4px; border-radius:6px; font:inherit; font-family:var(--f-mono); color:var(--teal); cursor:pointer; white-space:nowrap}
+.tcbtn:hover{background:color-mix(in srgb, var(--teal) 12%, transparent)}
+/* serah terima */
+.flowsteps{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px; font-size:12px}
+.flowsteps li{padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface)}
+.flowsteps li.done{color:var(--teal); border-color:color-mix(in srgb, var(--teal) 40%, var(--line))}
+.flowsteps li.cur{background:var(--accent); color:var(--accent-fg); border-color:var(--accent); font-weight:700}
+.handcard{border:2px solid color-mix(in srgb, var(--accent) 85%, var(--line))}
+.handbtn{width:100%; min-height:46px; font-size:15px; justify-content:center}
+/* Tugas Saya */
+.tugasgrid{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:14px; align-items:start; margin-top:14px}
+@media (max-width:900px){ .tugasgrid{grid-template-columns:1fr} }
+.tasklist{display:flex; flex-direction:column; gap:8px}
+.task{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+.task.isnew{border-color:color-mix(in srgb, var(--accent) 85%, var(--line)); background:color-mix(in srgb, var(--accent) 12%, var(--surface))}
+.tk-main{min-width:0; display:flex; flex-direction:column; gap:2px}
+@media (max-width:600px){ .task{flex-direction:column; align-items:stretch} }
+.chain{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px}
+.chain b{background:var(--accent); color:var(--accent-fg); padding:2px 8px; border-radius:999px}
+/* halaman masuk per peran */
+.login{padding:28px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.loginwrap{max-width:880px; margin:0 auto; display:flex; flex-direction:column; gap:22px}
+.loginhead{display:flex; flex-direction:column; gap:8px; max-width:68ch}
+.loginhead h1{font-size:28px}
+.loginhead .sub{font-size:16px; color:var(--fg); line-height:1.55}
+.rolegroup{display:flex; flex-direction:column; gap:10px}
+.rolegroup h2{font-size:14px; color:var(--muted); font-weight:600}
+.rolelist{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px}
+.rolecard{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:12px; row-gap:3px; align-items:center; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:13px 14px; cursor:pointer; color:var(--fg); transition:border-color .16s cubic-bezier(.22,1,.36,1), box-shadow .16s cubic-bezier(.22,1,.36,1), transform .16s cubic-bezier(.22,1,.36,1)}
+.rolecard:hover{border-color:var(--teal); box-shadow:0 4px 14px rgba(0,55,55,.10); transform:translateY(-1px)}
+.rolecard:active{transform:none}
+.rc-t{font-weight:700; font-size:15px}
+.rc-d{grid-column:1; font-size:13px; color:var(--muted)}
+.rc-go{grid-column:2; grid-row:1 / span 2; color:var(--teal); display:flex}
+.rolegroup:first-of-type .rolecard{border-color:color-mix(in srgb, var(--accent) 80%, var(--line)); background:color-mix(in srgb, var(--accent) 12%, var(--surface))}
+.rolename{color:#f3f2f1}
+.linkbtn{border:0; background:none; padding:0; color:var(--teal); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+@media (max-width:1000px){
+  .eplist{flex-direction:row; max-height:none; overflow-x:auto; overflow-y:hidden; padding:0 0 6px; gap:6px; scroll-snap-type:x proximity}
+  .eplist button{flex:0 0 auto; flex-direction:column; align-items:flex-start; gap:2px; border:1px solid var(--line); background:var(--surface); scroll-snap-align:start}
+  .eplist button[aria-current="true"]{border-color:var(--teal)}
+  .eplist .empty{flex:1 0 100%}
+}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
 </style>
 
@@ -280,31 +474,37 @@ const STAGES=[{k:'naskah',label:'Naskah',from:1,to:3},{k:'recording',label:'Reco
 const stageOfDay=d=>(STAGES.find(s=>d>=s.from&&d<=s.to)||STAGES[3]);
 const STAFF={translator:['Rani','Galih','Putri'],fitter:['Dimas','Laras'],scripting:['Sasa & Bima','Tegar & Nia'],operator:['Yoga','Arif']};
 
+/* Draf AI = hasil asli Gemini API (cache), bukan ketikan manual. Dibuat sekali lewat skrip lokal; API key dibaca dari .env dan tidak ada di file ini. */
+const AI_META={model:'gemini-3.8-flash',tgl:'18 Des 2026',prompt:'Templat prompt RHS Studio (Lampiran 2 proposal skripsi)'};
+/* Proyek B: 10 episode asli (video & SRT di sources/aset dracin AI example/china ver). l = [mulai, selesai, Mandarin, draf AI Gemini]. */
+const DRACIN=[{"src":"lr-1 (1)","l":[[8.2,9.8,"老大好！","Selamat pagi, Bos!"],[22.8,25,"你们快看！有人跳楼！","Coba lihat! Ada yang melompat!"],[41.2,43,"老大！","Bos!"],[44.2,46,"插播一条紧急新闻。","Berita darurat terkini."],[46.1,48.3,"黑蛇集团掌权人金野，","Pemimpin Grup Ular Hitam, Jin Ye,"],[48.35,50,"因见义勇为抢救无效去世。","dinyatakan meninggal dunia usai menolong orang."],[50.1,53,"这黑蛇集团黑白两道通吃，","Grup ini berkuasa penuh di dunia hitam."],[53.05,55,"如今掌权人去世，","Kini pemimpinnya tewas,"],[55.05,58,"看来海城的天要变了。","tampaknya kota Haicheng bakal guncang."],[62.3,64,"我没死？","Aku... belum mati?"],[65,67.5,"小姐，您终于醒了！","Nona, Anda akhirnya sadar!"],[67.8,69,"小姐？","Nona?"],[69.1,71,"我这就去告诉老爷夫人！","Aku kabari Tuan dan Nyonya dulu!"],[73.8,75.5,"我没死？","Aku masih hidup?"],[80.8,84.2,"我竟然魂穿成了那个坠楼的少女？","Jiwaku pindah ke gadis yang jatuh tadi?"],[87.5,89.2,"孽女！","Anak durhaka!"],[89.25,92,"你嫉妒心玥能参加国际钢琴赛，","Kamu iri Xinyue ikut lomba piano dunia,"],[92.05,93.5,"竟想推她下楼！","sampai tega mendorongnya!"],[93.6,96.5,"我夏家怎么养出你这么恶毒的东西！","Keluarga Xia tak sudi punya anak keji!"],[98.4,99.8,"你们是谁？","Kalian siapa?"],[100.2,102.8,"姐姐，你怎么装失忆呢？","Kakak, kenapa kamu pura-pura amnesia?"],[103.2,105.2,"爸，妈，都怪我。","Ayah, Ibu, ini salahku."],[105.25,107.7,"姐姐推我的时候我不应该反抗的，","Waktu Kakak mendorongku, seharusnya aku diam saja."],[107.75,110,"这样姐姐就不会失足摔下去，","Jadi Kakak tidak terpeleset dan jatuh,"],[110.05,112.6,"也不会变成现在这样子了。","hingga tidak jadi seperti sekarang."],[113.2,115.2,"没摔死你！","Kenapa tidak mati saja!"],[119.3,121.8,"一个农村来的真千金，","Dasar anak desa rendahan,"],[121.85,124.8,"休想和我争夺爸爸妈妈和哥哥的宠爱！","jangan mimpi merebut kasih sayang mereka!"],[125.2,127,"让你欺负我妹！","Beraninya kamu sentuh adikku!"],[127.05,128.8,"打死你！我打死你！","Kuhabisi kamu! Rasakan ini!"],[128.9,130.5,"你给我等着！","Tunggu saja pembalasanku!"],[130.8,132.1,"很好。","Baguslah."],[132.15,135,"从前那个任人拿捏的夏念安已经死了。","Xia Nian\u0027an yang lemah kini sudah mati."],[137.2,139.2,"现在住在这具身体里的，","Kini yang ada di tubuh ini,"],[139.25,141,"是我金野。","adalah aku, Jin Ye."],[145.5,147.2,"救命啊！","Tolong aku!"],[149.8,152,"不是说我推你下楼吗？","Katanya aku dorong kamu?"],[152.05,153.8,"那我就让你看看，","Biar kuperlihatkan padamu,"],[153.85,156.5,"什么叫做推人下楼！","seperti apa rasanya didorong jatuh sungguhan!"]]},{"src":"lr-3","l":[[11.5,14.7,"白总，您大驾光临是……","Presdir Bai, kehadiran Anda ke mari..."],[15.5,17.3,"你女儿害死我们老大！","Putri kalian bunuh bos kami!"],[17.4,20.5,"要让你们全家偿命！","Kalian sekeluarga harus bayar nyawa!"],[24,26.5,"黑蛇集团……完了，全完了！","Grup Ular Hitam... Habis, tamat sudah!"],[26.6,30.2,"那可是囊括我国所有行业 资产无法估量的顶级财阀！","Itu konglomerat raksasa penguasa semua bisnis!"],[30.3,33.2,"被他们盯上只有死路一条啊！","Diincar mereka, hanya ada mati!"],[33.3,37.5,"夏妮安，是她跳楼砸死了你们老大， 冤有头债有主，你们去找她！","Xia Ni\u0027an pelakunya! Cari saja dia!"],[37.6,43.5,"对，白总，我们都看见了， 是姐姐她害死了靳爷大人，我们一家是无辜的！","Benar, Presdir Bai! Bukan salah kami!"],[47.5,54.5,"求白总高抬贵手，夏妮安那个孽女昨晚就跟我们断绝关系了。 你要杀要剐，把她带走便是。","Ampuni kami, dia sudah kami usir!"],[54.6,59.5,"对对对，她不是我们夏家的人， 你们去抓她，抓她！","Dia bukan lagi anggota keluarga kami!"],[59.6,61.2,"都他妈给我闭嘴！","Kalian semua tutup mulut!"],[65.5,68.2,"她身上流着你们的血，就是一家人。","Kalian sedarah, tetap satu keluarga!"],[68.3,73.2,"来人，把他们都给我带去 老大灵前磕头谢罪！","Bawa mereka bersujud di makam Bos!"],[73.3,76.2,"谁敢反抗，腿打断！","Yang berani melawan, patahkan kakinya!"],[78.5,80.5,"夏妮安你这个祸害！","Xia Ni\u0027an pembawa sial!"],[80.6,83.5,"我们夏家被你害惨了！","Keluarga Xia hancur karenamu!"],[103,106,"老大为救你而死， 你居然还敢放肆！","Bos mati demi kamu, beraninya melawan!"],[116,119,"敢动白总和冷总， 你活腻了！","Berani usik mereka, bosan hidup ya!"],[124,126.8,"白鹰，冷寻，姜淮。","Bai Ying, Leng Xun, Jiang Huai."],[127,131.2,"我都变成了手无缚鸡之力的学生了， 你们还打不过我。","Aku jadi anak lemah, kalian tetap kalah."],[131.5,134.8,"菜，就多练。","Payah, banyak latihan sana."],[136.8,139.2,"菜，就多练。","Payah, banyak latihan."],[139.3,142,"菜，就多练。","Payah, banyak latihan."],[142.1,144.2,"菜，就多练。","Payah, banyak latihan."],[144.5,147.5,"你到底是谁？ 你到底是谁？！","Kamu sebenarnya siapa? Siapa kamu?!"],[150.5,152,"我是靳野。","Aku Jin Ye."],[152.1,154.2,"你少胡说八道！ 我们老大已经……","Jangan omong kosong! Bos kami sudah..."],[157,162.2,"三年前你屁股中枪， 是我在野外亲手给你挖的子弹，缝的针。","Tiga tahun lalu, aku keluarkan peluru bokongmu."],[162.8,166.5,"想让我当着这么多人面， 说说你哭爹喊娘的细节？","Perlu kuceritakan pas kamu nangis menjerit?"],[167.5,170,"还有你，姜淮。 一年前你被人仙人跳，","Dan kamu, Jiang Huai, setahun lalu dijebak wanita."],[170.1,173.5,"那女的左胸口有颗红痣， 我没记错吧？","Dada kirinya bertahi lalat, aku benar, \u0027kan?"],[174.5,178,"这事只有我和老大知道， 难道她真的是老大？","Cuma aku dan Bos yang tahu ini..."],[179,181,"至于你，白鹰……","Lalu kamu, Bai Ying..."],[184.5,189,"好了老大，不用说了，我信！ 哥几个，叫老大！","Cukup, aku percaya! Semuanya, beri hormat!"],[189.5,191,"老大！","Bos!"],[191.1,195.5,"还行，眼神和脑子都没退步， 总算认出来了。","Mata dan otak kalian masih berfungsi rupanya."],[196,200.5,"老大，这到底怎么回事啊？ 您怎么变成了学生妹了？","Kenapa jadi anak sekolah begini, Bos?"],[201,206,"这新壳子也太朴素了吧？ 又黑又瘦。","Tubuh baru ini kurus, gelap, dan polos."],[206.1,208.5,"还飞机场！","Dada rata pula!"],[209,213.2,"苍天啊，请把我们之前那个 前凸后翘颜值爆表的老大还给我们吧！","Tuhan, tolong kembalikan Bos kami yang seksi!"],[213.3,214.8,"聒噪。","Berisik."],[218.5,221,"不过这张脸，","Tapi wajah ini,"],[221.2,224.5,"确实该好好弄一弄。","memang harus sedikit dirombak."]]},{"src":"lr-5","l":[[4.5,6.1,"同学，你坐的是我的位置，","Teman, kamu menduduki kursiku."],[6.1,8.8,"我们只是想让你让一下，你怎么能动手呢？","Kami cuma minta kamu pindah, kenapa malah main tangan?"],[9,12.7,"夏心月，一晚不见，你，不认识我了吗？","Xia Xinyue, semalam tak bertemu, kamu sudah lupa padaku?"],[13,13.9,"你是……","Kamu..."],[14,16.2,"我是，夏、念、安。","Aku... Xia... Nian... an."],[17.2,19.2,"什么？你是夏念安？","Apa? Kamu Xia Nian\u0027an?"],[19.3,21.5,"她一个土包子怎么变得这么好看了？","Si udik itu, kok bisa secantik ini?"],[22.1,24.3,"不行，夏念安变得这么好看，","Gawat, Xia Nian\u0027an jadi secantik ini."],[24.6,26.8,"我绝不能让她抢走属于我的光芒。","Aku tak boleh biarkan dia merebut perhatian dariku."],[26.9,29.9,"我要想个办法，让大家都厌恶她。","Aku harus cari akal agar semua membencinya."],[30.8,33.1,"姐姐，你昨晚跑去哪里了？","Kak, semalam kamu pergi ke mana?"],[33.1,35.5,"你一夜没回家，可把我跟爸妈还有哥哥担心坏了！","Kamu tak pulang, bikin kami semua cemas!"],[36,38.2,"什么？夏念安居然夜不归宿？","Apa? Xia Nian\u0027an semalam tak pulang?"],[38.5,40.7,"她一个女高中生，晚上不回家，","Dia masih anak SMA, malam-malam keluyuran,"],[40.7,43.4,"该不会是跟野男人鬼混去了吧？","jangan-jangan main sama pria hidung belang?"],[44,46.2,"姐姐，你肚子里该不会已经有野男人的种了吧？","Kak, kamu jangan-jangan sudah hamil anak liar?"],[46.2,48.8,"我现在就给爸妈打电话，让他们带你去医院检查！","Kutelepon orang tua kita untuk membawamu periksa!"],[49.3,51,"一个乡巴佬，干什么！","Dasar udik, mau apa kamu?!"],[53.9,56.3,"身为学生，你们不以学习为重，","Sebagai murid, bukannya fokus belajar,"],[56.4,59.3,"反而喜欢张口闭口用黄色废料诬陷人。","malah sibuk memfitnah orang dengan pikiran kotor."],[59.6,62.1,"那我就让你知道造谣会受到什么惩罚！","Biar kuberi tahu akibat suka menebar fitnah!"],[63.5,65.4,"我的手臂！","Lenganku!"],[65.9,68.8,"三分钟之内，你去医务室还能把胳膊接上。","Dalam tiga menit, ke UKS agar disambung."],[69,71.5,"晚了，可就是终身残废。","Kalau terlambat, kamu bakal cacat selamanya."],[75,78.5,"我学习的时候，不喜欢有人打扰。","Saat sedang belajar, aku tak suka diganggu."]]},{"src":"lr-6","l":[[0,2.1,"夏念安，你...","Xia Nian\u0027an, kamu..."],[2.1,3.1,"琪琪你别说了","Qiqi, sudahlah."],[3.1,5.4,"我的手好痛，你快扶我去医务室","Tanganku sakit sekali, bawa aku ke UKS."],[5.4,7.3,"好，我们这就去","Ayo, kita pergi sekarang."],[8.2,11,"夏念安，我一定要你付出代价","Xia Nian\u0027an, kamu pasti kubalas."],[19.8,22.1,"不是，你这些老古董你是从哪搞来的？","Barang antik begini, dapat dari mana?"],[22.1,23.1,"你什么意思？","Maksudmu apa?"],[23.1,24.7,"你们现在不用这些？","Kalian tidak pakai ini?"],[25.9,28.8,"这叫点读笔，哪里不会点哪里，So easy.","Ini pena pintar, tinggal tunjuk kata sulitnya."],[28.8,32.6,"白鹰那几个老家伙，是把他们小时候不用的破烂给我了？","Apa para tetua itu memberiku rongsokan masa kecilnya?"],[32.8,36.4,"同学们，这节课我们进行模拟考试，大家快坐好","Anak-anak, hari ini kita ujian, segera duduk rapi."],[42.2,46.8,"这些字我明明都认识，但为什么放在一起我就看不懂了？","Aku tahu hurufnya, tapi digabung kok tak paham?"],[47,50.9,"这些孩子还有不到三个月就要高考了，怎么连这种送分题都会做错？","Tiga bulan lagi ujian, soal semudah ini masih salah?"],[52,55.6,"忙了半天，唯一让我欣慰的，","Untunglah dari tadi ada yang membuatku lega,"],[56,57.8,"只有夏念安了","hanya Xia Nian\u0027an."],[60.8,63,"这孩子怎么回事？","Anak ini kenapa, ya?"],[66,68.5,"找几个特级教师，过来给我补课","Carikan guru terbaik, suruh beri aku les."],[68.5,69.8,"是，老大","Baik, Bos."],[72.1,75.6,"你就是夏念安？打断新月胳膊的那个农村穷鬼？","Kamu Xia Nian\u0027an? Si udik pematah tangan Xinyue?"],[76,78.9,"一群小屁孩，不想死就滚，别耽误我学习","Bocah ingusan, pergi sana, jangan ganggu belajarku!"],[80,82.8,"你还敢这么嚣张，我告诉你，","Berani sekali kamu, asal kamu tahu,"],[83,86,"谢定尧可是咱们学校最厉害的体育生，","Xie Dingyao atlet terbaik di sekolah kita."],[86,88.9,"这两位是他的社会大哥，我看你平时不是挺厉害吗？","Dua orang ini preman, katanya kamu jagoan?"],[89.2,94.8,"新月说了，你们要是能让她好好收敛一下性子，拍下她认错的模样，就给你们每人丰厚得报酬","Kata Xinyue, kalau bisa membuatnya jera dan merekamnya minta maaf, kalian akan dibayar mahal."],[95.4,100.5,"老子还没玩过农村妹，今天就让你在我们身下哭","Belum pernah coba gadis desa, hari ini buat dia menangis."],[107.7,108.9,"我的眼睛！","Mataku sakit sekali!"],[108.9,111,"你敢动我大哥，我弄死你！","Berani lukai saudaraku, mati kamu!"],[123.2,125.2,"夏同学，你看到夏念安了吗？","Xinyue, kamu lihat Xia Nian\u0027an tidak?"],[125.2,129.2,"张老师，我正好也在找您。我姐夏念安和校外人员正在厕所里亲热","Bu Zhang, aku baru mau cari Ibu. Kakakku berbuat mesum di toilet."],[129.6,131,"你说什么？","Apa kamu bilang?"],[131,132.8,"你这胳膊又是怎么回事？","Lalu tanganmu kenapa?"],[133,136.2,"老师不瞒您说，我姐夏念安昨晚一夜没回家，","Sejujurnya semalam dia tidak pulang ke rumah."],[136.2,139.5,"我今早不过是说了她几句，她就把我胳膊打断了","Tadi pagi kuberi nasihat, dia malah mematahkan tanganku."],[140,143.3,"我担心她误入歧途，和那些人做见不得人的事","Aku takut dia tersesat, berbuat tak senonoh dengan mereka."],[143.7,145.5,"走，快带老师去看看","Ayo, bawa Ibu ke sana."],[145.7,149,"只要让张老师亲眼看到夏念安和别人苟合的话，","Kalau Bu Zhang memergoki Xia Nian\u0027an berbuat asusila,"],[149.1,150.8,"夏念安，你太分了！","Xia Nian\u0027an, kamu keterlaluan!"],[150.8,153,"她一定会把那个贱人开除","dia pasti langsung dikeluarkan dari sekolah."],[153,156.7,"到时候爸妈也会因为她给家族丢脸，将她赶出家门","Lalu orang tua kami pasti akan mengusirnya."],[156.7,159.8,"这样夏家的一切就都是我的了！","Semua harta keluarga Xia akan jadi milikku!"],[164,167.1,"小贱人，你就从了我吧","Cewek manis, menyerah saja padaku."],[169,171.7,"姐姐，我带着老师来救你了！","Kak, aku bawa guru untuk menolongmu!"]]},{"src":"lr-7","l":[[1.8,3.17,"我的腿断了！","Kakiku patah!"],[6.17,7.7,"这是怎么回事？","Ini sebenarnya ada apa?"],[9.7,11.53,"遭了，我会不会被开除吧？","Gawat, apa aku bakal dikeluarkan?"],[11.97,14.73,"姐姐，你怎么浑身是血，你是不是又打人了？","Kak, badanmu penuh darah, kamu mukul orang lagi?"],[14.93,20,"老师，我姐今天打断了我的胳膊，现在又打晕谢同学，你快把她开除！","Bu Guru, tanganku dipatahkan, murid Xie pingsan, keluarkan dia!"],[20.8,22.3,"老师，你听我解释…","Bu Guru, dengarkan dulu..."],[22.47,24.7,"够了，你不用再说了！","Cukup! Tak perlu bicara lagi!"],[25.3,28.4,"怎么办，我的学生生涯要结束了。","Gimana ini? Masa sekolahku akan berakhir."],[29.4,30.87,"别怕，","Jangan takut,"],[33.83,35.17,"有老师呢。","ada Bu Guru di sini."],[44.07,48,"谢定阳，你们作为男生，为什么欺负夏念安？","Xie Dingyang, kalian cowok, kenapa menindas Xia Nianan?"],[48.17,51,"老师，这次是她在欺负我们啊！","Bu Guru, kali ini dia yang menindas kami!"],[51.13,55.6,"她？一个女生欺负你们？多新鲜的词啊！","Dia? Menindas kalian? Alasan yang konyol sekali!"],[55.73,58.77,"不是，你们看看，这到底谁才是受害者啊！","Bukan, coba lihat, siapa sebenarnya yang korban!"],[58.93,64.13,"谁知道你们是不是自己摔的，几个大男生闯入女厕所欺负女同学，还好意思诬蔑人家，脸都不要了！","Bisa saja jatuh sendiri, lalu malah memfitnah orang!"],[65.33,66.7,"老师，我们…","Bu Guru, kami..."],[66.77,70.83,"够了！夏念安是什么样的人我很清楚，她一个女生能欺负你们三个人？！","Cukup! Aku tahu Xia Nianan, mana mungkin lawan kalian bertiga!"],[71.83,77,"还有你，身为夏念安的妹妹，在学校不互帮互助就算了，","Lalu kamu, bukannya saling bantu sebagai adiknya Xia Nianan,"],[77.07,79.67,"竟然三番五次地造她谣言，帮着外人欺负她！","malah terus memfitnahnya dan bantu menindasnya!"],[80.2,83.8,"她成绩，就是因为你们这些蛀虫给毁了的！","Prestasinya hancur gara-gara benalu seperti kalian!"],[84.2,86.07,"你们都把家长给我叫来！","Panggil orang tua kalian ke sini sekarang!"],[87.83,89.97,"老大上学第一天就被叫家长。","Hari pertama Bos sekolah sudah dipanggil orang tuanya."],[90.27,93.7,"既然我是你们大哥，给老大当爸爸这事，还是让我来做吧。","Karena aku yang tertua, biar aku jadi ayahnya Bos."],[93.97,97.23,"大哥，虽然是老大让我们装的家长，但很有可能挨揍。","Kak, walau disuruh Bos, kita bisa kena hajar."],[97.3,99.07,"我皮糙肉厚，还是我去吧。","Badanku kuat, biar aku saja yang pergi."],[99.37,103.47,"你俩一看就不是好东西，还是我给老大当爸爸合适。","Muka kalian tak meyakinkan, paling pas ya aku."],[103.63,104.5,"我来！","Biar aku!"],[104.5,105.93,"你们闪开！让我来！","Minggir kalian! Biar aku saja!"]]},{"src":"lr-8","l":[[0,2.87,"张老师，我把我儿子送到贵校读书，","Bu Zhang, anakku kutitipkan di sini untuk belajar,"],[2.97,5.07,"你们居然让他被人打成这个样子！","malah kalian biarkan dia dipukuli begini!"],[5.17,7.03,"这个事你们必须给我个说法！","Kalian wajib beri aku penjelasan!"],[7.13,8.7,"谢总，我想纠正一下，","Presdir Xie, biar kuluruskan sedikit."],[8.8,11.53,"按照夏念安同学的讲述，是你儿子伙同校外人员，","Menurut Xia Nian\u0027an, putramu membawa orang luar"],[11.63,13.8,"对她欺辱猥亵未遂，","untuk menindas dan melecehkan dirinya."],[13.9,15.73,"这件事情，我们需要进一步调查。","Masalah ini harus diselidiki lagi."],[15.83,18.5,"这个老师，人还挺好。","Guru ini ternyata baik sekali."],[18.6,20.93,"调查？这有什么好调查的！","Penyelidikan? Apa yang perlu diselidiki!"],[21.03,23.77,"我儿子可是海城豪门谢家的独子，","Putraku pewaris tunggal keluarga Xie di Haicheng!"],[23.87,25.93,"他想要什么样的女人会没有？","Gadis mana pun pasti bisa didapatnya!"],[26.03,28.4,"区区一个被夏家找回来的农村女儿，","Gadis desa pungutan keluarga Xia sepertinya,"],[28.5,30.9,"给我儿子提鞋都不配，我看你是想包庇她吧！","bahkan tak layak bawa sepatunya! Kau mau membelanya, ya!"],[31,32,"谢总...","Presdir Xie..."],[32.1,34.37,"哎呀，这不是谢总吗？","Wah, bukankah ini Presdir Xie?"],[34.8,36.47,"您怎么来了？","Ada angin apa Anda kemari?"],[36.57,41.2,"去年您给学校捐了体育馆，我还还没来得及感谢您呢。","Tahun lalu Anda sumbang gedung olahraga, saya belum sempat berterima kasih!"],[43,44.7,"王校长，你来的正好，","Kepala Sekolah Wang, kebetulan sekali Anda datang."],[44.8,46.9,"我儿子被夏念安打成重伤，","Putraku dihajar sampai terluka parah,"],[47,49.1,"但这个张老师颠倒黑白，非说是我儿子动的手，","tapi Guru Zhang malah membalikkan fakta,"],[49.2,50.97,"你说这事怎么吧？","bilang anakku yang memukul! Bagaimana ini?"],[51.07,52.1,"这事本来就是...","Sebenarnya masalah ini..."],[52.2,53.4,"什么本来就是！","Sebenarnya apa!"],[53.7,56.33,"愣着干什么？赶紧向谢同学道歉！","Kenapa melamun? Cepat minta maaf padanya!"],[56.43,58.93,"校长，夏念安不可能欺负同学。","Pak, mana mungkin Xia Nian\u0027an begitu."],[59.03,60.77,"你还想不想干了！","Kamu masih mau bekerja atau tidak?!"],[60.87,64.1,"你知不知道这谢总可是黑蛇集团的首席合作方！","Presdir Xie itu mitra utama Grup Ular Hitam, tahu!"],[64.2,66.4,"这黑蛇集团可是黑白两道通吃，","Grup Ular Hitam berkuasa di dua dunia."],[66.5,68.23,"谢家既然与黑蛇集团有过合作，","Keluarga Xie bermitra dengan Grup Ular Hitam,"],[68.33,70.7,"那他们岂不是能在海城横着走？","mereka bisa berbuat semena-mena di kota ini!"],[70.8,73.27,"前两天黑蛇集团的老大意外身亡，","Dua hari lalu, bos mereka tewas kecelakaan."],[73.37,75.7,"据说这白鹰最有可能成为集团的董事长。","Kabarnya Bai Ying yang akan menggantikannya."],[75.8,78.5,"没想到，谢少家的靠山，是黑蛇集团的未来董事长啊！","Tak disangka, bekingan Tuan Muda Xie calon bos Grup Ular Hitam!"],[78.6,81.5,"谢少，以后你有什么需要，尽管找我们哥俩，","Tuan Muda Xie, kalau butuh bantuan apa pun,"],[81.6,83.17,"保证鞍前马后为您效劳！","kami berdua siap melayanimu kapan saja!"],[83.27,84.2,"好说。","Baguslah."],[84.3,85.33,"巧了，","Kebetulan sekali,"],[85.43,87.2,"我背后也是。","bekinganku juga sama."]]},{"src":"lr-9","l":[[0,0.8,"巧了，","Kebetulan sekali,"],[1.2,3.5,"我背后也是。","bekinganku juga sama."],[6,9.5,"夏念啊，都什么时候了，你能不能别装了？","Xia Nian, sudah begini, masih pura-pura lagi?"],[11.5,14.8,"是啊姐姐，你别再惹怒谢家了。","Benar Kak, jangan bikin Keluarga Xie marah lagi."],[17.2,19.6,"心玥，是谁欺负你了？","Xinyue, siapa yang berani menindasmu?"],[21.5,23.5,"老师打电话说咱家女儿出事，我们就赶来了。","Guru telepon kamu kena masalah, kami langsung kemari."],[23.6,25.5,"你伤到哪儿了？","Terluka di bagian mana?"],[26.8,29.8,"孽女，是不是你又欺负你妹妹了？","Anak durhaka, apa kamu menindas adikmu lagi?"],[30.8,35.2,"不问青红皂白就帮她说话，你们这一家人还真是臭味相投。","Langsung membelanya tanpa tahu masalah, kalian sekeluarga memang sama saja."],[35.6,36.8,"你说什么？！","Bicara apa kamu?!"],[37,39.5,"要不是你欺负心玥，你怎么会在这里？","Kalau bukan menindas Xinyue, kenapa kamu di sini?"],[39.8,43.5,"我之所以出现在这里，是因为你的好妹妹、你们的好女儿夏心玥，","Alasanku di sini, karena adik dan putri kesayangan kalian, Xia Xinyue,"],[43.6,47.5,"教唆他人对我强奸未遂，她才是这件事的罪魁祸首！","menyuruh orang melecehkanku. Dialah dalang sebenarnya!"],[49,53,"你个养不熟的白眼狼！我们把你从农村接回家过富贵日子，","Dasar anak tidak tahu diri! Kami membawamu hidup kaya,"],[53.2,57.5,"你不感恩戴德就算了，居然还屡次撒谎，栽赃欺辱你妹妹！","bukannya berterima kasih, malah terus berbohong dan memfitnah adikmu!"],[58,62,"是啊姐姐，我知道你栽赃我是想引起爸妈和哥哥的注意，","Iya Kak, aku tahu Kakak mau cari perhatian keluarga,"],[62.1,64.8,"然后从我手里夺走家产，但你这次真的太过分了！","lalu merebut warisan dariku. Tapi Kakak sudah keterlaluan!"],[65,67.5,"孽女，我告诉你，","Anak durhaka, dengar ya,"],[67.6,69.8,"以后我夏家的家产全都留给心玥，你分文没有！","seluruh harta Keluarga Xia untuk Xinyue, kamu tidak dapat sepeser pun!"],[72.5,76.8,"区区夏家的家产，我还真一分都看不上。","Harta Keluarga Xia yang sedikit itu, sedikit pun aku tak sudi."],[77,78.5,"你！","Kamu!"],[79.5,85,"夏总，我作为夏念的班主任可以作证，自从夏念来我们学校读书，她经常被欺负，连朋友都没。","Pak Xia, selaku wali kelasnya, Xia Nian selalu dirundung di sekolah."],[85.2,91.5,"她身为年级第一，连上课都要坐在角落的垃圾桶旁边。我一个老师看到了都心疼，你们...","Padahal dia ranking satu, tapi harus duduk dekat sampah."],[91.8,95.5,"老师，你怕不是被夏念给骗了吧！她在家里就总是欺负心玥，","Ibu guru, kamu pasti tertipu! Di rumah dia selalu menindas Xinyue,"],[95.6,99.5,"前两天还要把她从楼上推下去，这么恶毒的人，怎么可能在学校里被别人欺负？","bahkan mau mendorongnya jatuh. Mana mungkin dia ditindas?"],[100,102.2,"她就会装无辜，心眼子却多着呢！","Dia pintar pura-pura polos, padahal sangat licik!"],[102.3,103.2,"你们...","Kalian ini..."],[103.5,106.5,"我没记错的话，我已经跟你们断绝关系了吧？","Seingatku, hubungan kita sudah putus, kan?"],[106.8,107.8,"那又如何？","Lalu kenapa?"],[108,111,"既然我们没有任何关系，就算是我打的，你们也没资格对我指手画脚，","Karena tidak ada hubungan, kalian tak berhak mengaturku,"],[111.2,113.5,"更别提你们在这里颠倒黑白！","apalagi memutarbalikkan fakta di sini!"],[113.8,114.8,"你！","Kamu!"],[119.8,125.5,"还有你，下次再这样没大没小，断的不是一根手指这么简单了！","Dan kamu, jika tidak sopan, jarimu tak hanya sekadar patah!"]]},{"src":"lr-10","l":[[0.3,2.3,"行了，别废话了， 我可没时间跟你们耗。","Sudah, jangan banyak omong. Aku tak ada waktu meladeni kalian."],[3,5,"谢总， 您怎么也在这儿？","Presdir Xie, kenapa Anda ada di sini?"],[5.3,8.2,"夏总，你这个农村来的女儿 打了我的儿子，","Presdir Xia, anak gadismu dari desa sudah memukuli anakku!"],[8.4,11.5,"你们要是不给我一个满意的交代， 我就断绝和你们夏家的生意往来，","Kalau tak beri penjelasan memuaskan, semua bisnis kita putus!"],[11.8,14.5,"让你们在海城 永无翻身之日！","Biar kalian hancur total di Haicheng selamanya!"],[15,19.6,"这谢家背后靠着的可是黑蛇集团， 要是得罪了他们，咱们夏家只有死路一条。","Keluarga Xie didukung sindikat Ular Hitam. Kalau cari masalah, kita bisa mati!"],[20,21.8,"爸，你还犹豫什么？","Ayah, tunggu apa lagi?"],[21.9,25,"快给谢家一个交代， 也给我妹妹心悦出一口恶气！","Cepat jelaskan pada keluarga Xie, balaskan juga dendam Xinyue!"],[25.3,27.2,"逆女，你还愣着干什么？","Anak pembangkang! Malah bengong saja kamu!"],[27.5,29.9,"还不赶紧给谢少跪下， 磕头，道歉！","Cepat berlutut pada Tuan Muda Xie, sujud dan minta maaf!"],[30.3,33.5,"让我道歉， 他还不够资格。","Minta maaf? Dia sama sekali tak pantas."],[33.8,37.3,"你这个逆女！这谢总可是 黑蛇集团未来董事长白鹰看中的人，","Dasar anak durhaka! Presdir Xie orang kepercayaannya Bai Ying,"],[37.7,41.2,"你打了她儿子，就是打了白鹰的脸， 你是想害死我们夏家所有人吗？","calon bos sindikat Ular Hitam! Kamu mau celakai keluarga Xia?"],[41.5,44,"立刻跪下，磕头，道歉！","Segera berlutut, sujud, dan minta maaf sekarang!"],[44.4,47.7,"哪怕是把你的头磕烂了， 你都要让谢家原谅你！","Meski kepalamu sampai berdarah, kamu harus dapat maafnya!"],[48,50,"否则，就别想出这个门！","Kalau tidak, jangan harap bisa keluar dari sini!"],[64,65.8,"夏念念在哪个班？","Xia Niannian di kelas mana?"],[66,67.3,"跪下！","Berlutut!"],[69,73.6,"是非对错还没搞清楚，你们就要她 下跪磕头，是不是太羞辱人了？","Siapa salahnya belum jelas, kenapa memaksanya sujud menyembah?"],[74.2,78.2,"你们身为她的父母家人， 怎么能逼她做这种屈辱的事？","Kalian keluarganya, tega mempermalukannya begini?"],[78.5,81.2,"这让她以后 还怎么在学校里待下去？","Lalu bagaimana dia bisa bertahan di sekolah?"],[81.5,84,"我宁愿从来没她这种女儿！","Aku tak sudi punya anak seperti dia!"],[84.2,88.3,"是啊，品行这么差， 我更希望她当初死在农村！","Kelakuannya sangat buruk. Lebih baik mati di desa!"],[88.9,92,"够了！我时间金贵， 没工夫听你们胡扯。","Cukup! Waktuku sangat berharga, jangan bicara omong kosong!"],[92.5,95.5,"三分钟内， 她要是不给我儿子下跪道歉，","Dalam tiga menit, kalau dia tidak sujud minta maaf,"],[95.7,98.8,"你们夏家，就等着破产， 在海城消失吧！","Keluarga Xia harus siap bangkrut dan lenyap dari Haicheng!"],[99,100.8,"逆女，立刻给我跪下！","Anak sialan, cepat berlutut sekarang!"],[101.2,103.4,"姐姐，你就听爸爸的话吧。","Kak, turuti saja kata Ayah."],[103.7,106.8,"难道你非要毁了夏家 才甘心吗？","Apa Kakak puas kalau keluarga Xia hancur?"],[107.7,110,"要跪，你自己跪。","Kalau mau berlutut, kamu saja sendiri."],[110.5,114.5,"你这个逆女！ 你不跪我就打断你的腿让你跪！","Anak durhaka! Kupatahkan kakimu biar kamu berlutut!"],[117.2,120,"夏总，你别冲动！","Presdir Xia, jangan gegabah!"],[128.8,130.2,"江老师！","Guru Jiang!"],[131.5,134.5,"逆女，我今天就 好好教育教育你！","Anak pembangkang! Hari ini kuhajar kamu biar kapok!"],[136.6,140,"敢动我们的女儿， 经过我们同意了吗？","Berani menyentuh putri kami, apa kalian sudah minta izin?"]]},{"src":"lr-11","l":[[10.77,12.63,"白总、江总、冷寻","Pak Bai, Pak Jiang, Leng Xun..."],[13.2,14.93,"他们可都是黑蛇集团的三巨头","Mereka tiga penguasa Grup Ular Hitam,"],[15.03,16.23,"如今海城的活阎王","malaikat maut Kota Haicheng!"],[16.33,17.67,"他们怎么来这里了？","Kenapa mereka kemari?"],[18.2,19.1,"是啊","Benar juga."],[19.23,22.67,"他们其中一个打个喷嚏，都能让海城地动山摇","Satu orang bersin saja, Haicheng bisa gempa!"],[23.17,26.7,"三个人一起现身，岂不是要把这里搅得天翻地覆了？","Kalau bertiga datang, tempat ini bisa hancur!"],[27.2,28.83,"他们为什么要在这里？","Ngapain mereka ke sini?"],[29.27,31.6,"难道，这里有他们要找的人？","Jangan-jangan, ada orang yang dicari?"],[32.07,34.53,"我白鹰的孩子，岂是你们能动的？","Anak Bai Ying, berani kalian sentuh?!"],[35.17,36.73,"没错，我领养的孩子","Benar, anak adopsiku ini"],[36.97,37.87,"身份何等尊贵","statusnya sangat tinggi!"],[38.07,40.57,"你们敢动他一根手指，是不想要命了吗？","Berani sentuh seujung kuku, sudah bosan hidup?!"],[43.9,45.43,"你们活腻了是吗？","Kalian cari mati, ya?!"],[46.27,48.7,"天啊，这几位活阎王领养的孩子","Ya ampun, anak adopsi mereka bertiga"],[49.17,50.9,"居然也在这所学校？","sekolah di sini juga?"],[51.53,55.2,"没想到，我居然与这么尊贵的人是校友","Nggak nyangka, aku satu sekolah dengannya!"],[56.67,59.37,"敢问几位长辈，你们的养子是谁？","Permisi, Tuan-Tuan, siapa anak angkat kalian?"],[60.1,63.47,"那还用说吗？既然说是养子，又和黑蛇集团有紧密的联系","Pasti Tuan Muda Xie dari keluarga Xie,"],[63.57,65.43,"那肯定是谢家的谢少啊","kan dekat dengan Grup Ular Hitam!"],[65.97,67.77,"对啊，在场的这些人","Benar, di sini"],[67.87,70.4,"只有谢家和黑蛇集团有项目往来","cuma keluarga Xie yang punya proyek bareng!"],[70.83,74.4,"能攀上这么高贵的身份，也只有谢定尧谢少有这个资格啊","Yang pantas cuma Tuan Muda Xie Dingyao!"],[75.07,79.27,"没想到谢同学的身份如此尊贵，居然被黑蛇集团的三巨头收为养子","Hebat banget Xie Dingyao, diangkat jadi anak"],[79.77,80.93,"认他们为干爹了","oleh tiga petinggi itu!"],[81.17,84.3,"那谢家以后，岂不是黑蛇集团的心腹了吗？","Keluarga Xie bakal jadi orang kepercayaan mereka!"],[85.17,89.67,"能抱上黑蛇集团的大腿，这谢家要飞黄腾达，指日可待了！","Dapat dekingan sekuat itu, keluarga Xie pasti jaya!"],[91.07,94.7,"糟了，夏年安居然招惹了这么大的麻烦","Gawat, Xia Nian\u0027an malah cari masalah besar."],[95.17,96.47,"他这下真完了","Habislah dia kali ini!"],[96.83,101.2,"哎呀白总、江总、冷总，我儿何德何能能成为你们的义子啊？","Pak Bai, Pak Jiang, Pak Leng, anakku beruntung sekali"],[102.23,104.7,"这真是我们谢家祖坟冒青烟了","bisa jadi anak angkat Tuan sekalian!"],[105.13,106.03,"是啊是啊","Benar sekali!"],[106.3,108.37,"三位爸爸，肯定是因为跟我们谢家合作愉快","Ayah-ayahku pasti senang kerja sama dengan kami,"],[108.57,110.97,"这才也看中我，想要好好栽培","makanya mau membimbingku sampai sukses!"],[111.1,113,"这真是我的天大荣幸啊！","Ini kehormatan besar untukku!"],[113.17,114.3,"你们少在这里放屁！","Jangan asal omong!"],[114.57,116.4,"白总、江总、还有冷总","Pak Bai, Pak Jiang, juga Pak Leng,"],[116.67,119.33,"你们有所不知，我们的义子，我的儿子谢定尧","anakku tersayang, Xie Dingyao,"],[119.43,122.37,"在学校里被这个有眼无珠的贱人欺负了！","ditindas di sekolah oleh gadis tak tahu diri!"],[122.97,126.17,"你们快为他报仇，给这个小贱人一点颜色看看！","Tolong balas dendam, beri dia pelajaran!"],[126.27,127.7,"你叫她什么？！","Kamu panggil dia apa?!"]]},{"src":"lr-13","l":[[0,2.1,"不孝女，你！","Dasar anak durhaka!"],[2.7,6.1,"夏天成，你要是不想你们夏家被黑蛇集团除名，","Xia Tiancheng, kalau tidak ingin Keluarga Xia didepak Grup Ular Hitam,"],[6.1,8.8,"最好换一种态度对我好好说话。","mending ubah sikapmu dan bicara baik-baik padaku."],[8.8,9.8,"说什么？","Bicara apa?"],[9.8,12.1,"姐姐，你疯了吧？","Kakak, kamu sudah gila, ya?"],[12.1,14.8,"黑蛇集团的三位巨头都在这里，","Tiga petinggi Grup Ular Hitam ada di sini semua,"],[14.8,17.5,"你居然还敢用他们的身份威胁爸爸！","kamu masih berani pakai nama mereka untuk mengancam Ayah!"],[17.5,19.8,"混账东西，我……","Kurang ajar kamu! Aku..."],[20.8,22.8,"爸，你还跟她废话什么？","Ayah, kenapa masih banyak omong sama dia?"],[22.8,27.5,"这种农村来的白眼狼，就是死猪不怕开水烫，皮糙肉厚的欠收拾！","Anak desa nggak tahu diuntung ini memang bebal dan kurang dihajar!"],[27.5,30.8,"就是！既然这个逆女不道歉认错，","Benar! Karena anak durhaka ini tidak mau minta maaf,"],[30.8,33,"那你就打到她认错为止！","Ayah pukuli saja dia sampai mengaku salah!"],[33,38.5,"让谢家和黑蛇集团的三位巨头看看，其实我们夏家的家教，也很严格的。","Biar Keluarga Xie dan tiga petinggi lihat, didikan keluarga kita sebenarnya tegas."],[38.8,40.2,"好啊！","Bagus!"],[2440.2,43.4,"那我今天要是不仅把这个逆女的腿打断，","Kalau hari ini aku nggak patahkan kaki anak durhaka ini,"],[43.4,46,"给谢少跪下来磕头道歉，","biar bersujud minta maaf pada Tuan Muda Xie,"],[46,47.8,"我就不姓夏了！","aku bakal ganti nama!"],[48.8,53,"想不到我们老大上学的第一天，就受了这么多的不公平对待。","Nggak nyangka di hari pertama sekolah, bos kita diperlakukan seburuk ini."],[60.8,64.5,"好一个夏家，好一个谢家，你们都活腻了吗？！","Hebat benar Keluarga Xia dan Xie! Kalian semua bosan hidup?!"],[64.8,66,"这是怎么回事？","Ada apa ini?"],[66,68.8,"白总再一次的帮了夏念安这个小贱人？","Kenapa Presdir Bai lagi-lagi membela jalang ini?"],[68.8,73.8,"难道……是我们夏家一直没有惩治姐姐，所以白总生气了？","Apa Presdir Bai marah karena kita belum juga menghukum Kakak?"],[73.8,76.5,"白总，求您再给我一个机会！","Presdir Bai, tolong beri saya satu kesempatan lagi!"],[76.5,80,"一定把这个逆女的腿打断，让她跪着给谢少道歉！","Pasti kupatahkan kaki anak durhaka ini biar bersujud pada Tuan Muda Xie!"],[80,83.5,"是啊白总，再怎么说我们也是合作伙伴，","Iya Presdir Bai, bagaimanapun juga kita ini mitra bisnis,"],[83.5,86.8,"我们的孩子还是同学，您就放我们一条路吧。","anak-anak kita juga teman sekelas, tolong beri kami jalan keluar."],[87,89.8,"小贱人你看到了吧？这就是你得罪本少的下场！","Kamu lihat sendiri, kan? Ini akibatnya cari masalah denganku!"],[90,93,"整个黑蛇集团都是我的后盾！","Seluruh Grup Ular Hitam ada di belakangku!"],[93.5,98.5,"念安，不如你就服个软，道歉吧。","Nian\u0027an, mending kamu mengalah dan minta maaf saja."],[98.5,102.2,"想让整个黑蛇集团给你们做靠山？","Mau suruh seluruh Grup Ular Hitam jadi bekingan kalian?"],[102.2,103.8,"你们也配！","Kalian nggak pantas!"],[103.8,104.9,"你说什么？！","Kamu ngomong apa?!"],[105,107,"事到如今你还口出狂言！","Sudah begini masih berani sombong!"],[107,110.8,"你信不信，谢家这就让黑蛇集团的三巨头，扒了你的皮！","Keluarga Xie bisa suruh tiga petinggi mengulitimu hidup-hidup!"],[110.8,112.2,"他们？","Mereka?"],[112.2,114.8,"让他们扒了我的皮？","Menyuruh mereka mengulitiku?"],[115,116.8,"你们，敢吗？","Kalian... berani?"],[116.8,120.8,"我等不敢！还请义女，受养父们一拜！","Kami tidak berani! Mohon putri angkat terima hormat kami!"]]}];
+/* Draf AI kaku (terjemahan harfiah Gemini, tanpa adaptasi) untuk episode yang sedang dikerjakan translator. */
+const DRACIN_KAKU={"lr-8":["Guru Zhang, saya mengirim anak laki-laki saya ke sekolah terhormat Anda untuk belajar,","kalian tanpa diduga membiarkan dia dipukul orang menjadi rupa seperti ini!","Hal ini kalian harus memberi saya sebuah penjelasan!","Presiden Xie, saya ingin mengoreksi sebentar,","menurut penuturan teman sekelas Xia Nian\u0027an, adalah anak laki-laki Anda berkomplot dengan personel luar sekolah,","terhadap dia menindas mencabuli tidak berhasil,","Hal ini, kami perlu penyelidikan lebih lanjut.","Guru ini, orangnya masih cukup baik.","Menyelidiki? Ini apa yang baik untuk diselidiki!","Anak laki-laki saya adalah anak tunggal keluarga Xie keluarga kaya Haicheng,","dia menginginkan wanita seperti apa bisa tidak ada?","Hanya seorang anak perempuan desa yang dicari kembali oleh keluarga Xia,","memberi anak laki-laki saya membawakan sepatu pun tidak pantas, saya lihat Anda adalah ingin melindungi dia kan!","Presiden Xie...","Aiya, bukankah ini Presiden Xie?","Anda bagaimana datang?","Tahun lalu Anda memberi sekolah menyumbang gedung olahraga, saya masih belum sempat berterima kasih kepada Anda.","Kepala Sekolah Wang, Anda datang tepat sekali,","anak laki-laki saya dipukul oleh Xia Nian\u0027an menjadi luka parah,","tetapi Guru Zhang ini memutarbalikkan hitam dan putih, bersikeras mengatakan adalah anak laki-laki saya yang menggerakkan tangan,","Anda katakan hal ini bagaimana baiknya?","Hal ini asalnya memang...","Apa asalnya memang!","Bengong melakukan apa? Cepat kepada teman sekelas Xie meminta maaf!","Kepala Sekolah, Xia Nian\u0027an tidak mungkin menindas teman sekelas.","Anda masih ingin atau tidak ingin bekerja!","Anda tahu atau tidak tahu Presiden Xie ini adalah pihak kerja sama utama Grup Ular Hitam!","Grup Ular Hitam ini adalah hitam putih dua jalur makan semua,","Keluarga Xie berhubung dengan Grup Ular Hitam pernah memiliki kerja sama,","maka mereka bukankah bisa di Haicheng berjalan menyamping?","Dua hari yang lalu bos Grup Ular Hitam tewas tidak terduga,","kabarnya Elang Putih ini paling mungkin menjadi ketua dewan grup.","Tidak disangka, sandaran keluarga Tuan Muda Xie, adalah ketua dewan masa depan Grup Ular Hitam ah!","Tuan Muda Xie, setelah ini Anda memiliki apa kebutuhan, langsung saja cari kami berdua saudara,","menjamin di depan pelana di belakang kuda demi Anda melayani!","Mudah dikatakan.","Kebetulan sekali,","di belakang saya juga adalah."],"lr-9":["Kebetulan sekali,","Di belakang saya juga.","Xia Nian ah, sudah saat apa ini, bisakah Anda berhenti berpura-pura?","Benar kakak perempuan, Anda jangan lagi memprovokasi kemarahan keluarga Xie.","Xinyue, siapa yang menindas Anda?","Guru menelepon mengatakan putri keluarga kita mengalami masalah, kami langsung bergegas datang.","Anda terluka di mana?","Anak perempuan durhaka, apakah Anda menindas adik perempuan Anda lagi?","Tanpa bertanya hijau merah hitam putih langsung membantunya bicara, Anda satu keluarga ini benar-benar memiliki bau busuk yang cocok bersama.","Anda bicara apa?!","Jika bukan Anda menindas Xinyue, bagaimana bisa Anda berada di sini?","Alasan saya muncul di sini, adalah karena adik perempuan baik Anda, putri baik Anda sekalian Xia Xinyue,","Menghasut orang lain untuk melakukan percobaan pemerkosaan terhadap saya, dia barulah biang keladi utama dari masalah ini!","Anda serigala bermata putih yang dipelihara tidak tahu balas budi! Kami menjemput Anda dari desa kembali ke rumah untuk menjalani kehidupan kaya raya,","Anda tidak berterima kasih lupakan saja, secara mengejutkan masih berulang kali berbohong, menjebak dan menindas adik perempuan Anda!","Benar kakak perempuan, saya tahu Anda menjebak saya adalah ingin menarik perhatian orang tua dan kakak laki-laki,","Lalu merebut harta keluarga dari tangan saya, tapi Anda kali ini benar-benar terlalu keterlaluan!","Anak perempuan durhaka, saya beritahu Anda,","Kelak harta keluarga keluarga Xia saya semuanya ditinggalkan untuk Xinyue, Anda sepeser pun tidak punya!","Harta keluarga Xia yang remeh, saya sungguh satu sen pun tidak memandangnya.","Anda!","Tuan Xia, saya sebagai guru wali kelas Xia Nian bisa bersaksi, sejak Xia Nian datang ke sekolah kami untuk belajar, dia sering ditindas, bahkan teman pun tidak ada.","Dia berstatus peringkat pertama angkatan, bahkan masuk kelas pun harus duduk di samping tempat sampah di sudut. Saya seorang guru melihatnya saja merasa sakit hati, Anda sekalian...","Guru, Anda jangan-jangan telah ditipu oleh Xia Nian! Dia di rumah saja selalu menindas Xinyue,","Dua hari lalu bahkan mau mendorongnya turun dari atas lantai, orang yang sejahat ini, bagaimana mungkin di dalam sekolah ditindas oleh orang lain?","Dia hanya bisa berpura-pura tidak bersalah, kelicikan hatinya padahal sangat banyak!","Anda sekalian...","Jika saya tidak salah ingat, saya sudah memutuskan hubungan dengan Anda sekalian kan?","Lalu memangnya kenapa?","Karena kita tidak memiliki hubungan apa pun, bahkan jikalau saya yang memukul, Anda sekalian juga tidak punya kualifikasi untuk menunjuk-nunjuk kepada saya,","Apalagi Anda sekalian di sini memutarbalikkan hitam dan putih!","Anda!","Masih ada Anda, lain kali jika begini lagi tidak tahu batas sopan santun tua muda, yang patah bukanlah sesederhana satu jari tangan saja!"]};
 const POOL=[
- {zh:'你怎么现在才来？',ai:'Kenapa kau baru datang sekarang?',ad:'Kenapa telat dah?',d:1.2,tok:'Chen Mo'},
- {zh:'我等你半天了。',ai:'Aku sudah menunggumu setengah hari.',ad:'Aku udah nunggu lama.',alt:'Udah lama nunggu.',d:1.4,tok:'Lin Yue'},
- {zh:'走吧。',ai:'Ayo pergi.',ad:'Ayo.',d:0.7,tok:'Chen Mo'},
- {zh:'你听我解释。',ai:'Dengarkan aku menjelaskan.',ad:'Dengerin aku dulu.',d:1.3,tok:'Lin Yue'},
- {zh:'这份合同你签不签？',ai:'Kontrak ini kau tanda tangani atau tidak?',ad:'Kontraknya mau diteken nggak?',alt:'Mau teken nggak?',d:1.6,tok:'Chen Mo'},
+ {zh:'你怎么现在才来？',ai:'Kok kamu baru datang?',ad:'Kenapa telat dah?',d:1.2,tok:'Chen Mo'},
+ {zh:'我等你半天了。',ai:'Aku nunggu dari tadi.',ad:'Aku udah nunggu lama.',alt:'Udah lama nunggu.',d:1.4,tok:'Lin Yue'},
+ {zh:'走吧。',ai:'Ayo.',ad:'Ayo.',d:0.7,tok:'Chen Mo'},
+ {zh:'你听我解释。',ai:'Dengerin penjelasanku dulu.',ad:'Dengerin aku dulu.',d:1.3,tok:'Lin Yue'},
+ {zh:'这份合同你签不签？',ai:'Kontrak ini mau kamu tanda tangani?',ad:'Kontraknya mau diteken nggak?',alt:'Mau teken nggak?',d:1.6,tok:'Chen Mo'},
  {zh:'别碰我！',ai:'Jangan sentuh aku!',ad:'Jangan sentuh!',d:0.8,tok:'Lin Yue'},
- {zh:'她是我的未婚妻。',ai:'Dia adalah tunanganku.',ad:'Dia tunanganku.',d:1.3,tok:'Chen Mo'},
- {zh:'你以为你是谁？',ai:'Kau pikir kau ini siapa?',ad:'Kamu pikir kamu siapa?',d:1.1,tok:'Su Qing'},
- {zh:'我不会放过你的。',ai:'Aku tidak akan melepaskanmu.',ad:'Aku nggak akan lepasin kamu.',alt:'Nggak akan kulepas.',d:1.4,tok:'Su Qing'},
- {zh:'总裁，车已经准备好了。',ai:'Presiden direktur, mobil sudah disiapkan.',ad:'Presdir, mobilnya udah siap.',d:1.7,tok:'Asisten Zhou'},
- {zh:'谢谢你。',ai:'Terima kasih padamu.',ad:'Makasih ya.',d:0.8,tok:'Lin Yue'},
- {zh:'你到底想怎么样？',ai:'Sebenarnya apa yang kau inginkan?',ad:'Maumu apa sih?',d:1.2,tok:'Lin Yue'},
- {zh:'这件事跟你没关系。',ai:'Masalah ini tidak ada hubungannya denganmu.',ad:'Ini bukan urusanmu.',d:1.5,tok:'Chen Mo'},
- {zh:'我只是想保护你。',ai:'Aku hanya ingin melindungimu.',ad:'Aku cuma mau jagain kamu.',alt:'Aku mau jagain kamu.',d:1.4,tok:'Chen Mo'},
+ {zh:'她是我的未婚妻。',ai:'Dia itu tunanganku.',ad:'Dia tunanganku.',d:1.3,tok:'Chen Mo'},
+ {zh:'你以为你是谁？',ai:'Kamu pikir kamu siapa?',ad:'Kamu pikir kamu siapa?',d:1.1,tok:'Su Qing'},
+ {zh:'我不会放过你的。',ai:'Takkan kulepaskan kamu!',ad:'Aku nggak akan lepasin kamu.',alt:'Nggak akan kulepas.',d:1.4,tok:'Su Qing'},
+ {zh:'总裁，车已经准备好了。',ai:'Presdir, mobilnya sudah siap.',ad:'Presdir, mobilnya udah siap.',d:1.7,tok:'Asisten Zhou'},
+ {zh:'谢谢你。',ai:'Terima kasih.',ad:'Makasih ya.',d:0.8,tok:'Lin Yue'},
+ {zh:'你到底想怎么样？',ai:'Kamu maunya apa, sih?',ad:'Maumu apa sih?',d:1.2,tok:'Lin Yue'},
+ {zh:'这件事跟你没关系。',ai:'Ini bukan urusan kamu.',ad:'Ini bukan urusanmu.',d:1.5,tok:'Chen Mo'},
+ {zh:'我只是想保护你。',ai:'Aku cuma mau lindungi kamu.',ad:'Aku cuma mau jagain kamu.',alt:'Aku mau jagain kamu.',d:1.4,tok:'Chen Mo'},
  {zh:'快叫医生！',ai:'Cepat panggil dokter!',ad:'Panggil dokter!',d:0.9,tok:'Asisten Zhou'},
- {zh:'你骗了我三年。',ai:'Kau sudah membohongiku selama tiga tahun.',ad:'Tiga tahun kamu bohongin aku.',alt:'Tiga tahun kamu bohong.',d:1.5,tok:'Lin Yue'},
- {zh:'妈，我回来了。',ai:'Ibu, aku sudah pulang.',ad:'Ma, aku pulang.',d:1.1,tok:'Lin Yue'},
- {zh:'从今天起，你被开除了。',ai:'Mulai hari ini, kau dipecat.',ad:'Mulai hari ini kamu dipecat.',d:1.6,tok:'Chen Mo'},
- {zh:'我们离婚吧。',ai:'Kita bercerai saja.',ad:'Kita cerai aja.',d:1.0,tok:'Lin Yue'},
- {zh:'你会后悔的。',ai:'Kau akan menyesal.',ad:'Kamu bakal nyesel.',d:1.0,tok:'Su Qing'},
- {zh:'陈默，你别走！',ai:'Chenmo, kau jangan pergi!',ad:'Chen Mo, jangan pergi!',d:1.3,tok:'Lin Yue'},
- {zh:'林月小姐，请上车。',ai:'Nona Lin Yue, silakan naik ke mobil.',ad:'Nona Lin, silakan naik.',d:1.5,tok:'Asisten Zhou'},
- {zh:'你怎么瘦了？',ai:'Kenapa kau menjadi kurus?',ad:'Kok kamu kurusan?',d:1.0,tok:'Ibu Lin'},
- {zh:'少爷，老爷找您。',ai:'Tuan muda kecil, tuan besar mencari Anda.',ad:'Tuan Muda, Tuan Besar nyariin.',d:1.5,tok:'Asisten Zhou'}
+ {zh:'你骗了我三年。',ai:'Kamu bohongi aku tiga tahun.',ad:'Tiga tahun kamu bohongin aku.',alt:'Tiga tahun kamu bohong.',d:1.5,tok:'Lin Yue'},
+ {zh:'妈，我回来了。',ai:'Ibu, aku pulang.',ad:'Ma, aku pulang.',d:1.1,tok:'Lin Yue'},
+ {zh:'从今天起，你被开除了。',ai:'Mulai hari ini, kamu dipecat!',ad:'Mulai hari ini kamu dipecat.',d:1.6,tok:'Chen Mo'},
+ {zh:'我们离婚吧。',ai:'Kita cerai saja.',ad:'Kita cerai aja.',d:1.0,tok:'Lin Yue'},
+ {zh:'你会后悔的。',ai:'Kamu bakal menyesal.',ad:'Kamu bakal nyesel.',d:1.0,tok:'Su Qing'},
+ {zh:'陈默，你别走！',ai:'Chen Mo, jangan pergi!',ad:'Chen Mo, jangan pergi!',d:1.3,tok:'Lin Yue'},
+ {zh:'林月小姐，请上车。',ai:'Nona Lin Yue, silakan masuk.',ad:'Nona Lin, silakan naik.',d:1.5,tok:'Asisten Zhou'},
+ {zh:'你怎么瘦了？',ai:'Kok kamu kurusan?',ad:'Kok kamu kurusan?',d:1.0,tok:'Ibu Lin'},
+ {zh:'少爷，老爷找您。',ai:'Tuan Muda, Tuan Besar mencari Anda.',ad:'Tuan Muda, Tuan Besar nyariin.',d:1.5,tok:'Asisten Zhou'}
 ];
 
 /* ---------- penanda durasi ---------- */
@@ -354,12 +554,28 @@ function mkLines(pid,no){
   }
   return out;
 }
-function seedKarakter(){return [
-  {id:'k1',nama:'Chen Mo',ket:'Presdir, tokoh utama pria',varian:'Chenmo, Chen-mo',baca:'Cen Mo',ss:'ep01_chenmo_0012.jpg',dubber:'Raka'},
-  {id:'k2',nama:'Lin Yue',ket:'Tokoh utama wanita',varian:'Linyue, Lin-yue, Lin Yu',baca:'Lin Yue',ss:'ep01_linyue_0035.jpg',dubber:'Nadia'},
-  {id:'k3',nama:'Asisten Zhou',ket:'Asisten Chen Mo',varian:'Asisten Zou, Zou',baca:'Asisten Cou',ss:'',dubber:'Bimo'},
-  {id:'k4',nama:'Ibu Lin',ket:'Ibu Lin Yue',varian:'',baca:'Ibu Lin',ss:'',dubber:'Sekar'},
-  {id:'k5',nama:'Su Qing',ket:'Rival Lin Yue',varian:'Suqing, Su Ching',baca:'Su Cing',ss:'',dubber:'Tiara'}]}
+/* Glossarium tokoh per proyek. Translator & adaptor mengisi nama (Mandarin, nama asli, nama di versi Indonesia, cara baca);
+   scripting mengisi foto karakter dan dubber. pids = proyek yang memakai daftar ini. */
+const DUBBERS=['Raka','Nadia','Bimo','Sekar','Tiara','Dewi','Fajar','Intan','Yudha','Rara','Gilang','Wulan'];
+function seedKarakter(){const AC=['p1','p3'], B=['p2']; return [
+  {id:'k1',pids:AC,sumber:'klien',hanzi:'陈默',asli:'Chen Mo',nama:'Chen Mo',ket:'Presdir, tokoh utama pria',varian:'Chenmo, Chen-mo',baca:'Cen Mo',ss:'ep01_chenmo_0012.jpg',dubber:'Raka'},
+  {id:'k2',pids:AC,sumber:'klien',hanzi:'林月',asli:'Lin Yue',nama:'Lin Yue',ket:'Tokoh utama wanita',varian:'Linyue, Lin-yue, Lin Yu',baca:'Lin Yue',ss:'ep01_linyue_0035.jpg',dubber:'Nadia'},
+  {id:'k3',pids:AC,sumber:'klien',hanzi:'周助理',asli:'Zhou Zhuli',nama:'Asisten Zhou',ket:'Asisten Chen Mo',varian:'Asisten Zou, Zou',baca:'Asisten Cou',ss:'',dubber:'Bimo'},
+  {id:'k4',pids:AC,sumber:'klien',hanzi:'林妈妈',asli:'Lin Mama',nama:'Ibu Lin',ket:'Ibu Lin Yue',varian:'',baca:'Ibu Lin',ss:'',dubber:'Sekar'},
+  {id:'k5',pids:AC,sumber:'klien',hanzi:'苏晴',asli:'Su Qing',nama:'Su Qing',ket:'Rival Lin Yue',varian:'Suqing, Su Ching',baca:'Su Cing',ss:'',dubber:'Tiara'},
+  {id:'b1',pids:B,sumber:'klien',hanzi:'金野',asli:'Jin Ye',nama:'Jin Ye',ket:'Bos Grup Ular Hitam. Tewas, jiwanya pindah ke tubuh Xia Nian\'an',varian:'Jinye, Jin Ya',baca:'Cin Ye',ss:'',dubber:'Dewi'},
+  {id:'b2',pids:B,sumber:'klien',hanzi:'夏念安',asli:'Xia Nian\'an',nama:'Xia Nian\'an',ket:'Tokoh utama. Anak kandung keluarga Xia yang dibesarkan di desa',varian:'Xia Nianan, Nian An, Sia Nian\'an',baca:'Sia Nien-an',ss:'',dubber:'Dewi'},
+  {id:'b3',pids:B,sumber:'klien',hanzi:'夏心悦',asli:'Xia Xinyue',nama:'Xia Xinyue',ket:'Adik angkat Nian\'an, antagonis',varian:'Xinyu, Xin Yue, Sinyue',baca:'Sia Sin-yue',ss:'',dubber:'Tiara'},
+  {id:'b4',pids:B,sumber:'klien',hanzi:'夏天成',asli:'Xia Tiancheng',nama:'Presdir Xia',ket:'Ayah Nian\'an dan Xinyue. Dipanggil 夏总',varian:'Tuan Xia, Pak Xia',baca:'Presdir Sia',ss:'',dubber:'Raka'},
+  {id:'b5',pids:B,sumber:'klien',hanzi:'夏夫人',asli:'Xia Furen',nama:'Nyonya Xia',ket:'Ibu Nian\'an dan Xinyue',varian:'Ibu Xia',baca:'Nyonya Sia',ss:'',dubber:'Sekar'},
+  {id:'b6',pids:B,sumber:'klien',hanzi:'谢少 (谢定尧)',asli:'Xie Shao (Xie Dingyao)',nama:'Tuan Muda Xie',ket:'Anak keluarga Xie, teman sekelas',varian:'Xie Shao, Tuan Xie',baca:'Tuan Muda Sie',ss:'',dubber:''},
+  {id:'b7',pids:B,sumber:'klien',hanzi:'谢总',asli:'Xie Zong',nama:'Presdir Xie',ket:'Ayah Tuan Muda Xie, mitra bisnis keluarga Xia',varian:'Presiden Xie, Bos Xie',baca:'Presdir Sie',ss:'',dubber:''},
+  {id:'b8',pids:B,sumber:'klien',hanzi:'白总',asli:'Bai Zong',nama:'Presdir Bai',ket:'Satu dari tiga petinggi Grup Ular Hitam',varian:'Presiden Bai, Bos Bai',baca:'Presdir Bai',ss:'',dubber:''},
+  {id:'b9',pids:B,sumber:'klien',hanzi:'江总',asli:'Jiang Zong',nama:'',ket:'Satu dari tiga petinggi Grup Ular Hitam',varian:'',baca:'',ss:'',dubber:''},
+  {id:'b10',pids:B,sumber:'klien',hanzi:'张老师',asli:'Zhang Laoshi',nama:'Bu Zhang',ket:'Wali kelas',varian:'Bu Cang',baca:'Bu Cang',ss:'',dubber:''},
+  {id:'b11',pids:B,sumber:'klien',hanzi:'王校长',asli:'Wang Xiaozhang',nama:'',ket:'Kepala sekolah',varian:'',baca:'',ss:'',dubber:''},
+  {id:'n1',pids:B,sumber:'scripting',hanzi:'',asli:'',nama:'Qiqi',ket:'Teman Xinyue, muncul di Ep 4',varian:'',baca:'Ci-ci',ss:'',dubber:'Rara'}]}
+function karFor(p){return S.karakter.filter(k=>!k.pids||k.pids.includes(p.id))}
 function seedIstilah(){return [
   {id:'i1',asal:'总裁',pakai:'Presdir',hindari:'Presiden direktur, CEO'},
   {id:'i2',asal:'少爷',pakai:'Tuan Muda',hindari:'Tuan muda kecil'},
@@ -371,8 +587,8 @@ function makeProject(c,kar){
   for(let no=1;no<=c.n;no++){
     const lines=mkLines(c.id,no);
     let status='draf';
-    if(no<=c.final) status='final'; else if(no<=c.kerja) status='kerja';
-    if(status==='final') lines.forEach(l=>l.text=l.ad);
+    if(no<=c.final) status='final'; else if(no<=(c.fit||0)) status='fit'; else if(no<=c.kerja) status='kerja';
+    if(status==='final'||status==='fit') lines.forEach(l=>l.text=l.ad);
     if(status==='kerja') lines.forEach((l,i)=>{ if(i<4) l.text=l.ad });
     const scripted=no<=c.scripted, recorded=no<=c.recorded;
     if(scripted) lines.forEach(l=>{l.tokoh=l.tok; l.dubber=dubOf[l.tok]||''});
@@ -385,11 +601,26 @@ function makeProject(c,kar){
   }
   return {id:c.id,judul:c.judul,n:c.n,menit:c.menit,start:iso(start),team:c.team,mixingDone:c.mixing,files:{video:c.id+'_video_mandarin.zip',srt:c.id+'_srt_mandarin.zip'},eps};
 }
+/* Proyek B dibangun dari 14 episode asli: video lokal + SRT Mandarin + draf AI Gemini. Versi "ad" hanya merapikan "kau" jadi "kamu" sesuai aturan aku-kamu. */
+function makeDracin(c){const start=addDays(today0(),-c.ago);
+  const eps=DRACIN.map((d,i)=>{const no=i+1;
+    const lines=d.l.map((x,k)=>({id:c.id+'-'+no+'-'+(k+1),n:k+1,start:x[0],end:Math.max(x[1],x[0]+0.1),zh:x[2],ai:x[3],text:x[3],ad:x[3].replace(/\b[Kk]au\b/g,m=>m[0]==='K'?'Kamu':'kamu'),alt:'',tok:'',tokoh:'',dubber:'',retake:0,alasan:'',ganti:'',hist:[]}));
+    const status=no<=c.final?'final':no<=c.fit?'fit':no<=c.kerja?'kerja':'draf';
+    if(status==='final'||status==='fit') lines.forEach(l=>l.text=l.ad);
+    /* episode yang sedang dikerjakan: kolom Draf AI = terjemahan harfiah (kaku), sebagian baris sudah diadaptasi translator */
+    const kaku=DRACIN_KAKU[d.src];
+    if(status==='kerja'&&kaku){const upto=Math.round(lines.length*(c.progress[no]||0.5));
+      lines.forEach((l,k)=>{if(kaku[k]) l.ai=kaku[k]; l.text=k<upto?l.ad:l.ai})}
+    return {no,status,finalBy:status==='final'?'Lip-sync fitter':'',finalAt:status==='final'?stamp(addDays(start,1)):'',fitAt:status==='fit'?stamp(addDays(start,2)):'',scripted:false,recorded:false,subtitled:false,lines,
+      media:{video:'aset dracin AI example/china ver/video/'+d.src+'.mp4',videoName:d.src+'.mp4',srtName:d.src+'.mandarin.srt'}}});
+  return {id:c.id,judul:c.judul,n:eps.length,menit:c.menit,start:iso(start),team:c.team,mixingDone:0,files:{video:'video/*.mp4',srt:'srt translated/*.mandarin.srt'},eps}}
+/* baris dianggap sudah diubah bila isinya beda dari draf AI (atau terisi padahal tidak ada draf) */
+function isEdited(l){const t=(l.text||'').trim(); return l.ai?t!==l.ai.trim():!!t}
 function seed(){
   const kar=seedKarakter();
   const projects=[
     makeProject({id:'p1',seed:11,judul:'Kontrak Cinta Sang Presdir',n:80,menit:120,ago:5,final:80,kerja:80,scripted:80,recorded:52,subtitled:0,mixing:0,team:{translator:'Rani',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga'}},kar),
-    makeProject({id:'p2',seed:22,judul:'Pewaris yang Tertukar',n:64,menit:96,ago:2,final:48,kerja:56,scripted:40,recorded:0,subtitled:0,mixing:0,team:{translator:'Galih',fitter:'Laras',scripting:'Tegar & Nia',operator:'Arif'}},kar),
+    makeDracin({id:'p2',judul:'Jiwa Bos Mafia di Tubuh Putri Terbuang',menit:22,ago:2,final:3,fit:5,kerja:7,progress:{6:0.6,7:0.35},team:{translator:'Galih',fitter:'Laras',scripting:'Tegar & Nia',operator:'Arif'}}),
     makeProject({id:'p3',seed:33,judul:'Istri Rahasia Tuan Muda',n:90,menit:135,ago:7,final:90,kerja:90,scripted:90,recorded:90,subtitled:0,mixing:60,team:{translator:'Putri',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga'}},kar)
   ];
   const t=today0();
@@ -404,17 +635,35 @@ function seed(){
   ];
   const chat={
     p1:[{who:'PM',text:'Recording hari ini lanjut dari ep 53. Raka masuk jam 10, Nadia jam 13.',at:stamp(t)},{who:'Operator recording',text:'Beberapa kalimat sudah kupendekkan di booth. Riwayatnya ada di Recording Session.',ref:'Ep 12',at:stamp(t)},{who:'Lip-sync fitter',text:'Oke, kucek polanya buat proyek berikutnya.',at:stamp(t)}],
-    p2:[{who:'PM',text:'Target semua naskah final besok sore ya.',at:stamp(addDays(t,-1))},{who:'Translator & adaptor',text:'Ep 49 sampai 56 lagi jalan.',at:stamp(t)}],
+    p2:[{who:'PM',text:'Target semua naskah final besok sore ya.',at:stamp(addDays(t,-1))},{who:'Translator & adaptor',text:'Ep 6 dan 7 lagi jalan. Ep 8 dst kumulai sore ini.',at:stamp(t)}],
     p3:[{who:'QC',text:'Catatan redub ep 44 dan 52 sudah masuk.',at:stamp(t)},{who:'PM',text:'Noted, kujadwalkan Nadia dan Sekar besok pagi.',at:stamp(t)}]
   };
+  /* room chat per tim: Umum (semua ke semua) + satu room PM dengan tiap tim. Lampiran glossarium klien dibuat sebagai file CSV contoh. */
+  const glosCsv=new Blob(['\uFEFF'+['Mandarin,Pinyin,Keterangan','金野,Jin Ye,Bos Grup Ular Hitam','夏念安,Xia Nian\'an,Tokoh utama','夏心悦,Xia Xinyue,Adik angkat','夏天成,Xia Tiancheng,Ayah','谢少 (谢定尧),Xie Dingyao,Anak keluarga Xie','白总,Bai Zong,Petinggi Grup Ular Hitam','江总,Jiang Zong,Petinggi Grup Ular Hitam','王校长,Wang Xiaozhang,Kepala sekolah'].join('\n')],{type:'text/csv'});
+  const glosFile={name:'glossarium-klien-proyek-B.csv',url:URL.createObjectURL(glosCsv),size:glosCsv.size};
+  const rooms={
+    umum:[{who:'PM',role:'pm',text:'Target semua naskah final Proyek B besok sore ya.',ref:'Proyek B',at:stamp(addDays(t,-1))},
+      {who:'Operator recording',role:'operator',text:'Beberapa kalimat sudah kupendekkan di booth. Riwayatnya ada di Recording Session.',ref:'Proyek A · Ep 12',at:stamp(t)},
+      {who:'Lip-sync fitter',role:'fitter',text:'Oke, kucek polanya buat proyek berikutnya.',at:stamp(t)}],
+    translator:[{who:'PM',role:'pm',text:'Ini glossarium Mandarin dari klien untuk Proyek B, sudah kumasukkan juga ke Glossarium. Tolong isi nama versi Indonesianya, terutama Presdir Jiang dan Kepala Sekolah Wang yang masih kosong.',ref:'Proyek B',file:glosFile,at:stamp(addDays(t,-1))},
+      {who:'Translator & adaptor',role:'translator',text:'Siap. Ep 6 dan 7 lagi jalan, Ep 8 dst kumulai sore ini.',ref:'Proyek B · Ep 6',at:stamp(t)}],
+    fitter:[{who:'PM',role:'pm',text:'Ep 4 dan 5 Proyek B sudah diserahkan translator. Tolong cek durasinya hari ini.',ref:'Proyek B · Ep 4',at:stamp(t)}],
+    scripting:[{who:'PM',role:'pm',text:'Ep 1 sampai 3 Proyek B sudah final. Sebelum tandai per baris, lengkapi dulu foto tokoh dan figuran di Glossarium ya.',ref:'Proyek B · Ep 1',at:stamp(t)}],
+    operator:[{who:'PM',role:'pm',text:'Recording hari ini lanjut dari ep 53. Raka masuk jam 10, Nadia jam 13.',ref:'Proyek A · Ep 53',at:stamp(t)}],
+    mixing:[], qc:[{who:'QC',role:'qc',text:'Catatan redub ep 44 dan 52 sudah masuk.',ref:'Proyek C',at:stamp(t)},{who:'PM',role:'pm',text:'Noted, kujadwalkan Nadia dan Sekar besok pagi.',at:stamp(t)}], finishing:[]
+  };
+  /* notifikasi punya penerima (to) dan tautan ke tugasnya (m, ep) */
   const events=[
-    {at:stamp(addDays(t,-1)),text:'Proyek B: Ep 48 diunggah sebagai naskah final',pid:'p2'},
-    {at:stamp(t),text:'Proyek C: 60 dari 90 episode selesai mixing',pid:'p3'},
-    {at:stamp(t),text:'Proyek A: Ep 52 selesai direkam',pid:'p1'},
-    {at:stamp(t),text:'Catatan redub baru dari QC di Proyek C, Ep 52',pid:'p3'}
+    {at:stamp(addDays(t,-1)),text:'Proyek B: Ep 1 sampai 3 jadi naskah final. Siap scripting.',pid:'p2',to:['scripting'],m:'scripting',ep:1},
+    {at:stamp(addDays(t,-1)),text:'Proyek B: Ep 8 sampai 10 siap diadaptasi. Video, SRT Mandarin, dan draf AI sudah ada.',pid:'p2',to:['translator'],m:'naskah',ep:8},
+    {at:stamp(t),text:'Proyek C: 60 dari 90 episode selesai mixing. Siap dicek dan diberi subtitle.',pid:'p3',to:['qc','finishing'],m:'finishing',ep:1},
+    {at:stamp(t),text:'Proyek A: Ep 52 selesai direkam. Ep 53 dst siap direkam.',pid:'p1',to:['operator','mixing'],m:'recording',ep:53},
+    {at:stamp(t),text:'Catatan redub baru dari QC di Proyek C, Ep 52',pid:'p3',to:['pm'],m:'redub'},
+    {at:stamp(t),text:'Galih menyerahkan Proyek B Ep 4 dan 5. Siap dicek lip-sync.',pid:'p2',to:['fitter'],m:'naskah',ep:4}
   ];
+  const pB=projects[1]; [4,5].forEach(n=>pB.eps[n-1].baru=['fitter']); pB.eps[7].baru=['translator'];
   const evaluasi={p3:{7:{S1:3,S2:0,B1:2,G1:1,T1:1,F1:0,U1:0,U2:2,U3:1},21:{S1:5,S2:1,B1:1,G1:0,T1:2,F1:1,U1:0,U2:0,U3:2},44:{S1:2,S2:0,B1:1,G1:1,T1:0,F1:0,U1:1,U2:1,U3:0}}};
-  return {v:2,role:'pm',pid:'p1',ep:{p1:12,p2:49,p3:21},rate:7,projects,karakter:kar,istilah:seedIstilah(),redub,chat,events,seen:events.length,evaluasi,
+  return {v:2,role:'pm',pid:'p1',ep:{p1:12,p2:4,p3:21},rate:7,projects,karakter:kar,istilah:seedIstilah(),redub,chat,rooms,roomSeen:{},events,seenAt:{},evaluasi,
     fee:{translator:200000,fitter:200000,scripting:0,operator:0,qc:0,mixing:0,finishing:0},
     selLine:null};
 }
@@ -447,17 +696,17 @@ const JOURNEY={
  translator:{dari:'PM mengunggah video dan SRT Mandarin',ke:'Lip-sync fitter',steps:[
    ['Buka Script Adaptation, pilih episode yang masih berstatus Draf AI','naskah'],
    ['Sunting draf AI baris per baris: makna, gaya bahasa, dan panggilan antartokoh','naskah'],
-   ['Isi kolom tokoh di tiap baris supaya jelas siapa yang bicara','naskah'],
-   ['Catat nama tokoh dan istilah baru di Glossarium','glosarium'],
-   ['Serahkan episode ke lip-sync fitter','naskah']]},
+   ['Tulis nama versi Indonesia, cara baca, dan penulisan salah untuk tokoh dari klien di Glossarium','glosarium'],
+   ['Klik "Selesai adaptasi · kirim ke Lip-sync fitter". Fitter langsung dapat notifikasi','naskah']]},
  fitter:{dari:'Translator & adaptor',ke:'Tim scripting, lalu Recording Session',steps:[
    ['Buka episode yang sudah diadaptasi, putar videonya','naskah'],
    ['Cocokkan panjang kalimat dengan durasi dan gerak mulut','naskah'],
    ['Perbaiki baris yang bertanda merah, atau catat alasannya','naskah'],
-   ['Jalankan cek nama dan istilah','naskah'],
-   ['Unggah sebagai naskah final. Setelah ini naskah terkunci','naskah']]},
+   ['Jalankan cek nama dan istilah. Nama tokoh mengikuti Glossarium; kalau belum ada, tag @Translator di chat','naskah'],
+   ['Klik "Kunci naskah final · kirim ke Scripting". Tim scripting dapat notifikasi','naskah']]},
  pm:{dari:'Klien',ke:'Semua departemen',steps:[
    ['Buat proyek, unggah video dan SRT Mandarin','penerimaan'],
+   ['Masukkan glossarium Mandarin dari klien (tokoh utama) ke Glossarium. Translator dapat notifikasi','glosarium'],
    ['Cek jadwal 9 hari dan tim yang dipasang','papan'],
    ['Umumkan jadwal dubber di obrolan proyek','obrolan'],
    ['Pantau progres tiap hari di Project Tracking','papan'],
@@ -468,9 +717,10 @@ const JOURNEY={
    ['Lihat skor mutu naskah dan data pendukungnya','evaluasi'],
    ['Lihat biaya tenaga kerja per proyek','insight']]},
  scripting:{dari:'Lip-sync fitter',ke:'Operator recording',steps:[
+   ['Di Glossarium: tonton video tiap episode, potret tokoh, pilih dubbernya, dan tambah figuran yang belum ada','glosarium'],
    ['Buka naskah final di modul Scripting','scripting'],
    ['Pastikan tokoh di tiap baris sudah benar','scripting'],
-   ['Tentukan dubber untuk tiap tokoh','scripting'],
+   ['Pilih tokoh per baris; dubber terisi otomatis dari Glossarium','scripting'],
    ['Tandai episode selesai scripting','scripting']]},
  operator:{dari:'Tim scripting',ke:'Mixing dan finishing',steps:[
    ['Buka episode yang sudah final dan selesai scripting','recording'],
@@ -490,6 +740,19 @@ const JOURNEY={
    ['Pasang subtitle di video high-res, lalu tandai terpasang','finishing'],
    ['Catat sisa masalah di Redub Request','redub']]}
 };
+/* halaman masuk: peran dikelompokkan, tiap peran langsung dibawa ke ruang kerjanya */
+const ROLE_INFO={
+  translator:{home:'tugas',desc:'Sunting draf AI per baris sambil menonton video, lalu serahkan ke lip-sync fitter.'},
+  fitter:{home:'tugas',desc:'Cocokkan kalimat dengan durasi dan gerak mulut, lalu kunci dan kirim ke scripting.'},
+  pm:{home:'tugas',desc:'Unggah video dan SRT, bagi episode, pantau jadwal 9 hari.'},
+  pimpinan:{home:'tugas',desc:'Lihat semua proyek, skor mutu naskah, dan biaya.'},
+  scripting:{home:'tugas',desc:'Tandai tokoh dan tentukan dubber.'},
+  operator:{home:'tugas',desc:'Rekam per dubber dan catat retake.'},
+  qc:{home:'tugas',desc:'Tonton hasil akhir dan catat redub.'},
+  mixing:{home:'tugas',desc:'Perbarui progres mixing dan catat audio bermasalah.'},
+  finishing:{home:'tugas',desc:'Ekspor SRT dan pasang subtitle.'}
+};
+const ROLE_GROUPS=[['Tim naskah · fitur inti',['translator','fitter']],['Manajemen',['pm','pimpinan']],['Produksi · modul menyusul',['scripting','operator','qc','mixing','finishing']]];
 const URUT=[['Dibangun duluan','Script Adaptation dan Glossarium, untuk translator & adaptor dan lip-sync fitter. Bagian inilah yang paling menentukan mutu naskah.'],['Menyusul','Scripting, Recording Session, Finishing, Redub Request, dan Chat, supaya catatan retake dan redub ikut terkumpul.'],['Tahap 2','Client Portal, supaya klien bisa mengirim order langsung.']];
 
 /* ---------- permissions ---------- */
@@ -497,7 +760,9 @@ const CAN={
   naskahView:r=>['pm','pimpinan','translator','fitter'].includes(r),
   naskahEdit:r=>['translator','fitter'].includes(r),
   unlock:r=>r==='pm',
-  karakterEdit:r=>['pm','translator','fitter','scripting'].includes(r),
+  namaEdit:r=>r==='translator',
+  castEdit:r=>r==='scripting',
+  istilahEdit:r=>['translator','fitter'].includes(r),
   scriptingView:r=>['pm','pimpinan','scripting'].includes(r),
   scriptingEdit:r=>r==='scripting',
   recView:r=>['pm','pimpinan','operator'].includes(r),
@@ -514,6 +779,7 @@ const CAN={
   cost:r=>['pm','pimpinan'].includes(r)
 };
 const MODULES=[
+  {k:'tugas',label:'Tugas Saya',view:()=>true},
   {k:'alur',label:'SOP Journey',view:()=>true},
   {k:'papan',label:'Project Tracking',view:()=>true},
   {k:'penerimaan',label:'Assign Project',view:CAN.newProject,why:'Hanya PM yang membuat proyek baru dan membagi episode.'},
@@ -533,14 +799,22 @@ const MODULES=[
 ];
 
 /* ---------- state ---------- */
-let S; const UI={tab:'coba',t2step:1,calc:{sk:14,dur:1.5,rate:7},module:'alur',toast:'',notif:false,confirm:null,play:null,epFilter:'semua',recDub:'',redubDep:'semua',redubStatus:'semua',redubPid:'',showSrt:false,aiSum:false,prefill:null,chatRef:'',evalEp:null,busy:'',formErr:''};
+let S; const UI={tab:'coba',t2step:1,calc:{sk:14,dur:1.5,rate:7},module:'tugas',signedIn:false,navOpen:false,pt:0,lastCur:null,formFiles:{},toast:'',notif:false,confirm:null,play:null,epFilter:'semua',recDub:'',redubDep:'semua',redubStatus:'semua',redubPid:'',showSrt:false,aiSum:false,prefill:null,chatRef:'',evalEp:null,busy:'',formErr:''};
 /* v2: standar kelas melarang localStorage. Data hanya hidup di memori tab ini dan kembali ke data contoh saat halaman dibuka ulang. */
 function load(){return seed()}
 function save(){}
 const proj=id=>S.projects.find(p=>p.id===(id||S.pid))||S.projects[0];
 const curEp=p=>{p=p||proj(); const n=S.ep[p.id]||1; return p.eps.find(e=>e.no===n)||p.eps[0]};
 function setEp(p,no){S.ep[p.id]=no}
-function log(text,pid){S.events.push({at:stamp(),text,pid:pid||S.pid})}
+function log(text,pid,to,link){S.events.push(Object.assign({at:stamp(),text,pid:pid||S.pid,to:to||['pm']},link||{}))}
+/* notifikasi: PM dan pimpinan melihat semua; peran lain hanya yang ditujukan kepadanya */
+const seesAll=r=>r==='pm'||r==='pimpinan';
+const evFor=(ev,r)=>seesAll(r)||(ev.to||[]).includes(r);
+function myEvents(){return S.events.filter(ev=>evFor(ev,S.role))}
+function unreadCount(){const from=(S.seenAt||{})[S.role]||0; return S.events.slice(from).filter(ev=>evFor(ev,S.role)).length}
+/* serah terima: tandai episode baru untuk peran penerima + kirim notifikasi */
+function handoff(p,e,to,text,m){e.baru=to.slice(); log(pname(p)+': '+text,p.id,to.concat(seesAll(S.role)?[]:['pm']),{m,ep:e.no}); toast('Notifikasi terkirim ke '+to.map(roleLabel).join(' dan ')+'.')}
+const canEditEp=e=>(S.role==='translator'&&(e.status==='draf'||e.status==='kerja'))||(S.role==='fitter'&&e.status==='fit');
 function toast(t){UI.toast=t; clearTimeout(toast.t); toast.t=setTimeout(()=>{UI.toast=''; paintToast()},2800); paintToast()}
 function paintToast(){let el=document.getElementById('toast'); if(!UI.toast){if(el) el.remove(); return} if(!el){el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el)} el.textContent=UI.toast}
 function pname(p){return 'Proyek '+String.fromCharCode(65+S.projects.indexOf(p))}
@@ -572,7 +846,7 @@ function skorProj(p){const m=S.evaluasi[p.id]||{}; const rs=Object.keys(m).map(n
   if(!rs.length) return null; const err=rs.reduce((a,x)=>a+x.err,0), w=rs.reduce((a,x)=>a+x.w,0);
   return {rows:rs,n:rs.length,err,w,skor:Math.max(0,100-err/w*100)}}
 function cekNama(ep){const out=[];
-  S.karakter.forEach(k=>String(k.varian||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(v=>{
+  karFor(proj()).forEach(k=>String(k.varian||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(v=>{
     const re=new RegExp('(^|[^A-Za-z])'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i');
     ep.lines.forEach(l=>{ if(re.test(l.text)) out.push({line:l,salah:v,benar:k.nama,jenis:'Nama'}) })}));
   S.istilah.forEach(t=>String(t.hindari||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(v=>{
@@ -586,7 +860,7 @@ function dayBlocks(p){const d=dayOf(p); let h='';
   for(let i=1;i<=9;i++){const st=stageOfDay(i); h+=`<span class="d-${st.k} ${i>d?'future':''} ${i===d?'today':''}" title="Hari ${i}: ${st.label}">${i}</span>`}
   return `<div class="days" aria-label="Jadwal 9 hari, sekarang hari ${d}">${h}</div>`}
 function legend(){return `<div class="legend"><span><i style="background:var(--accent)"></i>Naskah</span><span><i style="background:var(--teal)"></i>Recording</span><span><i style="background:#8fb3ae"></i>Mixing</span><span><i style="background:#c9c7c2"></i>Cek akhir</span><span><i style="outline:2px solid var(--fg);background:transparent"></i>Hari ini</span></div>`}
-function epChip(e){return e.status==='final'?'<span class="chip ok">Final</span>':e.status==='kerja'?'<span class="chip warn">Dikerjakan</span>':'<span class="chip">Draf AI</span>'}
+function epChip(e){return e.status==='final'?'<span class="chip ok">Final</span>':e.status==='fit'?'<span class="chip gold">Di fitter</span>':e.status==='kerja'?'<span class="chip warn">Dikerjakan</span>':'<span class="chip">Draf AI</span>'}
 function readOnlyNote(txt){return `<div class="note">Mode lihat saja untuk peran ${esc(roleLabel(S.role))}. ${esc(txt||'')}</div>`}
 /* ---------- views ---------- */
 function vPapan(){const p=proj(); const ps=S.projects;
@@ -607,121 +881,229 @@ function detailProject(p){const g=prog(p), st=parseIso(p.start), d=dayOf(p);
   return `<div class="card stack"><div class="row" style="justify-content:space-between"><div><h2>${esc(pname(p))} · ${esc(p.judul)}</h2><p class="small muted">Mulai ${fmtD(st)}, batas kirim ${fmtD(addDays(st,8))}. ${esc(dayText(p))}.</p></div><span class="chip gold num">Milestone ${milestone(p)}%</span></div>
     <div class="tblwrap"><table class="t"><thead><tr><th>Tahap</th><th>Progres</th><th>Episode</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="small muted">Rumus milestone: 25% naskah final + 10% scripting + 30% recording + 20% mixing + 15% subtitle. Status "Perlu perhatian" muncul bila satu tahap tertinggal lebih dari 15% dari jadwal hari ini.</p>
-    <div class="row small muted">Tim: ${Object.entries(p.team).map(([k,v])=>`<span class="chip">${esc(roleLabel(k))}: ${esc(v)}</span>`).join(' ')}</div></div>`}
+    ${(()=>{const g=crewSummary(p); return g.length>1?`<div class="stack" style="gap:6px"><b class="small">Tim per episode</b>${g.map(x=>`<div class="row small" style="gap:6px"><b class="num" style="min-width:70px">Ep ${x.from}${x.to>x.from?'–'+x.to:''}</b>${CREW_ROLES.map(k=>`<span class="chip">${esc(roleLabel(k))}: ${esc(x.c[k])}</span>`).join(' ')}</div>`).join('')}</div>`
+      :`<div class="row small muted">Tim: ${Object.entries(p.team).map(([k,v])=>`<span class="chip">${esc(roleLabel(k))}: ${esc(v)}</span>`).join(' ')}</div>`})()}</div>`}
 
-function vPenerimaan(){const f=UI.form||(UI.form={judul:'',n:60,menit:90,start:iso(today0()),translator:'Rani',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga',video:'',srt:''});
+/* ===== Unggah banyak episode & tim per rentang episode ===== */
+const CREW_ROLES=['translator','fitter','scripting','operator'];
+function crewOf(p,e){return (e&&e.crew)||p.team}
+function fileKey(name){return String(name).toLowerCase().replace(/\.(mp4|webm|mov|m4v|mkv|srt|txt)$/,'').replace(/[-_. ]?(mandarin|zh|cn|chs)$/,'').trim()}
+function firstNum(s){const m=String(s).match(/\d+/); return m?+m[0]:1e9}
+function pairFiles(vids,srts){const map=new Map(); const put=(f,slot)=>{const k=fileKey(f.name); if(!map.has(k)) map.set(k,{k}); map.get(k)[slot]=f};
+  (vids||[]).forEach(f=>put(f,'v')); (srts||[]).forEach(f=>put(f,'s'));
+  return [...map.values()].sort((a,b)=>firstNum(a.k)-firstNum(b.k)||a.k.localeCompare(b.k,'id',{numeric:true}))}
+/* Assign Project: jumlah episode dan total durasi dihitung dari file yang diunggah.
+   Durasi tiap episode diambil dari video; kalau tidak ada video, dari waktu akhir SRT. */
+function videoDur(f){return new Promise(res=>{const v=document.createElement('video'), u=URL.createObjectURL(f); let done=false; const fin=d=>{if(done) return; done=true; URL.revokeObjectURL(u); res(isFinite(d)?d:0)};
+  v.preload='metadata'; v.onloadedmetadata=()=>fin(v.duration); v.onerror=()=>fin(0); setTimeout(()=>fin(0),8000); v.src=u})}
+async function srtDur(f){try{const rows=parseSrt(await readText(f)); return rows.length?rows[rows.length-1].end:0}catch(e){return 0}}
+let measureRun=0;
+async function autoMeasure(){const f=UI.form; if(!f) return; const run=++measureRun; const pairs=pairFiles(UI.formFiles.video,UI.formFiles.srt); if(!pairs.length) return;
+  let tot=0, fromV=0, fromS=0;
+  for(const x of pairs){let d=x.v?await videoDur(x.v):0; if(d) fromV++; else if(x.s){d=await srtDur(x.s); if(d) fromS++} tot+=d}
+  if(run!==measureRun||UI.form!==f) return;
+  const fmt=s=>Math.floor(s/60)+' menit '+Math.round(s%60)+' detik';
+  if(tot>0){f.menit=Math.max(1,Math.round(tot/60)); f.autoDur=true}
+  f.autoNote=`Dihitung dari file: ${pairs.length} episode, total ${tot>0?fmt(tot):'durasi tidak terbaca'}${fromS?` (${fromS} episode dari SRT karena tanpa video)`:''}. Angka masih bisa diubah manual.`;
+  if(UI.module==='penerimaan') render()}
+function newForm(){return {judul:'',n:60,menit:90,start:iso(today0()),video:[],srt:[],crew:[{to:60,translator:'Rani',fitter:'Dimas',scripting:'Sasa & Bima',operator:'Yoga'}]}}
+/* rentang selalu bersambung: Ep 1 sampai to[0], lalu to[0]+1 sampai to[1], dst; rentang terakhir selalu sampai episode terakhir */
+function normCrew(f){const n=clamp(+f.n||1,1,200); if(f.crew.length>n) f.crew.length=n; let from=1;
+  f.crew.forEach((c,i)=>{const last=i===f.crew.length-1; c.to=last?n:clamp(Math.round(+c.to||from),from,n-(f.crew.length-1-i)); c.from=from; from=c.to+1})}
+function crewSummary(p){const g=[]; p.eps.forEach(e=>{const c=crewOf(p,e), key=CREW_ROLES.map(k=>c[k]).join('|'); const l=g[g.length-1]; if(l&&l.key===key) l.to=e.no; else g.push({key,from:e.no,to:e.no,c})}); return g}
+function vPenerimaan(){const f=UI.form||(UI.form=newForm()); normCrew(f);
   const st=parseIso(f.start||iso(today0()));
+  const pairs=pairFiles(UI.formFiles.video,UI.formFiles.srt);
   return `<div class="vh"><div><h1>Assign Project</h1><p class="sub">PM membuat proyek. Jadwal 9 hari dan pembagian episode dibuat otomatis.</p></div></div>
   <div class="split"><form class="card stack" id="form-proj" data-submit="newproj" novalidate>
     <div class="grid-form">
       <label class="f" style="grid-column:1/-1">Judul proyek<input type="text" id="np-judul" data-form="judul" value="${esc(f.judul)}" placeholder="Contoh: Cinta di Ujung Kontrak" required></label>
-      <label class="f">Jumlah episode<input type="number" id="np-n" data-form="n" min="1" max="200" value="${f.n}"></label>
-      <label class="f">Total durasi (menit)<input type="number" id="np-menit" data-form="menit" min="1" value="${f.menit}"></label>
+      <label class="f">Jumlah episode${f.autoN?' <span class="chip ok">otomatis</span>':''}<input type="number" id="np-n" data-form="n" min="1" max="200" value="${f.n}"></label>
+      <label class="f">Total durasi (menit)${f.autoDur?' <span class="chip ok">otomatis</span>':''}<input type="number" id="np-menit" data-form="menit" min="1" value="${f.menit}"></label>
+      ${f.autoNote?`<p class="small muted" style="grid-column:1/-1" aria-live="polite">${esc(f.autoNote)}</p>`:''}
       <label class="f">Tanggal mulai<input type="date" id="np-start" data-form="start" value="${f.start}"></label>
     </div>
-    <h3>Tim</h3>
-    <div class="grid-form">${['translator','fitter','scripting','operator'].map(k=>`<label class="f">${esc(roleLabel(k))}<select id="np-${k}" data-form="${k}">${STAFF[k].map(s=>`<option ${f[k]===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`).join('')}</div>
     <h3>File dari klien</h3>
     <div class="grid-form">
-      <label class="f">Video Mandarin<input type="file" id="np-video" data-file="video"></label>
-      <label class="f">SRT Mandarin<input type="file" id="np-srt" data-file="srt" accept=".srt,.zip,.txt"></label>
+      <label class="f">Video Mandarin (boleh pilih banyak)<input type="file" id="np-video" data-file="video" accept="video/*" multiple>${f.video.length?`<span class="small muted">Terpilih ${f.video.length} video</span>`:''}</label>
+      <label class="f">SRT Mandarin (boleh pilih banyak)<input type="file" id="np-srt" data-file="srt" accept=".srt,.txt" multiple>${f.srt.length?`<span class="small muted">Terpilih ${f.srt.length} SRT</span>`:''}</label>
     </div>
-    <p class="small muted">Di prototipe ini file tidak diunggah ke mana pun. Isi baris contoh dibuat otomatis.</p>
+    ${pairs.length?`<div class="tblwrap"><table class="t pairtbl"><thead><tr><th>Episode</th><th>Video</th><th>SRT</th></tr></thead><tbody>${pairs.map((x,i)=>`<tr><td class="num"><b>Ep ${i+1}</b></td><td>${x.v?esc(x.v.name):'<span class="chip warn">Tanpa video</span>'}</td><td>${x.s?esc(x.s.name):'<span class="chip warn">Tanpa SRT · naskah contoh</span>'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted">Video dan SRT dipasangkan dari nama file yang sama (misalnya <span class="num">04.mp4</span> dengan <span class="num">04.mandarin.srt</span>), lalu diurutkan dari angka di nama file. ${pairs.length<f.n?`Ep ${pairs.length+1} sampai ${f.n} memakai data contoh.`:''}</p>`
+    :`<p class="small muted">Pilih beberapa video dan SRT sekaligus. Tiap pasangan menjadi satu episode, mulai dari Ep 1.</p>`}
+    <h3>Tim per episode</h3>
+    <div class="stack" style="gap:10px">${f.crew.map((c,i)=>`<div class="crewrow">
+      <div class="crewrange"><b>Ep ${c.from}</b> sampai ${i===f.crew.length-1?`<b>Ep ${c.to}</b>`:`<input type="number" class="num" min="${c.from}" max="${f.n}" value="${c.to}" data-crewto="${i}" aria-label="Rentang ${i+1} sampai episode">`}
+        ${f.crew.length>1?`<button type="button" class="btn sm ghost" data-act="delcrew" data-i="${i}" aria-label="Hapus rentang Ep ${c.from} sampai ${c.to}">Hapus</button>`:''}</div>
+      <div class="grid-form">${CREW_ROLES.map(k=>`<label class="f">${esc(roleLabel(k))}<select data-crew="${i}" data-k="${k}">${STAFF[k].map(s=>`<option ${c[k]===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`).join('')}</div></div>`).join('')}
+      <div><button type="button" class="btn sm" data-act="addcrew" ${f.crew[f.crew.length-1].to-f.crew[f.crew.length-1].from<1?'disabled':''}>+ Bagi rentang episode</button></div></div>
+    <div class="small muted stack" style="gap:4px">
+    <p>File hanya dibaca di browser ini, tidak dikirim ke server. Draf AI terisi untuk baris yang sudah punya draf Gemini tersimpan; baris lain diterjemahkan translator dari nol (terjemahan otomatis untuk SRT baru menyusul di Tahap 2).</p>
+    <p>Belum punya SRT? <button type="button" class="linkbtn" data-act="dlsrt">Unduh contoh SRT Mandarin (24 baris, data fiktif)</button></p></div>
     ${UI.formErr?`<div class="errbox" role="alert"><b>Proyek belum bisa dibuat.</b> ${esc(UI.formErr)}</div>`:''}
     <div class="row"><button class="btn primary" type="submit" ${UI.busy==='newproj'?'disabled':''}>${UI.busy==='newproj'?'<span class="loading"><i></i>Menyusun jadwal 9 hari…</span>':'Buat proyek'}</button></div>
   </form>
   <div class="card stack"><h3>Pratinjau jadwal</h3>
     ${STAGES.map(s=>`<div class="row" style="justify-content:space-between"><span><b>${s.label}</b> <span class="muted small">hari ${s.from}${s.to>s.from?'-'+s.to:''}</span></span><span class="num">${fmtD(addDays(st,s.from-1))}${s.to>s.from?' sampai '+fmtD(addDays(st,s.to-1)):''}</span></div>`).join('')}
-    <div class="note">Batas kirim: <b>${fmtD(addDays(st,8))}</b>. Episode dibagi ke ${esc(f.translator)} (translator & adaptor) lalu ${esc(f.fitter)} (lip-sync fitter).</div>
+    <div class="note">Batas kirim: <b>${fmtD(addDays(st,8))}</b>.</div>
+    <div class="stack" style="gap:6px"><b class="small">Pembagian episode</b>${f.crew.map(c=>`<div class="small"><b class="num">Ep ${c.from}${c.to>c.from?'–'+c.to:''}</b> · ${esc(c.translator)} → ${esc(c.fitter)} → ${esc(c.scripting)} → ${esc(c.operator)}</div>`).join('')}</div>
+    <p class="small muted">Setelah proyek dibuat, tiap translator langsung dapat notifikasi untuk rentang episodenya, dan episodenya muncul di Tugas Saya.</p>
   </div></div>`}
 
-function vNaskah(){const p=proj(), e=curEp(p), edit=CAN.naskahEdit(S.role)&&e.status!=='final';
+function vNaskah(){const p=proj(), e=curEp(p), edit=canEditEp(e), showPen=S.role!=='translator';
+  if(e.baru&&e.baru.includes(S.role)) e.baru=e.baru.filter(r=>r!==S.role);
   const fl=UI.epFilter; const eps=p.eps.filter(x=>fl==='semua'||(fl==='belum'?x.status!=='final':x.status==='final'));
-  const reds=e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length;
-  const dubOf={}; S.karakter.forEach(k=>dubOf[k.nama]=k.dubber);
-  return `<div class="vh"><div><h1>Script Adaptation</h1><p class="sub">Translator & adaptor dan lip-sync fitter bekerja di sini. Tim recording tidak bisa membuka ruang ini.</p></div>${projPicker()}</div>
-  ${CAN.naskahEdit(S.role)?'':readOnlyNote('Yang bisa menyunting: Translator & adaptor dan Lip-sync fitter.')}
+  const media=e.media&&e.media.video&&!e.media.missing;
+  const lockWhy=e.status==='final'?'Episode ini sudah final dan terkunci.':e.status==='fit'?(S.role==='translator'?'Episode ini sudah kamu serahkan ke lip-sync fitter.':'Episode ini sedang dicek lip-sync fitter.'):(S.role==='fitter'?'Episode ini masih dikerjakan translator & adaptor. Kamu dapat notifikasi saat diserahkan.':'');
+  return `<div class="vh"><div><h1>Script Adaptation</h1><p class="sub">${S.role==='translator'?'Sunting draf AI sambil menonton video. Fokus ke makna, gaya bahasa, dan panggilan antartokoh.':S.role==='fitter'?'Cocokkan panjang kalimat dengan durasi dan gerak mulut. Penanda durasi membantumu menemukan baris yang belum pas.':'Translator & adaptor menyunting dulu, lalu lip-sync fitter mencocokkan durasi dan mengunci naskah.'}</p></div>${projPicker()}</div>
+  ${CAN.naskahEdit(S.role)?(edit?'':`<div class="note">${esc(lockWhy)} Pilih episode lain, atau buka <button class="linkbtn" data-act="go" data-m="tugas">Tugas Saya</button>.</div>`):readOnlyNote('Yang bisa menyunting: Translator & adaptor dan Lip-sync fitter.')}
   <div class="split l" style="margin-top:14px">
     <div class="card stack" style="padding:12px"><div class="seg tight" role="group" aria-label="Saring episode">${[['semua','Semua'],['belum','Belum'],['final','Final']].map(([k,l])=>`<button type="button" data-act="epfilter" data-k="${k}" aria-pressed="${fl===k}">${l}</button>`).join('')}</div>
       <div class="eplist" id="eplist">${eps.map(x=>`<button data-act="selep" data-no="${x.no}" aria-current="${x.no===e.no}" id="epbtn-${x.no}"><span class="num">Ep ${x.no}</span><span id="epchip-${x.no}">${epChip(x)}</span></button>`).join('')||`<div class="empty" style="padding:14px">Tidak ada episode ${fl==='final'?'yang sudah final':'yang belum final'} di proyek ini.<div style="margin-top:8px"><button class="btn sm" data-act="resetfilter">Tampilkan semua</button></div></div>`}</div></div>
     <div class="work">
-      <div class="videocol">
-        <div class="video" aria-label="Video asli Ep ${e.no}"><button class="pl" data-act="play" aria-label="${UI.play?'Jeda':'Putar'} video">${UI.play?'❚❚':'▶'}</button><span class="tc" id="vtc">${tc(UI.play?UI.play.t:0)}</span><div class="sub" id="vsub"></div><div class="prog" id="vprog" style="width:0"></div></div>
+      <div class="vcolwrap"><div class="videocol">
+        ${media?`<div class="realvid"><video id="vid" src="${/^blob:/.test(e.media.video)?e.media.video:encodeURI(e.media.video)}" controls playsinline preload="metadata" aria-label="Video Mandarin Ep ${e.no}"></video><div class="capbox" id="vsub" aria-live="off"></div></div>`
+        :`<div class="video" aria-label="Video contoh Ep ${e.no}"><button class="pl" data-act="play" aria-label="${UI.play?'Jeda':'Putar'} video">${UI.play?'❚❚':'▶'}</button><span class="tc" id="vtc">${tc(UI.pt||0)}</span><div class="sub" id="vsub"></div><div class="prog" id="vprog" style="width:0"></div></div>`}
         <div class="stack" style="gap:8px">
-          <label class="f">Acuan kecepatan<select id="rate" data-chg="rate">${[6,7,8].map(r=>`<option value="${r}" ${S.rate===r?'selected':''}>${r} sk/detik</option>`).join('')}</select></label>
-          <div class="small muted stack" style="gap:6px"><p>Putar video untuk menyorot baris yang sedang berjalan. Videonya tetap di sini saat naskah discroll.</p>
+          <div class="nowbox"><span class="small muted">Posisi video</span><b id="nowline" class="num">${tc(UI.pt||0)}</b><button class="btn sm" data-act="editcur" ${edit?'':'disabled'}>Sunting baris ini</button></div>
+          <p class="small muted">${media?`Video asli dari PM (${esc(e.media.videoName||'video')}).`:e.media&&e.media.missing?'File video tidak ditemukan di sini (video drama tidak ikut diunggah ke versi online karena hak cipta), jadi pemutar contoh dipakai dengan timecode yang sama.':'Belum ada video untuk episode ini, jadi pemutar contoh dipakai.'} Klik timecode di tabel untuk melompat. Saat kamu mengetik di satu baris, video berhenti di baris itu.</p>
+          ${showPen?`<label class="f">Acuan kecepatan<select id="rate" data-chg="rate">${[6,7,8].map(r=>`<option value="${r}" ${S.rate===r?'selected':''}>${r} sk/detik</option>`).join('')}</select></label>
+          <div class="small muted stack" style="gap:6px">
           <div class="row" style="gap:4px"><span class="chip bad">Panjang</span><span class="chip warn">Mepet</span><span class="chip ok">Pas</span><span class="chip warn">Pendek</span></div>
-          <p><b style="color:var(--fg)">Penanda durasi</b> membandingkan jumlah suku kata dengan durasi baris asli. Hasilnya perkiraan, keputusan tetap di orangnya.</p></div>
+          <p><b style="color:var(--fg)">Penanda durasi</b> membandingkan jumlah suku kata dengan durasi baris asli. Hasilnya perkiraan, keputusan tetap di orangnya.</p></div>`
+          :`<div class="small muted"><b style="color:var(--fg)">Penanda durasi</b> tidak tampil di layarmu. Pencocokan durasi dikerjakan lip-sync fitter setelah kamu menyerahkan episode.</div>`}
         </div>
-      </div>
+      </div></div>
       <div class="stack" style="min-width:0">
-        <div class="card row" style="justify-content:space-between; padding:12px 16px"><div><h2>Ep ${e.no} · ${esc(p.judul)}</h2><p class="small muted">${e.status==='final'?`Naskah final, terkunci. Diunggah ${esc(e.finalBy)} · ${esc(e.finalAt)}`:'Draf AI sudah terisi. Sunting kolom Naskah Indonesia.'}</p></div>${redChipHtml(e)}</div>
-        <div class="tblwrap"><table class="t"><thead><tr><th>#</th><th>Waktu</th><th>Mandarin</th><th style="min-width:130px">Tokoh &amp; dubber</th><th style="min-width:250px">Naskah Indonesia</th></tr></thead><tbody>
-        ${e.lines.map(l=>{const pn=penanda(l,S.rate); return `<tr id="row-${l.id}"><td class="num">${l.n}</td><td class="num small">${tc(l.start)}<div class="muted">${(l.end-l.start).toFixed(1).replace('.',',')} dtk</div></td>
-          <td style="min-width:120px"><div class="zh">${esc(l.zh)}</div><div class="ai">Draf AI: ${esc(l.ai)}${edit&&l.text!==l.ai?` <button class="btn sm ghost" data-act="useai" data-id="${l.id}">Pakai draf</button>`:''}</div></td>
-          <td>${edit?`<select id="tk-${l.id}" data-chg="tokoh" data-id="${l.id}" aria-label="Tokoh baris ${l.n}"><option value="">Pilih tokoh</option>${S.karakter.map(k=>`<option ${l.tokoh===k.nama?'selected':''}>${esc(k.nama)}</option>`).join('')}</select>`:`<b>${esc(l.tokoh)||'<span class="muted">belum diisi</span>'}</b>`}
-            <div class="small muted" id="dub-${l.id}">${l.dubber?'Dubber: '+esc(l.dubber):(l.tokoh?'Dubber belum diisi':'')}</div></td>
-          <td>${edit?`<textarea class="lineedit" id="tx-${l.id}" data-in="line" data-id="${l.id}" aria-label="Naskah baris ${l.n}">${esc(l.text)}</textarea>`:`<span>${esc(l.text)}</span>`}
-            <div id="pen-${l.id}">${penHtml(pn)}</div></td></tr>`}).join('')}
+        <div class="card stack" style="padding:12px 16px; gap:10px"><div class="row" style="justify-content:space-between"><div><h2>Ep ${e.no} · ${esc(p.judul)}</h2><p class="small"><span class="muted">Translator</span> <b>${esc(crewOf(p,e).translator)}</b> <span class="muted">· Lip-sync fitter</span> <b>${esc(crewOf(p,e).fitter)}</b></p><p class="small muted">${e.status==='final'?`Naskah final, terkunci. Dikunci ${esc(e.finalBy)} · ${esc(e.finalAt)}`:e.status==='fit'?`Diserahkan translator${e.fitAt?' · '+esc(e.fitAt):''}. Sekarang di lip-sync fitter.`:e.media?`Video & SRT diunggah PM (${esc(e.media.srtName||'SRT')}). ${e.lines.some(l=>l.ai)?`Draf AI dari ${AI_META.model} terisi untuk baris yang cocok.`:'Belum ada draf AI untuk SRT ini, terjemahkan per baris.'}`:`Draf AI dari ${AI_META.model} (cache ${AI_META.tgl}) sudah terisi. Sunting kolom Naskah Indonesia.`}</p></div>${redChipHtml(e)}</div>${flowSteps(e)}</div>
+        <div class="tblwrap nohs"><table class="t naskahtbl"><thead><tr><th>#</th><th>Waktu</th><th>Mandarin</th><th>Draf AI</th><th>Adaptasi</th></tr></thead><tbody>
+        ${e.lines.map(l=>{const pn=penanda(l,S.rate); return `<tr id="row-${l.id}"><td class="num">${l.n}</td><td class="num small"><button class="tcbtn" data-act="seek" data-id="${l.id}" aria-label="Lompat video ke baris ${l.n}">▶ ${tc(l.start)}</button><div class="muted">${(l.end-l.start).toFixed(1).replace('.',',')} dtk</div></td>
+          <td><div class="zh">${esc(l.zh)}</div></td>
+          <td><div class="ai" style="margin-top:0">${l.ai?esc(l.ai):'<span class="muted">Belum ada draf untuk baris ini</span>'}</div>${l.ai&&edit&&l.text!==l.ai?`<button class="btn sm ghost" data-act="useai" data-id="${l.id}" style="margin-top:6px">Pakai draf</button>`:''}</td>
+          <td>${edit?`<textarea class="lineedit${isEdited(l)?' edited':''}" id="tx-${l.id}" data-in="line" data-id="${l.id}" aria-label="Naskah baris ${l.n}" placeholder="Tulis kalimat Indonesia">${esc(l.text)}</textarea>`:`<span>${esc(l.text)}</span>`}
+            ${showPen?`<div id="pen-${l.id}">${penHtml(pn)}</div>`:''}</td></tr>`}).join('')}
         </tbody></table></div>
-        <p class="small muted">Tokoh diisi di sini supaya adaptor tahu siapa yang bicara. Dubber ikut dari Glossarium, dan dipastikan lagi di Scripting.</p>
+        <p class="small muted">${edit?`<span class="editkey" aria-hidden="true"></span>Kotak bergaris emas = baris yang sudah diubah dari draf AI (<span id="editcount">${e.lines.filter(isEdited).length}</span> dari ${e.lines.length}). `:''}Tokoh dan dubber tiap baris ditentukan tim Scripting setelah naskah final.</p>
         <div class="split">
           <div class="card stack" id="cekpanel">${cekPanelHtml(e,edit)}</div>
-          <div class="card stack" id="finalbox">${finalBox(p,e,reds)}</div>
+          <div class="card stack handcard" id="finalbox">${handoffBox(p,e)}</div>
         </div>
       </div>
     </div></div>`}
 function penHtml(pn){return `<div class="pen"><span class="chip ${pn.cls}">${pn.lab}${pn.k==='kosong'||pn.k==='mandarin'?'':` · <span class="meta">${pn.s} sk / ${pn.dur.toFixed(1).replace('.',',')} dtk</span>`}</span>${pn.manual?'<span class="chip warn" title="Ada angka atau singkatan. Jumlah suku kata hanya perkiraan.">cek manual: angka/singkatan</span>':''}</div>`}
-function redChipHtml(e){const reds=e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length, bl=blockers(e).length;
+function redChipHtml(e){const reds=S.role==='translator'?0:e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length, bl=blockers(e).length;
+  if(S.role==='translator') return `<span class="chip ${bl?'bad':'ok'} num" id="redchip">${bl?bl+' baris belum diterjemahkan':'Semua baris terisi'}</span>`;
   return `<span class="chip ${reds||bl?'bad':'ok'} num" id="redchip">${bl?bl+' baris kosong/belum diterjemahkan':''}${bl&&reds?' · ':''}${reds?reds+' baris merah':''}${!reds&&!bl?'Tidak ada penanda merah':''}</span>`}
 function cekPanelHtml(e,edit){const w=cekNama(e);
   return `<div class="row" style="justify-content:space-between"><h3>Cek nama & istilah</h3><span class="chip ${w.length?'warn':'ok'}">${w.length?w.length+' temuan':'Aman'}</span></div>
   ${w.length?`<div>${w.map((x,i)=>`<div class="warnitem"><span>Baris ${x.line.n}: <b>“${esc(x.salah)}”</b> → ${esc(x.benar)} <span class="muted small">(${x.jenis})</span></span>${edit?`<button class="btn sm" data-act="fixname" data-i="${i}">Perbaiki</button>`:''}</div>`).join('')}</div>`:'<p class="small muted">Semua nama dan istilah sesuai daftar Karakter & istilah.</p>'}`}
-function finalBox(p,e,reds){
-  if(e.status==='final') return `<h3>Naskah final</h3><p class="small">Terkunci dan sudah tampil di Recording Session.</p>${CAN.unlock(S.role)?`<button class="btn" data-act="unlock">Buka kunci untuk revisi</button>`:'<p class="small muted">Hanya PM yang bisa membuka kunci.</p>'}`;
-  if(!CAN.naskahEdit(S.role)) return `<h3>Naskah final</h3><p class="small muted">Episode ini belum diunggah sebagai naskah final.</p>`;
-  const bl=blockers(e);
-  if(bl.length) return `<h3>Naskah final</h3><div class="errbox" role="alert"><b>Belum bisa dikunci.</b> Baris ${bl.map(l=>l.n).join(', ')} masih kosong, hanya berisi simbol, atau masih huruf Mandarin. Isi dulu dengan kalimat Indonesia supaya tidak ada subtitle kosong di akhir.</div><button class="btn gold" disabled>Unggah sebagai naskah final</button>`;
-  if(UI.confirm==='final') return `<div class="confirm"><b>Unggah Ep ${e.no} sebagai naskah final?</b><span class="small">${reds?`Masih ada ${reds} baris bertanda merah. `:''}Setelah diunggah, naskah dikunci dan langsung masuk ke Recording Session.</span><div class="row"><button class="btn primary" data-act="dofinal">Ya, unggah dan kunci</button><button class="btn" data-act="cancel">Batal</button></div></div>`;
-  return `<h3>Naskah final</h3><p class="small muted">${reds?`${reds} baris masih bertanda merah.`:'Tidak ada penanda merah.'}</p><button class="btn gold" data-act="askfinal">Unggah sebagai naskah final</button>`}
+/* posisi episode di rantai serah terima */
+const FLOW=[['kerja','Translator & adaptor'],['fit','Lip-sync fitter'],['final','Scripting'],['scripted','Recording'],['recorded','Mixing & finishing']];
+function flowIdx(e){return e.recorded?4:e.scripted?3:e.status==='final'?2:e.status==='fit'?1:0}
+function flowSteps(e){const i=flowIdx(e); return `<ol class="flowsteps" aria-label="Posisi episode">${FLOW.map(([k,l],j)=>`<li class="${j<i?'done':j===i?'cur':''}" ${j===i?'aria-current="step"':''}>${j<i?'✓ ':''}${esc(l)}</li>`).join('')}</ol>`}
+function handoffBox(p,e){const r=S.role, bl=blockers(e), reds=e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length;
+  const h=`<h3>Serah terima</h3>`;
+  if(e.status==='final') return h+`<p class="small">Naskah final terkunci${e.finalBy?' oleh '+esc(e.finalBy)+' · '+esc(e.finalAt):''} dan sudah dikirim ke tim Scripting.</p>${CAN.unlock(r)?`<button class="btn" data-act="unlock">Buka kunci untuk revisi</button>`:'<p class="small muted">Hanya PM yang bisa membuka kunci.</p>'}`;
+  if(!canEditEp(e)) return h+`<p class="small muted">${e.status==='fit'?'Sedang dicek lip-sync fitter. Tombol kirim ke Scripting ada di layar fitter.':'Sedang dikerjakan translator & adaptor. Tombol kirim ke lip-sync fitter ada di layar translator.'}</p>`;
+  const tr=r==='translator', to=tr?'Lip-sync fitter':'tim Scripting', label=tr?'Selesai adaptasi · kirim ke Lip-sync fitter':'Kunci naskah final · kirim ke Scripting';
+  if(bl.length) return h+`<div class="errbox" role="alert"><b>Belum bisa dikirim.</b> Baris ${bl.map(l=>l.n).join(', ')} masih kosong, hanya simbol, atau masih huruf Mandarin.</div><button class="btn gold handbtn" disabled>${label}</button>`;
+  if(UI.confirm==='hand') return `<div class="confirm"><b>Kirim Ep ${e.no} ke ${to}?</b><span class="small">${tr?'Naskah terkunci untukmu, dan lip-sync fitter langsung dapat notifikasi.':(reds?`Masih ada ${reds} baris bertanda merah. `:'')+'Naskah dikunci sebagai final, dan tim Scripting langsung dapat notifikasi.'}</span><div class="row"><button class="btn primary" data-act="dohand">Ya, kirim</button><button class="btn" data-act="cancel">Batal</button></div></div>`;
+  return h+`<p class="small muted">${tr?'Sudah selesai menyunting semua baris? Kirim ke lip-sync fitter untuk dicocokkan durasinya.':(reds?`${reds} baris masih bertanda merah.`:'Tidak ada penanda merah.')+' Setelah dikunci, naskah masuk ke Scripting lalu Recording.'}</p>
+    <button class="btn gold handbtn" data-act="askhand">${label}</button>${tr?'':'<button class="btn sm ghost" data-act="backtr">Kembalikan ke translator</button>'}`}
 
-function vGlossarium(){const ed=CAN.karakterEdit(S.role);
-  return `<div class="vh"><div><h1>Glossarium</h1><p class="sub">Satu acuan untuk semua episode: nama tokoh, cara bacanya, dan istilah. Cek nama di Script Adaptation memakai daftar ini.</p></div></div>
-  ${ed?'':readOnlyNote('Yang bisa mengubah: PM, translator & adaptor, lip-sync fitter, scripting.')}
+/* Glossarium: video per episode di kiri (untuk menyisir dan memotret tokoh), daftar tokoh di kanan.
+   Alur: PM memasukkan glossarium Mandarin dari klien -> translator & adaptor menulis versi Indonesia -> scripting menambah tokoh figuran, memotret, memilih dubber. */
+function kName(k){return k.nama||k.asli||k.hanzi||'Tanpa nama'}
+function vGlossarium(){const p=proj(), ks=karFor(p), r=S.role, pm=r==='pm', nm=CAN.namaEdit(r), cs=CAN.castEdit(r), ed=CAN.istilahEdit(r);
+  const e=curEp(p), i=p.eps.indexOf(e), hasVid=e.media&&e.media.video&&!e.media.missing;
+  const who=pm?'Kamu memasukkan glossarium Mandarin dari klien (tokoh utama). Nama versi Indonesia ditulis translator & adaptor.'
+    :nm?'Kamu menulis versi Indonesia untuk tokoh dari klien: nama, cara baca, dan penulisan yang salah.'
+    :cs?'Tonton video per episode, potret tiap tokoh, pilih dubbernya, dan tambahkan tokoh figuran yang belum ada di daftar.'
+    :'Mode lihat saja. PM memasukkan glossarium klien, translator & adaptor menulis versi Indonesia, scripting memotret tokoh dan memilih dubber.';
+  const inp=(k,f,ph)=>`<label class="f">${ph}<input type="text" data-chg="karf" data-id="${k.id}" data-f="${f}" value="${esc(k[f]||'')}"></label>`;
+  const pending=ks.filter(k=>!k.nama).length, nodub=ks.filter(k=>!k.dubber).length, nofoto=ks.filter(k=>!k.ss).length;
+  const card=k=>{const npc=k.sumber==='scripting', canPm=pm&&!npc, canNama=nm||(cs&&npc), changed=k.asli&&k.nama&&k.asli!==k.nama;
+    return `<div class="kcard ${k.nama?'':'pending'}" id="kc-${k.id}">
+      <div class="kfoto">${k.ssUrl?`<img src="${k.ssUrl}" alt="Foto ${esc(kName(k))}">`:`<div class="ssph" aria-hidden="true">${esc(kName(k).split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`}</div>
+      <div class="kmain">
+        <div class="row" style="gap:6px"><b class="kname">${esc(kName(k))}</b>${npc?'<span class="chip">Figuran · ditambah scripting</span>':'<span class="chip">Dari klien</span>'}${k.nama?'':'<span class="chip warn">Belum ada nama Indonesia</span>'}</div>
+        <div class="small muted">${k.hanzi?`<span class="zh">${esc(k.hanzi)}</span> · `:''}${esc(k.asli||'')}${changed?` → <b style="color:var(--fg)">${esc(k.nama)}</b>`:''}${k.baca?` · dibaca <i>${esc(k.baca)}</i>`:''}</div>
+        ${k.ket?`<div class="small">${esc(k.ket)}</div>`:''}${k.varian?`<div class="small muted">Jangan ditulis: ${esc(k.varian)}</div>`:''}
+        <div class="small">${k.dubber?`Dubber: <b>${esc(k.dubber)}</b>`:'<span class="chip warn">Dubber belum dipilih</span>'}${k.ss?` <span class="muted">· foto ${esc(k.ss)}</span>`:''}</div>
+        ${canPm?`<div class="kedit">${inp(k,'hanzi','Mandarin')}${inp(k,'asli','Nama asli (pinyin)')}${inp(k,'ket','Keterangan')}</div>`:''}
+        ${canNama?`<div class="kedit">${inp(k,'nama','Nama di versi Indonesia')}${inp(k,'baca','Cara baca')}${nm?inp(k,'varian','Penulisan salah (pisah koma)'):inp(k,'ket','Keterangan')}</div>`:''}
+        ${cs?`<div class="row kact"><button class="btn sm gold" data-act="snapkar" data-id="${k.id}" ${hasVid?'':'disabled'}>Potret dari video</button>
+          <label class="upl">Unggah foto<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-ss="${k.id}" aria-label="Unggah foto ${esc(kName(k))}"></label>
+          ${k.ss?`<button class="btn sm ghost" data-act="delss" data-id="${k.id}">Hapus foto</button>`:''}
+          <select data-chg="kardub" data-id="${k.id}" aria-label="Dubber ${esc(kName(k))}"><option value="">Pilih dubber</option>${DUBBERS.map(d=>`<option ${k.dubber===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>`:''}
+        ${!k.nama&&!nm?`<div><button class="btn sm" data-act="asknama" data-id="${k.id}">Tanya @Translator & adaptor</button></div>`:''}
+        ${(canPm||(cs&&npc))?`<div><button class="btn sm ghost" data-act="delkar" data-id="${k.id}">Hapus tokoh</button></div>`:''}
+      </div></div>`};
+  const lineNow=e.lines.find(l=>(UI.pt||0)>=l.start&&(UI.pt||0)<=l.end);
+  return `<div class="vh"><div><h1>Glossarium</h1><p class="sub">Daftar tokoh dan istilah per proyek, disusun sambil menonton video tiap episode.</p></div>${projPicker()}</div>
+  <div class="note">${esc(who)}</div>
+  <div class="glosgrid">
+    <div class="glosvid"><div class="card stack" style="gap:10px">
+      <div class="epnav"><button class="btn sm" data-act="glosep" data-d="-1" ${i<=0?'disabled':''} aria-label="Episode sebelumnya">‹ Ep ${i>0?p.eps[i-1].no:''}</button>
+        <label class="f" style="flex:1;margin:0"><span class="sr-only">Episode</span><select data-chg="glosep" aria-label="Pilih episode">${p.eps.map(x=>`<option value="${x.no}" ${x.no===e.no?'selected':''}>Ep ${x.no}${x.media&&x.media.video?'':' · tanpa video'}</option>`).join('')}</select></label>
+        <button class="btn sm" data-act="glosep" data-d="1" ${i>=p.eps.length-1?'disabled':''} aria-label="Episode berikutnya">Ep ${i<p.eps.length-1?p.eps[i+1].no:''} ›</button></div>
+      ${hasVid?`<div class="realvid"><video id="gvid" src="${/^blob:/.test(e.media.video)?e.media.video:encodeURI(e.media.video)}" controls playsinline preload="metadata" crossorigin="anonymous" aria-label="Video Ep ${e.no}"></video></div>
+        <div class="capbox" id="gsub">${lineNow?`<span class="zh">${esc(lineNow.zh)}</span><br>${esc(lineNow.text)}`:'…'}</div>`
+      :`<div class="empty">Episode ini belum punya video. ${p.eps.some(x=>x.media&&x.media.video)?'Pilih episode lain.':'Video diunggah PM lewat Assign Project.'}</div>`}
+      <p class="small muted">${cs?'Jeda video saat wajah tokoh terlihat jelas, lalu klik <b>Potret dari video</b> di kartu tokohnya. Tombol ‹ › atau panah kiri/kanan untuk pindah episode.':'Tombol ‹ › atau panah kiri/kanan untuk pindah episode.'}</p>
+      <div class="glosstat small"><span><b class="num">${ks.length}</b> tokoh</span><span><b class="num">${pending}</b> belum ada nama Indonesia</span><span><b class="num">${nofoto}</b> belum ada foto</span><span><b class="num">${nodub}</b> belum ada dubber</span></div>
+    </div></div>
+    <div class="stack" style="min-width:0">
+      <div class="kgrid">${ks.map(card).join('')||'<div class="empty">Belum ada tokoh di proyek ini.</div>'}</div>
+      ${pm?`<form class="card stack" data-submit="addkar"><h3>Tambah tokoh dari glossarium klien</h3><div class="grid-form"><label class="f">Mandarin<input type="text" id="k-hanzi" placeholder="Contoh: 夏念安" required></label><label class="f">Nama asli (pinyin)<input type="text" id="k-asli" placeholder="Contoh: Xia Nian'an"></label><label class="f">Keterangan<input type="text" id="k-ket" placeholder="Contoh: tokoh utama"></label><div class="row" style="align-items:flex-end"><button class="btn primary" type="submit">Tambah</button></div></div><p class="small muted">Nama versi Indonesia dikosongkan dulu. Translator & adaptor yang mengisinya.</p></form>`:''}
+      ${cs?`<form class="card stack" data-submit="addkar"><h3>Tambah tokoh figuran</h3><div class="grid-form"><label class="f">Nama di naskah<input type="text" id="k-nama" placeholder="Contoh: Murid 1, Satpam" required></label><label class="f">Keterangan<input type="text" id="k-ket" placeholder="Contoh: muncul di Ep 4, 2 kalimat"></label><div class="row" style="align-items:flex-end"><button class="btn primary" type="submit">Tambah figuran</button></div></div><p class="small muted">Untuk tokoh yang tidak ada di glossarium klien, misalnya figuran yang hanya bicara satu dua kalimat.</p></form>`:''}
+      <p class="small muted">Foto hanya tampil di layar ini dan hilang saat halaman ditutup. Kotak berinisial berarti belum ada foto.</p>
+    </div>
+  </div>
   <div class="stack" style="margin-top:14px">
   <div class="card stack"><div class="row" style="justify-content:space-between"><h2>Cara baca nama Mandarin</h2><span class="chip">Acuan tetap</span></div>
     <p class="small muted">Dipakai dubber dan operator saat membaca nama tokoh. Huruf di kiri dibaca jadi huruf di kanan.</p>
     <div class="rules">${BACA.map(([a,b,c])=>`<div class="rule"><div class="k">${esc(a)} &rarr; ${esc(b)}</div><div class="small muted">${esc(c)}</div></div>`).join('')}</div></div>
-  <div class="card stack"><h2>Tokoh</h2><div class="tblwrap"><table class="t"><thead><tr><th>Nama dipakai</th><th>Cara baca</th><th>Keterangan</th><th>Screenshot karakter</th><th>Penulisan yang salah</th><th>Dubber utama</th>${ed?'<th></th>':''}</tr></thead><tbody>
-    ${S.karakter.map(k=>`<tr><td><b>${esc(k.nama)}</b></td>
-      <td>${ed?`<input type="text" id="bc-${k.id}" data-chg="baca" data-id="${k.id}" value="${esc(k.baca||'')}" placeholder="cara baca" style="min-width:110px">`:(esc(k.baca)||'<span class="muted">-</span>')}</td>
-      <td>${esc(k.ket)}</td>
-      <td><div class="glosss">${k.ss?`<figure class="ssfig">${k.ssUrl?`<img src="${k.ssUrl}" alt="Screenshot ${esc(k.nama)}">`:`<div class="ssph" aria-hidden="true">${esc(k.nama.split(' ').map(w=>w[0]).join('').slice(0,2))}</div>`}<figcaption><b>${esc(k.ss)}</b>${k.ssUrl?'':'<span class="muted"> · contoh</span>'}${ed?`<button class="btn sm ghost" data-act="delss" data-id="${k.id}" aria-label="Hapus screenshot ${esc(k.nama)}">×</button>`:''}</figcaption></figure>`:'<span class="small muted">Belum ada</span>'}
-        ${ed?`<label class="upl">${k.ss?'Ganti gambar':'+ Unggah gambar'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-ss="${k.id}" aria-label="Unggah screenshot ${esc(k.nama)}"></label>`:''}</div></td>
-      <td class="muted">${esc(k.varian)||'-'}</td><td>${esc(k.dubber)||'-'}</td>${ed?`<td><button class="btn sm ghost" data-act="delkar" data-id="${k.id}">Hapus</button></td>`:''}</tr>`).join('')}
-  </tbody></table></div>
-  <p class="small muted">Screenshot dari video dipakai supaya semua orang tahu tokoh mana yang dimaksud (misalnya wajah Chen Mo). Format JPG, PNG, atau WEBP, maks. 5 MB. Gambar hanya tampil di layar ini dan hilang saat halaman ditutup. Kotak berinisial adalah contoh tanpa gambar asli.</p>
-  ${ed?`<form class="grid-form" data-submit="addkar"><label class="f">Nama<input type="text" id="k-nama" required></label><label class="f">Cara baca<input type="text" id="k-baca" placeholder="Contoh: Cen Mo"></label><label class="f">Keterangan<input type="text" id="k-ket"></label><label class="f">Penulisan salah (pisah koma)<input type="text" id="k-var"></label><label class="f">Dubber utama<input type="text" id="k-dub"></label><div class="row" style="align-items:flex-end"><button class="btn primary" type="submit">Tambah tokoh</button></div></form>`:''}</div>
   <div class="card stack"><h2>Istilah</h2><div class="tblwrap"><table class="t"><thead><tr><th>Asal</th><th>Dipakai</th><th>Hindari</th>${ed?'<th></th>':''}</tr></thead><tbody>
     ${S.istilah.map(t=>`<tr><td class="zh">${esc(t.asal)}</td><td><b>${esc(t.pakai)}</b></td><td class="muted">${esc(t.hindari)||'-'}</td>${ed?`<td><button class="btn sm ghost" data-act="delist" data-id="${t.id}">Hapus</button></td>`:''}</tr>`).join('')}
   </tbody></table></div>
   ${ed?`<form class="grid-form" data-submit="addist"><label class="f">Asal (Mandarin)<input type="text" id="i-asal" required></label><label class="f">Dipakai<input type="text" id="i-pakai" required></label><label class="f">Hindari (pisah koma)<input type="text" id="i-hindari"></label><div class="row" style="align-items:flex-end"><button class="btn primary" type="submit">Tambah istilah</button></div></form>`:''}</div></div>`}
-
+function hookGlosVideo(){const v=document.getElementById('gvid'); if(!v) return; const p=proj(), e=curEp(p);
+  v.addEventListener('loadedmetadata',()=>{if(UI.pt) try{v.currentTime=UI.pt}catch(x){}},{once:true});
+  v.addEventListener('error',()=>{if(e.media&&!/^blob:/.test(e.media.video)){e.media.missing=true; render()}},{once:true});
+  v.addEventListener('timeupdate',()=>{UI.pt=v.currentTime; const l=e.lines.find(l=>v.currentTime>=l.start&&v.currentTime<=l.end); const c=document.getElementById('gsub'); if(c) c.innerHTML=l?`<span class="zh">${esc(l.zh)}</span><br>${esc(l.text)}`:'…'})}
+function snapKarakter(id){const v=document.getElementById('gvid'), k=S.karakter.find(x=>x.id===id); if(!v||!k) return;
+  if(!v.videoWidth){toast('Video belum siap. Putar sebentar lalu jeda di wajah tokohnya.'); return}
+  try{const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+    const url=c.toDataURL('image/jpeg',0.82); if(k.ssUrl&&/^blob:/.test(k.ssUrl)) URL.revokeObjectURL(k.ssUrl);
+    const e=curEp(proj()); k.ssUrl=url; k.ss='ep'+String(e.no).padStart(2,'0')+'_'+tc(v.currentTime).replace(/[:,]/g,'')+'.jpg'; commit(); toast('Foto '+kName(k)+' diambil dari Ep '+e.no+' di '+tc(v.currentTime)+'.')}
+  catch(err){toast('Gambar dari video ini tidak bisa diambil di browser ini. Pakai Unggah foto.')}}
 function finalEps(p){return p.eps.filter(e=>e.status==='final')}
 function epSelect(list,cur,mark){return `<label class="f" style="max-width:220px">Episode<select id="pick-ep" data-chg="ep">${list.map(e=>`<option value="${e.no}" ${e.no===cur.no?'selected':''}>Ep ${e.no}${mark?mark(e):''}</option>`).join('')}</select></label>`}
 function vScripting(){const p=proj(); const list=finalEps(p); const ed=CAN.scriptingEdit(S.role);
   if(!list.length) return `<div class="vh"><h1>Scripting</h1>${projPicker()}</div><div class="empty">Belum ada naskah final di proyek ini.</div>`;
   let e=curEp(p); if(e.status!=='final'){e=list[0]; setEp(p,e.no)}
-  const empty=e.lines.filter(l=>!l.tokoh||!l.dubber).length;
-  return `<div class="vh"><div><h1>Scripting</h1><p class="sub">Menandai tokoh di tiap baris dan menentukan dubber-nya. Hanya naskah final yang muncul di sini.</p></div><div class="row">${projPicker()}${epSelect(list,e,x=>x.scripted?' ✓':'')}</div></div>
+  const empty=e.lines.filter(l=>!l.tokoh||!l.dubber).length, hasVid=e.media&&e.media.video&&!e.media.missing, ks=karFor(p);
+  const cur=lineAt(e,UI.pt||0);
+  return `<div class="vh"><div><h1>Scripting</h1><p class="sub">Menandai tokoh di tiap baris dan menentukan dubber-nya sambil menonton videonya. Hanya naskah final yang muncul di sini.</p></div><div class="row">${projPicker()}${epSelect(list,e,x=>x.scripted?' ✓':'')}</div></div>
   ${ed?'':readOnlyNote('Yang bisa mengisi: tim scripting.')}
-  <div class="tblwrap" style="margin-top:14px"><table class="t"><thead><tr><th>#</th><th>Naskah final</th><th>Tokoh</th><th>Dubber</th></tr></thead><tbody>
-  ${e.lines.map(l=>`<tr><td class="num">${l.n}</td><td>${esc(l.text)}</td>
-    <td>${ed?`<select id="tk-${l.id}" data-chg="tokoh" data-id="${l.id}"><option value="">Pilih tokoh</option>${S.karakter.map(k=>`<option ${l.tokoh===k.nama?'selected':''}>${esc(k.nama)}</option>`).join('')}</select>`:esc(l.tokoh)||'<span class="muted">-</span>'}</td>
-    <td>${ed?`<input type="text" id="db-${l.id}" data-chg="dubber" data-id="${l.id}" value="${esc(l.dubber)}" placeholder="Nama dubber">`:esc(l.dubber)||'<span class="muted">-</span>'}</td></tr>`).join('')}
-  </tbody></table></div>
-  <div class="row" style="margin-top:12px; justify-content:space-between"><span class="small muted">${e.scripted?'Episode ini sudah selesai scripting.':empty?`${empty} baris belum lengkap.`:'Semua baris lengkap.'}</span>
-  ${ed?`<div class="row"><button class="btn" data-act="autodub">Isi dubber dari daftar karakter</button><button class="btn primary" data-act="scriptdone" ${empty?'disabled':''}>Tandai selesai scripting</button></div>`:''}</div>`}
+  <div class="scgrid">
+  <div class="glosvid"><div class="card stack" style="gap:10px">
+    ${hasVid?`<div class="realvid"><video id="vid" src="${/^blob:/.test(e.media.video)?e.media.video:encodeURI(e.media.video)}" controls playsinline preload="metadata" aria-label="Video Ep ${e.no}"></video></div>
+      <div class="capbox"><div class="small muted" id="nowline">${tc(UI.pt||0)}${cur?' · baris '+cur.n:''}</div><div id="vsub">${cur?esc(cur.text):''}</div></div>`
+    :`<div class="empty">Episode ini belum punya video. Tokoh tetap bisa ditandai dari teks Mandarin dan naskah.</div>`}
+    <p class="small muted">Klik <b>▶ waktu</b> di baris mana pun untuk memutar video dari kalimat itu. Baris yang sedang diucapkan disorot dan tabel ikut bergulir.</p>
+    ${ks.length?`<div class="stack" style="gap:6px"><div class="small" style="font-weight:600">Tokoh di glossarium</div><div class="kmini">${ks.map(k=>`<div class="kchip" title="${esc(k.ket||'')}">${k.ssUrl?`<img src="${k.ssUrl}" alt="">`:`<span class="ssph" aria-hidden="true">${esc(kName(k).split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`}<span><b>${esc(kName(k))}</b><br><span class="muted">${esc(k.dubber||'dubber belum dipilih')}</span></span></div>`).join('')}</div>
+      <button class="btn sm ghost" data-act="go" data-m="glosarium">Buka Glossarium untuk tambah figuran</button></div>`:''}
+  </div></div>
+  <div style="min-width:0">
+  <div class="tblwrap"><table class="t"><thead><tr><th>#</th><th>Waktu</th><th>Mandarin</th><th>Naskah final</th><th>Tokoh</th><th>Dubber</th></tr></thead><tbody>
+  ${e.lines.map(l=>`<tr id="row-${l.id}"><td class="num">${l.n}</td><td class="num small"><button class="tcbtn" data-act="seekplay" data-id="${l.id}" aria-label="Putar video dari baris ${l.n}">▶ ${tc(l.start)}</button></td><td class="zh small">${esc(l.zh)}</td><td>${esc(l.text)}</td>
+    <td>${ed?`<select id="tk-${l.id}" data-chg="tokoh" data-id="${l.id}"><option value="">Pilih tokoh</option>${karFor(p).map(k=>`<option ${l.tokoh===kName(k)?'selected':''}>${esc(kName(k))}</option>`).join('')}</select>`:esc(l.tokoh)||'<span class="muted">-</span>'}</td>
+    <td>${ed?`<select id="db-${l.id}" data-chg="dubber" data-id="${l.id}" aria-label="Dubber baris ${l.n}"><option value="">Pilih dubber</option>${[...new Set([...DUBBERS,l.dubber].filter(Boolean))].map(d=>`<option ${l.dubber===d?'selected':''}>${esc(d)}</option>`).join('')}</select>`:esc(l.dubber)||'<span class="muted">-</span>'}</td></tr>`).join('')}
+  </tbody></table></div></div></div>
+  <div class="row" style="margin-top:12px; justify-content:space-between"><span class="small muted" id="sc-left" aria-live="polite">${e.scripted?'Episode ini sudah selesai scripting.':empty?`${empty} baris belum lengkap.`:'Semua baris lengkap.'}</span>
+  ${ed?`<div class="row"><button class="btn" data-act="autodub">Isi dubber dari daftar karakter</button><button class="btn gold" data-act="scriptdone" ${empty||e.scripted?'disabled':''}>${e.scripted?'Sudah dikirim ke Operator recording':'Selesai scripting · kirim ke Operator recording'}</button></div>`:''}</div>`}
 
 function vRecording(){const p=proj(); const list=p.eps.filter(e=>e.status==='final'&&e.scripted); const ed=CAN.recEdit(S.role);
   if(!list.length) return `<div class="vh"><h1>Recording Session</h1>${projPicker()}</div><div class="empty">Belum ada episode yang final dan selesai scripting.</div>`;
@@ -740,7 +1122,7 @@ function vRecording(){const p=proj(); const list=p.eps.filter(e=>e.status==='fin
     ${sel?lineDetail(e,sel,ed):'<div class="empty">Pilih baris.</div>'}
   </div>
   <div class="row" style="margin-top:14px; justify-content:space-between"><span class="small muted">${ed?'Pintasan: tekan <kbd>R</kbd> untuk menambah retake di baris terpilih, <kbd>↓</kbd> <kbd>↑</kbd> untuk pindah baris.':''}</span>
-  ${ed?(e.recorded?`<button class="btn" data-act="unrec">Batalkan tanda selesai</button>`:`<button class="btn primary" data-act="recdone">Tandai Ep ${e.no} selesai direkam</button>`):''}</div>`}
+  ${ed?(e.recorded?`<button class="btn" data-act="unrec">Batalkan tanda selesai</button>`:`<button class="btn gold" data-act="recdone">Ep ${e.no} selesai direkam · kirim ke Mixing</button>`):''}</div>`}
 function lineDetail(e,l,ed){
   return `<div class="card stack" id="linedetail"><div class="row" style="justify-content:space-between"><span class="small muted">Ep ${e.no} · baris ${l.n} · ${tc(l.start)}</span><span class="chip">${esc(l.tokoh)} · ${esc(l.dubber)}</span></div>
   <div><span class="who">Naskah final</span><p class="booth">${esc(l.text)}</p></div>
@@ -764,7 +1146,7 @@ function vFinishing(){const p=proj(); const list=p.eps.filter(e=>e.recorded); co
   <div class="card stack"><h3>Subtitle</h3>
     <div class="row"><button class="btn" data-act="srt">${UI.showSrt?'Tutup SRT':'Lihat SRT'}</button><button class="btn" data-act="copysrt">Salin SRT</button></div>
     ${UI.showSrt?`<pre class="srt" id="srttext">${esc(makeSrt(e))}</pre>`:''}
-    ${ed?(e.subtitled?`<button class="btn" data-act="unsub">Batalkan tanda terpasang</button>`:`<button class="btn primary" data-act="subdone">Tandai subtitle terpasang</button>`):''}
+    ${ed?(e.subtitled?`<button class="btn" data-act="unsub">Batalkan tanda terpasang</button>`:`<button class="btn gold" data-act="subdone">Subtitle terpasang · lapor ke PM</button>`):''}
     <button class="btn ghost" data-act="toredub">+ Catatan redub untuk Ep ${e.no}</button>
   </div></div>`}
 /* Subtitle mengikuti kalimat yang benar-benar diucapkan: keterangan recording bila ada, kalau tidak naskah final. */
@@ -793,7 +1175,7 @@ function vRedub(){const add=CAN.redubAdd(S.role), canSt=CAN.redubStatus(S.role);
     <label class="f">Proyek<select id="rd-pid">${S.projects.map(p=>`<option value="${p.id}" ${(pf.pid||UI.redubPid||S.pid)===p.id?'selected':''}>${esc(pname(p))}</option>`).join('')}</select></label>
     <label class="f">Episode<input type="number" id="rd-ep" min="1" value="${pf.ep||''}" required></label>
     <label class="f">Waktu (mm:ss)<input type="text" id="rd-waktu" placeholder="00:41" required></label>
-    <label class="f">Tokoh<select id="rd-tokoh"><option value="">-</option>${S.karakter.map(k=>`<option>${esc(k.nama)}</option>`).join('')}</select></label>
+    <label class="f">Tokoh<select id="rd-tokoh"><option value="">-</option>${karFor(proj()).map(k=>`<option>${esc(k.nama)}</option>`).join('')}</select></label>
     <label class="f" style="grid-column:1/-1">Catatan<textarea id="rd-catatan" rows="2" placeholder="Tulis apa yang perlu diredub dan kenapa" required></textarea></label>
   </div><div class="row"><button class="btn primary" type="submit">Kirim ke PM</button></div></form>`:''}`}
 function aiSummary(list){const open=list.filter(r=>r.status!=='selesai'); const by={}; open.forEach(r=>by[r.dep]=(by[r.dep]||0)+1);
@@ -803,12 +1185,66 @@ function aiSummary(list){const open=list.filter(r=>r.status!=='selesai'); const 
   const depTop=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
   return `<div class="note" style="margin-bottom:12px"><b style="color:var(--fg)">Ringkasan:</b> ${open.length} catatan belum selesai${depTop?`, terbanyak dari ${esc(depTop[0])} (${depTop[1]})`:''}.${topT?` Tokoh paling sering: ${esc(topT[0])} (${topT[1]}).`:''}${topW.length?` Kata yang sering muncul: ${topW.map(esc).join(', ')}.`:''} <span class="small">(Simulasi fungsi AI di prototipe, belum terhubung ke model AI.)</span></div>`}
 
-function vChat(){const p=proj(); const msgs=S.chat[p.id]||[]; const me=roleLabel(S.role);
-  return `<div class="vh"><div><h1>Chat</h1><p class="sub">Satu ruang obrolan per proyek. Pesan bisa ditautkan ke episode supaya diskusinya tidak tercecer.</p></div>${projPicker()}</div>
-  <div class="split"><div class="card stack"><div class="chat" id="chatbox">${msgs.map(m=>`<div class="msg ${m.who===me?'me':''}"><div><span class="who">${esc(m.who)}</span>${m.ref?`<span class="ref">${esc(m.ref)}</span>`:''} <span class="small muted">${esc(m.at)}</span></div><div>${esc(m.text)}</div></div>`).join('')||'<p class="muted">Belum ada pesan.</p>'}</div>
-    <form class="row" data-submit="chat" style="flex-wrap:nowrap"><input type="text" id="chat-ref" placeholder="Ep" style="width:70px" aria-label="Tautkan episode" value="${esc(UI.chatRef)}"><input type="text" id="chat-text" placeholder="Tulis pesan sebagai ${esc(me)}" aria-label="Pesan" required><button class="btn primary" type="submit">Kirim</button></form></div>
-  <div class="card stack"><h3>Aktivitas terbaru</h3>${S.events.filter(ev=>ev.pid===p.id).slice(-8).reverse().map(ev=>`<div class="small"><div>${esc(ev.text)}</div><div class="muted">${esc(ev.at)}</div></div>`).join('')||'<p class="small muted">Belum ada aktivitas.</p>'}</div></div>`}
+/* Chat per peran (bukan per judul): Umum untuk semua tim, plus satu room PM dengan tiap tim. PM dan pimpinan melihat semua room. */
+const ROOM_TEAMS=['translator','fitter','scripting','operator','mixing','qc','finishing'];
+function roomsFor(r){return ['umum',...ROOM_TEAMS.filter(k=>r==='pm'||r==='pimpinan'||r===k)]}
+function roomLabel(k){return k==='umum'?'Umum · semua tim':'PM ↔ '+roleLabel(k)}
+function roomUnread(k){const seen=(S.roomSeen[S.role]||{})[k]||0; return (S.rooms[k]||[]).filter((m,i)=>i>=seen&&m.role!==S.role).length}
+/* tag @peran: dipakai di room Umum untuk menghubungi peran selain PM; yang di-tag dapat notifikasi */
+function tagsIn(text){return ROLES.filter(([r,l])=>r!==S.role&&text.includes('@'+l)).map(x=>x[0])}
+function tagHtml(text){let h=esc(text); ROLES.forEach(([,l])=>{const t='@'+esc(l); h=h.split(t).join(`<span class="mention">${t}</span>`)}); return h}
+function postRoom(room,text,ref,file){(S.rooms[room]=S.rooms[room]||[]).push({who:roleLabel(S.role),role:S.role,text,ref:ref||'',file:file||null,at:stamp()});
+  const to=tagsIn(text); if(to.length) log(roleLabel(S.role)+' menandaimu di chat'+(room==='umum'?' Umum':'')+': "'+text.slice(0,80)+(text.length>80?'…':'')+'"',S.pid,[...to,'pm'],{m:'obrolan'}); commit(); return to}
+function vChat(){const rs=roomsFor(S.role); if(!rs.includes(UI.room)) UI.room=rs.includes(S.role)?S.role:'umum';
+  const k=UI.room, msgs=S.rooms[k]||[], me=roleLabel(S.role); (S.roomSeen[S.role]=S.roomSeen[S.role]||{})[k]=msgs.length;
+  return `<div class="vh"><div><h1>Chat</h1><p class="sub">Room per tim, bukan per judul. Umum untuk semua orang, lalu satu room PM dengan tiap tim. Pesan bisa ditautkan ke proyek dan episode, dan bisa membawa lampiran.</p></div></div>
+  <div class="chatgrid">
+    <div class="card stack roomlist" role="tablist" aria-label="Room chat">${rs.map(x=>{const n=x===k?0:roomUnread(x); return `<button role="tab" class="room ${x===k?'on':''}" aria-selected="${x===k}" data-act="room" data-k="${x}"><span>${esc(roomLabel(x))}</span>${n?`<span class="chip bad num">${n}</span>`:''}</button>`}).join('')}
+      <p class="small muted">${S.role==='pm'||S.role==='pimpinan'?'Kamu melihat semua room.':'Kamu melihat room Umum dan room timmu dengan PM.'}</p></div>
+    <div class="card stack" style="min-width:0"><div class="row" style="justify-content:space-between"><h2>${esc(roomLabel(k))}</h2><span class="small muted">${k==='umum'?'Semua peran':'PM, pimpinan, dan '+esc(roleLabel(k))}</span></div>
+      <div class="chat" id="chatbox">${msgs.map(m=>`<div class="msg ${m.role===S.role?'me':''}"><div><span class="who">${esc(m.who)}</span>${m.ref?`<span class="ref">${esc(m.ref)}</span>`:''} <span class="small muted">${esc(m.at)}</span></div>${m.text?`<div>${tagHtml(m.text)}</div>`:''}${m.file?`<a class="attach" href="${m.file.url}" download="${esc(m.file.name)}">📎 ${esc(m.file.name)} <span class="muted">· ${Math.max(1,Math.round((m.file.size||0)/1024))} KB</span></a>`:''}</div>`).join('')||'<p class="muted">Belum ada pesan di room ini.</p>'}</div>
+      <form class="stack" data-submit="chat" style="gap:8px">
+        <div class="row" style="gap:6px; flex-wrap:wrap"><select id="chat-pid" aria-label="Tautkan proyek" style="max-width:170px"><option value="">Tanpa proyek</option>${S.projects.map(p=>`<option value="${p.id}" ${p.id===S.pid?'selected':''}>${esc(pname(p))}</option>`).join('')}</select><input type="text" id="chat-ref" placeholder="Ep" style="width:70px" aria-label="Tautkan episode" value="${esc(UI.chatRef)}">
+          <label class="upl">📎 Lampiran<input type="file" id="chat-file" data-chatfile="1"></label><span class="small muted" id="chat-fname">${UI.chatFile?esc(UI.chatFile.name):''}</span></div>
+        ${k==='umum'?`<div class="row tagrow" style="gap:4px; flex-wrap:wrap"><span class="small muted">Tag:</span>${ROLES.filter(([r])=>r!==S.role&&r!=='pimpinan').map(([r,l])=>`<button type="button" class="btn sm ghost" data-act="tagrole" data-r="${r}">@${esc(l)}</button>`).join('')}</div>`:''}
+        <div class="row" style="flex-wrap:nowrap"><input type="text" id="chat-text" placeholder="${k==='umum'?'Tulis pesan, tag @peran supaya orangnya dapat notifikasi':'Tulis pesan sebagai '+esc(me)}" aria-label="Pesan"><button class="btn primary" type="submit">Kirim</button></div></form>
+      <p class="small muted">${k==='umum'?'Untuk menghubungi peran selain PM, tulis di sini dan tag perannya. Yang di-tag dapat notifikasi.':'Room ini hanya antara PM dan '+esc(roleLabel(k))+'. Untuk peran lain, pakai room Umum dan tag perannya.'} Lampiran hanya tersimpan di browser ini.</p></div>
+  </div>`}
 
+/* ---------- Tugas Saya: dashboard kecil per peran ---------- */
+function tasksFor(r){const out=[];
+  S.projects.slice().reverse().forEach(p=>{const P=pname(p);
+    const add=(e,m,sub,extra)=>out.push(Object.assign({pid:p.id,ep:e?e.no:0,m,t:P+(e?' · Ep '+e.no:''),judul:p.judul,sub:sub+(e&&e.lines&&CREW_ROLES.includes(r)?' · untuk '+crewOf(p,e)[r]:''),baru:!!(e&&e.baru&&e.baru.includes(r))},extra||{}));
+    if(r==='translator') p.eps.filter(e=>e.status==='draf'||e.status==='kerja').forEach(e=>add(e,'naskah',e.status==='kerja'?'Sedang kamu adaptasi':e.media?'Video & SRT dari PM. Siap diadaptasi':'Draf AI siap diadaptasi'));
+    if(r==='fitter') p.eps.filter(e=>e.status==='fit').forEach(e=>add(e,'naskah','Adaptasi selesai. Cocokkan durasi lalu kunci'));
+    if(r==='scripting') p.eps.filter(e=>e.status==='final'&&!e.scripted).forEach(e=>add(e,'scripting','Naskah final. Tandai tokoh dan dubber'));
+    if(r==='operator') p.eps.filter(e=>e.status==='final'&&e.scripted&&!e.recorded).forEach(e=>add(e,'recording','Siap direkam'));
+    if(r==='mixing'){const rec=p.eps.filter(e=>e.recorded).length; if(rec>p.mixingDone) add(null,'',`${rec-p.mixingDone} episode sudah direkam dan menunggu mixing (selesai ${p.mixingDone}/${p.n})`,{mix:true})}
+    if(r==='qc'||r==='finishing') p.eps.filter(e=>e.recorded&&e.no<=p.mixingDone&&!e.subtitled).forEach(e=>add(e,r==='qc'?'finishing':'finishing',r==='qc'?'Selesai mixing. Tonton dan catat redub bila ada':'Selesai mixing. Pasang subtitle'));
+    if(r==='pm'){S.redub.filter(x=>x.pid===p.id&&x.status==='belum').forEach(x=>add({no:x.ep},'redub',`Redub dari ${x.dep}: ${x.catatan}`)); if(status(p).k!=='ok') add(null,'papan',dayText(p)+'. '+status(p).t)}
+    const ks=karFor(p), noName=ks.filter(k=>!k.nama), open=p.eps.some(e=>e.status!=='final');
+    if(r==='pm'&&!ks.some(k=>k.sumber==='klien')) add(null,'glosarium','Masukkan glossarium Mandarin dari klien (tokoh utama). Translator menunggu daftar ini');
+    if(r==='translator'&&noName.length) add(null,'glosarium',noName.length+' tokoh dari klien belum punya nama Indonesia: '+noName.slice(0,3).map(k=>k.hanzi||k.asli).join(', ')+(noName.length>3?', …':''));
+    if(r==='translator'&&!ks.length&&p.eps.some(e=>e.media)) add(null,'glosarium','Glossarium proyek ini masih kosong. Tunggu PM atau catat tokoh utama sendiri');
+    if(r==='fitter'&&open&&noName.length) add(null,'glosarium','Cek nama tokoh di Glossarium saat fitting. '+noName.length+' tokoh belum punya nama Indonesia, tag @Translator kalau muncul');
+    if(r==='scripting'&&ks.length){const nf=ks.filter(k=>!k.ss).length, nd=ks.filter(k=>!k.dubber).length; if(nf||nd) add(null,'glosarium','Lengkapi Glossarium: '+[nf?nf+' tokoh belum ada foto':'',nd?nd+' belum ada dubber':''].filter(Boolean).join(', ')+'. Tambah figuran bila ada')}
+    if(r==='pimpinan') add(null,'papan',`${dayText(p)} · milestone ${milestone(p)}% · ${status(p).t}`);
+  });
+  return out.sort((a,b)=>((b.baru?2:0)+(b.m==='glosarium'?1:0))-((a.baru?2:0)+(a.m==='glosarium'?1:0)))}
+function vTugas(){const r=S.role, ts=tasksFor(r), j=JOURNEY[r], baru=ts.filter(x=>x.baru).length, evs=myEvents().slice(-5).reverse();
+  const show=ts.slice(0,8);
+  return `<div class="vh"><div><h1>Tugas Saya</h1><p class="sub">Masuk sebagai ${esc(roleLabel(r))}. ${r==='pimpinan'?`Ringkasan ${ts.length} proyek berjalan.`:ts.length?`${ts.length} tugas menunggu${baru?`, ${baru} di antaranya baru`:''}.`:'Belum ada tugas yang menunggu.'}</p></div>${r==='pm'?'<button class="btn primary" data-act="go" data-m="penerimaan">+ Proyek baru (unggah video & SRT)</button>':''}</div>
+  <div class="tugasgrid">
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h2>Yang perlu kamu kerjakan</h2><span class="chip gold num">${ts.length}</span></div>
+      ${show.length?`<div class="tasklist">${show.map(x=>`<div class="task ${x.baru?'isnew':''}"><div class="tk-main"><div class="row" style="gap:6px">${x.baru?'<span class="chip bad">Baru</span>':''}<b>${esc(x.t)}</b></div><div class="small muted">${esc(x.judul)} · ${esc(x.sub)}</div></div>
+        ${x.mix?`<button class="btn sm gold" data-act="mixnext" data-pid="${x.pid}">+1 selesai mixing · kirim ke QC & finishing</button>`:`<button class="btn sm ${x.baru?'gold':''}" data-act="dotask" data-pid="${x.pid}" data-ep="${x.ep}" data-m="${x.m}">Kerjakan</button>`}</div>`).join('')}</div>
+      ${ts.length>show.length?`<p class="small muted">dan ${ts.length-show.length} tugas lain di daftar episode.</p>`:''}`:`<div class="empty">Semua beres. Kamu dapat notifikasi saat ada yang diserahkan ke kamu.</div>`}</div>
+    <div class="stack">
+      <div class="card stack"><h3>Notifikasi untukmu</h3>${evs.length?evs.map(ev=>evRow(ev)).join(''):'<p class="small muted">Belum ada notifikasi.</p>'}</div>
+      ${j?`<div class="card stack"><h3>Posisimu di alur</h3><div class="chain"><span>${esc(j.dari)}</span><span aria-hidden="true">→</span><b>${esc(roleLabel(r))}</b><span aria-hidden="true">→</span><span>${esc(j.ke)}</span></div><button class="btn sm ghost" data-act="go" data-m="alur">Lihat langkah lengkap di SOP Journey</button></div>`:''}
+    </div>
+  </div>`}
+function evRow(ev){return `<div class="ev"><div>${esc(ev.text)}</div><div class="row" style="justify-content:space-between"><span class="small muted">${esc(ev.at)}</span>${ev.m&&(MODULES.find(x=>x.k===ev.m)||{view:()=>false}).view(S.role)?`<button class="btn sm ghost" data-act="dotask" data-pid="${ev.pid}" data-ep="${ev.ep||0}" data-m="${ev.m}">Buka</button>`:''}</div></div>`}
 function vAlur(){const r=S.role, j=JOURNEY[r], p=proj();
   return `<div class="vh"><div><h1>SOP Journey</h1><p class="sub">Halaman pertama yang dibuka tiap peran: apa yang harus dikerjakan, dengan urutannya.</p></div>${projPicker()}</div>
   <div class="stack">
@@ -913,7 +1349,7 @@ function calcOut(){const c=UI.calc; const txt=String(c.txt==null?'Kontraknya mau
 function vPenjelas(){const st=T2STEPS[UI.t2step-1]; const c=UI.calc;
   return `<div class="stack" style="gap:18px">
   <div class="vh" style="margin:0"><div><h1>Penjelas Interaktif</h1><p class="sub">Bagaimana platform ini bekerja, apa yang dihitung rumus, apa yang dikerjakan AI, dan apa yang tetap harus dicek manusia.</p></div><button class="btn primary" data-act="tab" data-k="coba">Coba di Tab 1</button></div>
-  <div class="decision stack" style="gap:6px"><span class="who">Keputusan yang dibantu</span>
+  <div class="decision stack" style="gap:6px"><h2 class="dech">Keputusan yang dibantu</h2>
     <p style="font-size:16px"><b>Lip-sync fitter</b> memutuskan baris mana yang harus dipendekkan atau dipanjangkan sebelum naskah satu episode dikunci, setiap episode selama hari 1 sampai 3 dari batas 9 hari.</p>
     <p class="small muted">Yang membantu: penanda durasi per baris dan cek nama-istilah di Script Adaptation. Di tingkat studio, pimpinan memakai skor mutu naskah hasil uji untuk memutuskan perlu tidaknya menambah peran lip-sync fitter.</p></div>
   <div class="card stack"><h2>Alur data 4 tahap</h2><p class="small muted">Pilih tiap tahap untuk membaca penjelasannya.</p>
@@ -934,7 +1370,7 @@ function vPenjelas(){const st=T2STEPS[UI.t2step-1]; const c=UI.calc;
   </div>
   <div class="card stack"><h2>Pembagian kerja AI, rumus, dan manusia</h2>
     <div class="tblwrap"><table class="t"><thead><tr><th>Pelaku</th><th>Yang dikerjakan</th><th>Status di prototipe</th></tr></thead><tbody>
-      <tr><td><b>AI (Gemini)</b></td><td>Draf terjemahan per baris dari SRT Mandarin</td><td>Draf contoh sudah terisi, belum tersambung ke model</td></tr>
+      <tr><td><b>AI (Gemini)</b></td><td>Draf terjemahan per baris dari SRT Mandarin</td><td>Asli dari Gemini API (<span class="num">${AI_META.model}</span>), dijalankan sekali pada ${AI_META.tgl} dengan ${AI_META.prompt}, lalu disimpan (cache). Unggah SRT baru belum diterjemahkan otomatis.</td></tr>
       <tr><td><b>AI</b></td><td>Ringkas catatan redub</td><td>Masih simulasi hitungan sederhana</td></tr>
       <tr><td><b>Rumus tetap</b></td><td>Penanda durasi, cek nama dan istilah, status jadwal 9 hari, milestone, skor mutu, biaya per 30 menit</td><td>Berjalan di browser</td></tr>
       <tr><td><b>Manusia</b></td><td>Makna, sapaan, gaya bahasa, gerak bibir close-up, unggah naskah final, isi kode kesalahan, jadwal redub</td><td>Wajib, tidak bisa diganti rumus</td></tr>
@@ -945,7 +1381,7 @@ function vPenjelas(){const st=T2STEPS[UI.t2step-1]; const c=UI.calc;
       ['Angka dan singkatan hanya perkiraan','"3" dibaca "tiga" dan "PT" dieja "pe-te", lalu diberi tanda cek manual. Singkatan yang dibaca gaya Inggris ("CEO" = si-i-o) atau angka tahun ("2026") bisa beda dari ucapan dubber.'],
       ['Gerak bibir close-up belum dicek','Bunyi akhir baris dan huruf b, p, m pada adegan close-up harus dilihat langsung di video. Kode [V] dari skripsi belum ada di platform.'],
       ['Nama yang tertulis benar tapi dibaca salah','Cek nama hanya menangkap penulisan salah yang sudah terdaftar di Glossarium. Cara baca tetap dicek dubber dan operator.'],
-      ['Nada dan sapaan draf AI','Contoh: "Terima kasih padamu" benar arti tapi kaku. Rumus tidak bisa menilai rasa bahasa.']
+      ['Nada dan sapaan draf AI','Contoh dari Gemini: "Takkan kulepaskan kamu!" benar arti tapi terdengar puitis untuk adegan ancaman; adaptor menggantinya jadi "Aku nggak akan lepasin kamu." Rumus tidak bisa menilai rasa bahasa.']
     ].map(([a,b],i)=>`<div class="jstep"><span class="n num">${i+1}</span><span><b>${a}</b><br><span class="small muted">${b}</span></span><span></span></div>`).join('')}</div></div>
   <div class="card stack"><h2>Sumber data, izin, dan batas uji</h2>
     <div class="tblwrap"><table class="t"><thead><tr><th>Data</th><th>Asal dan izin</th></tr></thead><tbody>
@@ -960,39 +1396,115 @@ function vPenjelas(){const st=T2STEPS[UI.t2step-1]; const c=UI.calc;
       <li>Rubrik di platform berisi 9 kode, skripsi memakai 10 kode (kode [V] menyusul).</li></ul></div>
   </div>`}
 
-const VIEWS={alur:vAlur,papan:vPapan,penerimaan:vPenerimaan,naskah:vNaskah,glosarium:vGlossarium,scripting:vScripting,recording:vRecording,finishing:vFinishing,redub:vRedub,obrolan:vChat,evaluasi:vEvaluasi,insight:vInsight,klien:vKlien};
+const VIEWS={tugas:vTugas,alur:vAlur,papan:vPapan,penerimaan:vPenerimaan,naskah:vNaskah,glosarium:vGlossarium,scripting:vScripting,recording:vRecording,finishing:vFinishing,redub:vRedub,obrolan:vChat,evaluasi:vEvaluasi,insight:vInsight,klien:vKlien};
 
-function render(){
+/* nav hanya berisi modul yang bisa dibuka peran ini; pemisah ganda/di ujung dibuang */
+function navItems(){const v=MODULES.filter(x=>x.k==='sep'||x.view(S.role)); const out=[];
+  v.forEach(x=>{if(x.k==='sep'&&(!out.length||out[out.length-1].k==='sep')) return; out.push(x)});
+  while(out.length&&out[out.length-1].k==='sep') out.pop(); return out}
+/* Layar masuk: pilih peran di kiri, penjelasan produk singkat di kanan (pengganti Tab 2) */
+const ABOUT=[
+  ['Draf AI per baris','Terjemahan awal dari AI langsung tersedia per baris dialog, disunting sambil menonton videonya.'],
+  ['Penanda durasi otomatis','Baris yang kepanjangan atau kependekan ketahuan sejak naskah, sebelum masuk booth.'],
+  ['Glossarium bersama','Nama tokoh, foto, dan dubber di satu tempat. Pilih tokoh di naskah, dubbernya ikut terisi.'],
+  ['Serah-terima otomatis','Episode berpindah dari satu peran ke peran berikutnya lengkap dengan notifikasi. Tiap peran hanya melihat pekerjaannya.'],
+  ['Recording sampai finishing','Lembar recording, catatan redub, QC, mixing, dan subtitle tercatat per episode.'],
+  ['Pantau proyek dan biaya','PM dan pimpinan melihat progres tiap episode, skor mutu naskah, dan biaya.']];
+const ABOUT_FLOW=['PM','Translator & adaptor','Lip-sync fitter','Scripting','Recording','Mixing & QC','Finishing'];
+function vLogin(){return `<div class="loginwrap"><div class="loginpick">
+  <div class="loginhead"><h1>Masuk ke FlowDub</h1>
+    <p class="small muted">Pilih peranmu. Setiap peran hanya melihat ruang kerja yang memang dipakainya. Ini simulasi masuk tanpa kata sandi.</p></div>
+  ${ROLE_GROUPS.map(([g,rs])=>`<section class="rolegroup" aria-label="${esc(g)}"><h2>${esc(g)}</h2><div class="rolelist">${rs.map(r=>`<button class="rolecard" data-act="login" data-r="${r}"><span class="rc-t">${esc(roleLabel(r))}</span><span class="rc-d">${esc(ROLE_INFO[r].desc)}</span><span class="rc-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div></section>`).join('')}
+  <p class="small muted">Baru pertama kali? Mulai dari <b>Lip-sync fitter</b> untuk mencoba fitur intinya.</p></div>
+</div>`}
+/* Landing page produk: tampil sebelum pilih peran */
+const LP_PAIN=[
+  ['Baris kepanjangan baru ketahuan di booth','Dubber, operator, dan studio sudah dibayar saat kalimat harus ditulis ulang.','Penanda durasi menandai baris yang tidak muat sejak naskah masih ditulis.'],
+  ['Nama tokoh berubah-ubah antar episode','Penerjemah berbeda, ejaan berbeda, dubber bingung cara membacanya.','Glossarium bersama mengunci nama, cara baca, foto, dan dubber tiap tokoh.'],
+  ['Serah-terima tercecer di chat pribadi','Tidak jelas episode mana yang sudah siap dan siapa yang sedang menunggu.','Setiap episode pindah ke peran berikutnya lengkap dengan notifikasi.']];
+const LP_FOR=[
+  ['Pemilik studio','Lihat progres semua judul, skor mutu naskah, dan biaya per episode di satu layar.'],
+  ['Project manager','Unggah video dan SRT sekaligus, bagi episode ke tim, pantau tenggat tanpa menagih satu per satu.'],
+  ['Tim naskah','Sunting draf AI sambil menonton video. Penanda durasi memberi tahu kalimat mana yang perlu dipendekkan.'],
+  ['Tim recording sampai finishing','Terima naskah yang sudah bertokoh dan berdubber. Catat retake, redub, dan QC per episode.']];
+function lpMock(){const rows=[['00:46,1','黑蛇集团掌权人金野，','Pemimpin Grup Ular Hitam, Jin Ye,','ok','Pas'],['00:48,4','因见义勇为抢救无效去世。','dinyatakan meninggal dunia usai menolong orang yang tenggelam di sungai.','bad','Kepanjangan'],['00:50,1','这黑蛇集团黑白两道通吃，','Grup ini berkuasa penuh.','warn','Kependekan'],['00:53,0','如今掌权人去世，','Kini pemimpinnya tewas,','ok','Pas']];
+  return `<div class="lpmock" aria-hidden="true"><div class="lpmock-bar"><span></span><span></span><span></span><b>Naskah · Ep 1</b></div>
+    ${rows.map(([t,zh,id,c,l])=>`<div class="lpmock-row"><span class="num muted">${t}</span><div><div class="zh small muted">${zh}</div><div>${id}</div></div><span class="lpflag ${c}">${l}</span></div>`).join('')}
+    <div class="lpmock-foot"><span class="lpflag bad">1 baris perlu dipendekkan</span><span class="small muted">sebelum masuk booth</span></div></div>`}
+function vLanding(){return `<div class="lp">
+  <section class="lphero"><div class="lphero-copy">
+    <span class="lpeyebrow">Platform kerja studio dubbing</span>
+    <h1>Naskah dubbing yang pas sejak awal, bukan diperbaiki di booth.</h1>
+    <p class="lplead">FlowDub menyatukan terjemahan, penyelarasan lip-sync, scripting, recording, sampai finishing dalam satu ruang kerja. Tim tahu baris mana yang bermasalah sebelum dubber masuk studio.</p>
+    <div class="row lpcta"><button class="btn gold lg" data-act="gate">Coba demo</button><a class="btn ghost lg" href="#cara-kerja" data-act="lpjump" data-to="cara-kerja">Lihat cara kerja</a></div>
+    <p class="small muted">Demo tanpa daftar. Pilih peran dan langsung masuk ke ruang kerjanya.</p></div>
+    ${lpMock()}</section>
+  <section class="lpsec" aria-labelledby="lp-masalah"><h2 id="lp-masalah" class="lph2">Masalah yang biasa terjadi di studio dubbing</h2>
+    <div class="lpgrid3">${LP_PAIN.map(([t,p,s])=>`<article class="lpcard"><h3>${esc(t)}</h3><p class="muted">${esc(p)}</p><p class="lpsol"><b>Dengan FlowDub:</b> ${esc(s)}</p></article>`).join('')}</div></section>
+  <section class="lpsec" id="fitur" aria-labelledby="lp-fitur"><h2 id="lp-fitur" class="lph2">Semua yang dibutuhkan tim dubbing</h2>
+    <div class="lpgrid3">${ABOUT.map(([t,d],i)=>`<article class="lpfeat"><span class="lpnum num">0${i+1}</span><h3>${esc(t)}</h3><p class="muted">${esc(d)}</p></article>`).join('')}</div></section>
+  <section class="lpsec" id="cara-kerja" aria-labelledby="lp-alur"><h2 id="lp-alur" class="lph2">Cara kerja</h2>
+    <p class="muted lpsub">Satu episode melewati tujuh tahap. Setiap peran menerima pekerjaannya otomatis begitu tahap sebelumnya selesai.</p>
+    <ol class="lpflow">${ABOUT_FLOW.map((f,i)=>`<li><span class="num">${i+1}</span><b>${esc(f)}</b></li>`).join('')}</ol></section>
+  <section class="lpsec" aria-labelledby="lp-untuk"><h2 id="lp-untuk" class="lph2">Dibuat untuk seluruh tim</h2>
+    <div class="lpgrid2">${LP_FOR.map(([t,d])=>`<article class="lpcard"><h3>${esc(t)}</h3><p class="muted">${esc(d)}</p></article>`).join('')}</div></section>
+  <section class="lpband"><div><h2>Lihat sendiri alurnya.</h2><p>Coba sebagai lip-sync fitter, PM, atau peran lain. Semua data adalah contoh.</p></div><button class="btn gold lg" data-act="gate">Coba demo</button></section>
+  <footer class="lpfoot small muted">FlowDub · prototipe platform kerja dubbing, dikembangkan bersama RHS Studio. Data di demo ini contoh.</footer>
+</div>`}
+function render(){ UI.tab='coba';
   const m=MODULES.find(x=>x.k===UI.module)||MODULES[0];
-  const unread=Math.max(0,S.events.length-S.seen);
+  const unread=UI.signedIn?unreadCount():0;
   document.getElementById('app').innerHTML=`
-  <header class="top"><div class="brand"><b>FlowDub <span style="font-weight:400;opacity:.75">· RHS Studio</span></b><span class="proto">Prototipe v2</span></div>
-    <div class="tabs" role="tablist" aria-label="Bagian aplikasi"><button role="tab" data-act="tab" data-k="coba" aria-selected="${UI.tab==='coba'}">Tab 1 · Coba Produk</button><button role="tab" data-act="tab" data-k="jelas" aria-selected="${UI.tab==='jelas'}">Tab 2 · Penjelas Interaktif</button></div>
+  <header class="top">${UI.tab==='coba'&&UI.signedIn?`<button class="iconbtn menubtn" data-act="togglenav" aria-expanded="${UI.navOpen}" aria-controls="sidenav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>${UI.navOpen?'Tutup menu':'Menu'}</button>`:''}<div class="brand"><a href="#" class="brandlink" data-act="home" aria-label="FlowDub, ke beranda"><b>FlowDub <span style="font-weight:400;opacity:.75">· RHS Studio</span></b></a><span class="proto">Prototipe v2</span></div>
     <span class="spacer"></span>
-    ${UI.tab==='jelas'?'':`<label class="rolebox">Masuk sebagai<select id="role" data-chg="role">${ROLES.map(([k,l])=>`<option value="${k}" ${S.role===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    ${!UI.signedIn&&!UI.gate?`<nav class="lpnav" aria-label="Halaman"><a href="#fitur" data-act="lpjump" data-to="fitur">Fitur</a><a href="#cara-kerja" data-act="lpjump" data-to="cara-kerja">Cara kerja</a></nav><button class="btn gold" data-act="gate">Coba demo</button>`:''}
+    ${UI.tab==='jelas'||!UI.signedIn?'':`<span class="rolebox">Masuk sebagai <b class="rolename">${esc(roleLabel(S.role))}</b></span>
+    <button class="iconbtn" data-act="logout">Ganti peran</button>
     <button class="iconbtn" data-act="notif" aria-expanded="${UI.notif}" aria-label="Notifikasi">Notifikasi${unread?`<span class="dot num">${unread}</span>`:''}</button>
     <button class="iconbtn" data-act="askreset">Atur ulang</button>`}
-    ${UI.notif?`<div class="popover"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Notifikasi</h3><button class="btn sm" data-act="notif">Tutup</button></div>${S.events.slice(-12).reverse().map(ev=>`<div class="ev"><div>${esc(ev.text)}</div><div class="small muted">${esc(ev.at)}</div></div>`).join('')}</div>`:''}
+    <div class="honest inhead" role="note" title="Proyek A dan C fiktif. Proyek B memakai 10 episode drama asli sebagai contoh, bukan proyek RHS Studio. Nama anggota tim fiktif. Draf AI asli dari Gemini, disimpan sekali dan tidak dipanggil ulang. Isian tidak disimpan setelah halaman ditutup.">DATA CONTOH <span>· Proyek A &amp; C fiktif · Proyek B: 10 episode drama asli, bukan proyek RHS · nama tim fiktif · draf AI asli Gemini · isian hilang saat halaman ditutup</span></div>
+    ${UI.notif?`<div class="popover"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Notifikasi</h3><button class="btn sm" data-act="notif">Tutup</button></div>${myEvents().slice(-12).reverse().map(evRow).join('')||'<p class="small muted">Belum ada notifikasi untuk peran ini.</p>'}</div>`:''}
     ${UI.confirm==='reset'?`<div class="popover"><div class="stack"><b>Kembalikan semua data contoh?</b><span class="small muted">Semua isian sejak halaman dibuka akan hilang. Data juga kembali ke contoh setiap kali halaman dibuka ulang.</span><div class="row"><button class="btn primary" data-act="doreset">Atur ulang</button><button class="btn" data-act="cancel">Batal</button></div></div></div>`:''}
   </header>
-  <div class="honest" role="note">DATA CONTOH BUATAN · 3 PROYEK FIKTIF · TANGGAL MENGIKUTI HARI INI <span>· nama orang, tokoh, dan naskah bukan data RHS Studio · isian tidak disimpan setelah halaman ditutup</span></div>
-  ${UI.tab==='jelas'?`<main class="t2" id="main">${vPenjelas()}</main>`:`<div class="shell"><nav class="nav" aria-label="Modul">${MODULES.map(x=>x.k==='sep'?'<div class="sep"></div>':`<button data-act="go" data-m="${x.k}" ${x.k===m.k?'aria-current="page"':''}><span>${x.label}</span>${!x.view(S.role)?'<span class="lock">terkunci</span>':x.stage2?'<span class="tag">Tahap 2</span>':x.tag?`<span class="tag">${x.tag}</span>`:''}</button>`).join('')}</nav>
+  ${UI.tab==='jelas'?`<main class="t2" id="main">${vPenjelas()}</main>`:!UI.signedIn?(UI.gate?`<main class="login" id="main">${vLogin()}</main>`:`<main id="main">${vLanding()}</main>`):`<div class="shell ${UI.navOpen?'':'navclosed'}"><nav class="nav" id="sidenav" aria-label="Modul">${navItems().map(x=>x.k==='sep'?'<div class="sep"></div>':`<button data-act="go" data-m="${x.k}" ${x.k===m.k?'aria-current="page"':''}><span>${x.label}</span>${x.stage2?'<span class="tag">Tahap 2</span>':x.tag?`<span class="tag">${x.tag}</span>`:''}</button>`).join('')}</nav>
   <main class="main" id="main">${m.view(S.role)?VIEWS[m.k]():vLocked(m)}</main></div>`}`;
   if(UI.module==='obrolan'){const cb=document.getElementById('chatbox'); if(cb) cb.scrollTop=cb.scrollHeight}
-  const el=document.getElementById('eplist'), cur=el&&el.querySelector('[aria-current="true"]'); if(el&&cur){const top=cur.offsetTop-el.offsetTop; if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-40) el.scrollTop=top-el.clientHeight/2}
-  paintToast();
+  const el=document.getElementById('eplist'), cur=el&&el.querySelector('[aria-current="true"]'); if(el&&cur){if(el.scrollWidth>el.clientWidth+4){const er=el.getBoundingClientRect(), cr=cur.getBoundingClientRect(); if(cr.left<er.left||cr.right>er.right) el.scrollLeft+=cr.left-er.left-el.clientWidth/2+cr.width/2} else {const top=cur.offsetTop-el.offsetTop; if(top<el.scrollTop||top>el.scrollTop+el.clientHeight-40) el.scrollTop=top-el.clientHeight/2}}
+  paintToast(); setTopH();
+  if((UI.module==='naskah'||UI.module==='scripting')&&UI.tab==='coba'&&UI.signedIn) hookPlayer();
+  if(UI.module==='glosarium'&&UI.tab==='coba'&&UI.signedIn) hookGlosVideo();
 }
 
+/* tinggi header bisa berubah (header turun jadi 2 baris saat layar sempit/zoom besar); video & menu menempel tepat di bawahnya */
+function setTopH(){const h=document.querySelector('.top'); if(!h) return; const st=getComputedStyle(h).position; document.documentElement.style.setProperty('--toph',(st==='sticky'?h.getBoundingClientRect().height:0)+'px')}
+window.addEventListener('resize',setTopH);
 /* ---------- actions ---------- */
 function commit(){save(); render()}
-function go(k){UI.module=k; UI.confirm=null; UI.notif=false; UI.showSrt=false; UI.aiSum=false; if(k!=='redub') UI.prefill=null; stopPlay(); try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k} render(); window.scrollTo(0,0)}
+function go(k){UI.module=k; UI.confirm=null; UI.notif=false; UI.showSrt=false; UI.aiSum=false; if(k!=='redub') UI.prefill=null; resetPlayer(); try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k} render(); window.scrollTo(0,0)}
 function findLine(id){for(const p of S.projects) for(const e of p.eps){const l=e.lines.find(x=>x.id===id); if(l) return {p,e,l}} return null}
-function stopPlay(){if(UI.play){clearInterval(UI.play.timer); UI.play=null}}
-function startPlay(){const p=proj(), e=curEp(p); const end=e.lines[e.lines.length-1].end+1; const startT=Date.now();
-  UI.play={t:0,timer:setInterval(()=>{UI.play.t=(Date.now()-startT)/1000; const t=UI.play.t; if(t>=end){stopPlay(); render(); return}
-    const el=document.getElementById('vtc'); if(el) el.textContent=tc(t); const pr=document.getElementById('vprog'); if(pr) pr.style.width=(t/end*100)+'%';
-    let cur=null; e.lines.forEach(l=>{const row=document.getElementById('row-'+l.id); const on=t>=l.start&&t<=l.end; if(on) cur=l; if(row) row.classList.toggle('now',on)});
-    const sub=document.getElementById('vsub'); if(sub) sub.textContent=cur?cur.text:''},100)}}
+/* ---------- pemutar: video asli (bila PM mengunggah) atau pemutar contoh, selalu sinkron dengan baris naskah ---------- */
+function stopPlay(){if(UI.play){clearInterval(UI.play.timer); UI.play=null} const v=document.getElementById('vid'); if(v&&!v.paused) v.pause()}
+function resetPlayer(){stopPlay(); UI.pt=0; UI.lastCur=null}
+const epEnd=e=>e.lines.length?e.lines[e.lines.length-1].end+1:10;
+function lineAt(e,t){return e.lines.find(l=>t>=l.start-0.05&&t<=l.end)||null}
+function syncRows(t,playing){const e=curEp(); if(!e) return; const cur=lineAt(e,t);
+  e.lines.forEach(l=>{const row=document.getElementById('row-'+l.id); if(row) row.classList.toggle('now',!!cur&&cur.id===l.id)});
+  const tcEl=document.getElementById('vtc'); if(tcEl) tcEl.textContent=tc(t);
+  const pr=document.getElementById('vprog'); if(pr) pr.style.width=Math.min(100,t/epEnd(e)*100)+'%';
+  const sub=document.getElementById('vsub'); if(sub) sub.textContent=cur?(cur.text||'…'):'';
+  const nl=document.getElementById('nowline'); if(nl) nl.textContent=tc(t)+(cur?' · baris '+cur.n:'');
+  if(playing&&cur&&cur.id!==UI.lastCur){const row=document.getElementById('row-'+cur.id); if(row) row.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  UI.lastCur=cur?cur.id:null}
+function startPlay(){const e=curEp(); const end=epEnd(e); if(UI.pt>=end-0.05) UI.pt=0; let last=Date.now();
+  UI.play={timer:setInterval(()=>{const now=Date.now(); UI.pt+=(now-last)/1000; last=now; if(UI.pt>=end){UI.pt=end; stopPlay(); render(); return} syncRows(UI.pt,true)},100)}}
+function seekTo(t){const v=document.getElementById('vid'); if(v){try{v.currentTime=t}catch(e){}} UI.pt=t; syncRows(t,false)}
+function pausePlayer(){const v=document.getElementById('vid'); if(v&&!v.paused) v.pause(); if(UI.play){stopPlay(); const b=document.querySelector('.video .pl'); if(b){b.textContent='▶'; b.setAttribute('aria-label','Putar video')}}}
+function hookPlayer(){const v=document.getElementById('vid');
+  if(v){v.addEventListener('error',()=>{const e=curEp(); if(e&&e.media&&!/^blob:/.test(e.media.video)){e.media.missing=true; render()}},{once:true});
+    v.addEventListener('loadedmetadata',()=>{if(UI.pt) try{v.currentTime=UI.pt}catch(e){}},{once:true});
+    v.addEventListener('timeupdate',()=>{UI.pt=v.currentTime; syncRows(v.currentTime,!v.paused)});
+    v.addEventListener('seeked',()=>{UI.pt=v.currentTime; syncRows(v.currentTime,false)})}
+  syncRows(UI.pt||0,false)}
 
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act; const p=proj();
@@ -1000,28 +1512,58 @@ document.addEventListener('click',ev=>{
     case 'tab': UI.tab=b.dataset.k; UI.notif=false; UI.confirm=null; stopPlay(); render(); window.scrollTo(0,0); break;
     case 't2step': UI.t2step=+b.dataset.n; render(); break;
     case 'resetfilter': UI.epFilter='semua'; UI.redubDep='semua'; UI.redubStatus='semua'; render(); break;
-    case 'go': go(b.dataset.m); break;
-    case 'notif': UI.notif=!UI.notif; UI.confirm=null; if(UI.notif) S.seen=S.events.length; commit(); break;
+    case 'togglenav': UI.navOpen=!UI.navOpen; render(); break;
+    case 'go': if(b.closest('#sidenav')&&window.innerWidth<=860) UI.navOpen=false; go(b.dataset.m); break;
+    case 'login': {S.role=b.dataset.r; S.selLine=null; UI.signedIn=true; UI.tab='coba'; const h=UI.hashWant; UI.hashWant=null; const tgt=(h&&(MODULES.find(x=>x.k===h)||{view:()=>false}).view(S.role))?h:ROLE_INFO[S.role].home; toast('Masuk sebagai '+roleLabel(S.role)+'.'); go(tgt); break}
+    case 'logout': stopPlay(); UI.signedIn=false; UI.notif=false; UI.confirm=null; try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} render(); window.scrollTo(0,0); break;
+    case 'notif': UI.notif=!UI.notif; UI.confirm=null; if(UI.notif){S.seenAt=S.seenAt||{}; S.seenAt[S.role]=S.events.length} commit(); break;
+    case 'dotask': {const q=proj(b.dataset.pid); S.pid=q.id; const no=+b.dataset.ep; if(no) setEp(q,no); const e=curEp(q); if(e.baru) e.baru=e.baru.filter(r=>r!==S.role); S.selLine=null; UI.epFilter=(S.role==='translator'||S.role==='fitter')?'belum':'semua'; if(b.dataset.m==='obrolan') UI.room='umum'; go(b.dataset.m||'tugas'); break}
+    case 'gate': UI.gate=true; render(); window.scrollTo(0,0); break;
+    case 'ungate': UI.gate=false; render(); window.scrollTo(0,0); break;
+    case 'home': ev.preventDefault(); stopPlay(); UI.signedIn=false; UI.gate=false; UI.notif=false; UI.confirm=null; UI.navOpen=false; try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} render(); window.scrollTo(0,0); break;
+    case 'lpjump': {ev.preventDefault(); const el=document.getElementById(b.dataset.to); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); break}
+    case 'tagrole': {const ip=document.getElementById('chat-text'); if(!ip) break; const tag='@'+roleLabel(b.dataset.r)+' '; if(!ip.value.includes(tag.trim())) ip.value=(ip.value&&!/\s$/.test(ip.value)?ip.value+' ':ip.value)+tag; ip.focus(); break}
+    case 'asknama': {const k=S.karakter.find(x=>x.id===b.dataset.id); if(!k) break; const e=curEp(proj());
+      const text='@'+roleLabel('translator')+' Nama versi Indonesia untuk '+(k.hanzi||'')+(k.asli?' ('+k.asli+')':'')+' belum ada. Tokohnya muncul di Ep '+e.no+'. Tolong diisi di Glossarium ya.';
+      postRoom('umum',text,pname(proj())+' · Ep '+e.no); toast('Pertanyaan terkirim ke room Umum dan translator dapat notifikasi.'); break}
+    case 'mixnext': {const q=proj(b.dataset.pid); const rec=q.eps.filter(e=>e.recorded).length; if(q.mixingDone<rec){q.mixingDone++; log(pname(q)+': Ep '+q.mixingDone+' selesai mixing. Siap dicek QC dan diberi subtitle.',q.id,['qc','finishing','pm'],{m:'finishing',ep:q.mixingDone}); toast('Notifikasi terkirim ke QC dan Finishing & subtitle.')} commit(); break}
+    case 'seekplay': {const f=findLine(b.dataset.id); if(!f) break; seekTo(f.l.start); const v=document.getElementById('vid'); if(v){const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{})} break}
+    case 'seek': {const f=findLine(b.dataset.id); if(!f) break; pausePlayer(); seekTo(f.l.start); const tx=document.getElementById('tx-'+f.l.id); if(tx) tx.focus({preventScroll:true}); break}
+    case 'editcur': {const e=curEp(); pausePlayer(); const t=UI.pt||0; const l=lineAt(e,t)||[...e.lines].reverse().find(x=>x.start<=t)||e.lines[0]; if(!l) break; seekTo(l.start); const tx=document.getElementById('tx-'+l.id); if(tx){tx.scrollIntoView({block:'center',behavior:'smooth'}); tx.focus({preventScroll:true})} break}
+    case 'askhand': UI.confirm='hand'; render(); break;
+    case 'dohand': {const e=curEp(p); UI.confirm=null; if(!canEditEp(e)){render(); break} if(blockers(e).length){render(); toast('Masih ada baris kosong atau belum diterjemahkan.'); break}
+      if(S.role==='translator'){e.status='fit'; e.fitAt=stamp(); handoff(p,e,['fitter'],'Ep '+e.no+' selesai diadaptasi. Siap dicek lip-sync.','naskah')}
+      else {e.status='final'; e.finalBy=roleLabel(S.role); e.finalAt=stamp(); handoff(p,e,['scripting'],'Ep '+e.no+' jadi naskah final. Siap scripting.','scripting')}
+      commit(); break}
+    case 'backtr': {const e=curEp(p); if(S.role!=='fitter'||e.status!=='fit') break; e.status='kerja'; handoff(p,e,['translator'],'Ep '+e.no+' dikembalikan lip-sync fitter ke translator untuk dicek ulang.','naskah'); commit(); break}
+    case 'dlsrt': {const lines=POOL.map((it,i)=>{const s=1.2+i*3.2; return (i+1)+'\n'+srtTime(s)+' --> '+srtTime(s+it.d)+'\n'+it.zh}).join('\n\n')+'\n'; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines],{type:'application/x-subrip;charset=utf-8'})); a.download='contoh_ep01_mandarin.srt'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove()},500); toast('Contoh SRT diunduh.'); break}
     case 'askreset': UI.confirm=UI.confirm==='reset'?null:'reset'; UI.notif=false; render(); break;
-    case 'doreset': S=seed(); UI.confirm=null; UI.form=null; save(); go('papan'); toast('Data contoh dikembalikan.'); break;
+    case 'addcrew': {const f=UI.form; if(!f) break; normCrew(f); const last=f.crew[f.crew.length-1]; if(last.to-last.from<1) break;
+      last.to=Math.floor((last.from+last.to)/2); f.crew.push(Object.assign({},last,{to:+f.n})); render(); break}
+    case 'delcrew': {const f=UI.form; if(!f||f.crew.length<2) break; const i=+b.dataset.i; f.crew.splice(i,1); render(); break}
+    case 'doreset': S=seed(); UI.confirm=null; UI.form=null; save(); go('tugas'); toast('Data contoh dikembalikan.'); break;
     case 'cancel': UI.confirm=null; render(); break;
     case 'selproj': S.pid=b.dataset.id; commit(); break;
     case 'epfilter': UI.epFilter=b.dataset.k; render(); break;
-    case 'selep': stopPlay(); setEp(p,+b.dataset.no); UI.confirm=null; commit(); break;
+    case 'selep': resetPlayer(); setEp(p,+b.dataset.no); UI.confirm=null; commit(); break;
     case 'play': if(UI.play){stopPlay(); render()} else {startPlay(); render()} break;
     case 'useai': {const f=findLine(b.dataset.id); f.l.text=f.l.ai; if(f.e.status==='draf') f.e.status='kerja'; commit(); break}
     case 'fixname': {const e=curEp(p); const w=cekNama(e)[+b.dataset.i]; if(w){const re=new RegExp(w.salah.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'); w.line.text=w.line.text.replace(re,w.benar); if(e.status==='draf') e.status='kerja'; toast('Baris '+w.line.n+' diperbaiki.')} commit(); break}
     case 'askfinal': UI.confirm='final'; render(); break;
     case 'dofinal': {const e=curEp(p); if(blockers(e).length){UI.confirm=null; render(); toast('Masih ada baris kosong atau belum diterjemahkan.'); break} e.status='final'; e.finalBy=roleLabel(S.role); e.finalAt=stamp(); UI.confirm=null; log(pname(p)+': Ep '+e.no+' diunggah sebagai naskah final'); commit(); toast('Ep '+e.no+' terkunci dan masuk ke Recording Session.'); break}
-    case 'unlock': {const e=curEp(p); e.status='kerja'; e.scripted=false; log(pname(p)+': PM membuka kunci Ep '+e.no+' untuk revisi'); commit(); toast('Kunci dibuka. Scripting perlu dicek ulang.'); break}
-    case 'delkar': S.karakter=S.karakter.filter(k=>k.id!==b.dataset.id); commit(); break;
+    case 'unlock': {const e=curEp(p); e.status='fit'; e.scripted=false; handoff(p,e,['fitter','scripting'],'PM membuka kunci Ep '+e.no+' untuk revisi. Lip-sync fitter mengunci ulang, scripting dicek ulang.','naskah'); commit(); break}
+    case 'delkar': {const k=S.karakter.find(x=>x.id===b.dataset.id); if(!k) break; const npc=k.sumber==='scripting';
+      if(!((S.role==='pm'&&!npc)||(S.role==='scripting'&&npc))) break; S.karakter=S.karakter.filter(x=>x!==k); commit(); toast(kName(k)+' dihapus dari glossarium.'); break}
+    case 'glosep': glosStep(+b.dataset.d); break;
+    case 'room': UI.room=b.dataset.k; render(); break;
+    case 'snapkar': snapKarakter(b.dataset.id); break;
     case 'delss': {const k=S.karakter.find(x=>x.id===b.dataset.id); if(k){ if(k.ssUrl) URL.revokeObjectURL(k.ssUrl); k.ss=''; k.ssUrl='' } commit(); break}
     case 'evopen': UI.evalEp=+b.dataset.no; render(); break;
     case 'evclose': UI.evalEp=null; render(); break;
     case 'evdel': {const m=S.evaluasi[p.id]||{}; delete m[+b.dataset.no]; if(UI.evalEp===+b.dataset.no) UI.evalEp=null; commit(); toast('Penilaian Ep '+b.dataset.no+' dihapus.'); break}
     case 'delist': S.istilah=S.istilah.filter(k=>k.id!==b.dataset.id); commit(); break;
-    case 'autodub': {const e=curEp(p); const m={}; S.karakter.forEach(k=>m[k.nama]=k.dubber); e.lines.forEach(l=>{if(l.tokoh&&m[l.tokoh]) l.dubber=m[l.tokoh]}); commit(); toast('Dubber diisi dari daftar karakter.'); break}
-    case 'scriptdone': {const e=curEp(p); e.scripted=true; log(pname(p)+': Ep '+e.no+' selesai scripting'); commit(); toast('Ep '+e.no+' siap direkam.'); break}
+    case 'autodub': {const e=curEp(p); const m={}; karFor(p).forEach(k=>m[k.nama]=k.dubber); e.lines.forEach(l=>{if(l.tokoh&&m[l.tokoh]) l.dubber=m[l.tokoh]}); commit(); toast('Dubber diisi dari daftar karakter.'); break}
+    case 'scriptdone': {const e=curEp(p); if(e.scripted) break; e.scripted=true; handoff(p,e,['operator'],'Ep '+e.no+' selesai scripting. Siap direkam.','recording'); commit(); break}
     case 'recdub': UI.recDub=b.dataset.k; S.selLine=null; render(); break;
     case 'selline': S.selLine=b.dataset.id; render(); break;
     case 'ret': {const f=findLine(S.selLine); if(f){f.l.retake=Math.max(0,f.l.retake+(+b.dataset.d))} commit(); break}
@@ -1032,11 +1574,11 @@ document.addEventListener('click',ev=>{
       if(v===f.l.ganti){toast('Tidak ada perubahan.'); break}
       f.l.hist.push({dari:spoken(f.l),ke:v,oleh:'Operator recording',at:stamp()}); f.l.ganti=v; f.l.alasan='naskah'; log(pname(f.p)+': Ep '+f.e.no+' baris '+f.l.n+' diganti di recording'); commit(); toast('Keterangan tersimpan. Subtitle di Finishing ikut memakai kalimat ini.'); break}
     case 'recclear': {const f=findLine(S.selLine); if(f&&f.l.ganti){f.l.hist.push({dari:f.l.ganti,ke:f.l.text+' (kembali ke naskah final)',oleh:'Operator recording',at:stamp()}); f.l.ganti=''; commit(); toast('Keterangan dihapus. Subtitle kembali memakai naskah final.')} break}
-    case 'recdone': {const e=curEp(p); e.recorded=true; log(pname(p)+': Ep '+e.no+' selesai direkam'); commit(); toast('Ep '+e.no+' masuk ke Subtitle Finishing.'); break}
+    case 'recdone': {const e=curEp(p); e.recorded=true; handoff(p,e,['mixing'],'Ep '+e.no+' selesai direkam. Siap di-mixing.','tugas'); commit(); break}
     case 'unrec': {const e=curEp(p); e.recorded=false; e.subtitled=false; commit(); break}
     case 'srt': UI.showSrt=!UI.showSrt; render(); break;
     case 'copysrt': {const e=curEp(p); copy(makeSrt(e),'SRT disalin.'); break}
-    case 'subdone': {const e=curEp(p); e.subtitled=true; log(pname(p)+': subtitle Ep '+e.no+' terpasang'); commit(); toast('Subtitle Ep '+e.no+' ditandai terpasang.'); break}
+    case 'subdone': {const e=curEp(p); e.subtitled=true; handoff(p,e,['pm'],'Subtitle Ep '+e.no+' terpasang. Siap dikirim ke klien.','insight'); commit(); break}
     case 'unsub': {const e=curEp(p); e.subtitled=false; commit(); break}
     case 'toredub': {const e=curEp(p); UI.prefill={pid:p.id,ep:e.no,dep:'Finishing'}; UI.redubPid=p.id; const keep=UI.prefill; go('redub'); UI.prefill=keep; render(); break}
     case 'rdep': UI.redubDep=b.dataset.k; render(); break;
@@ -1052,24 +1594,35 @@ function copy(text,msg){
 }
 document.addEventListener('change',ev=>{
   const t=ev.target; const c=t.dataset.chg; const p=proj();
-  if(t.dataset.form!==undefined){UI.form[t.dataset.form]=t.type==='number'?+t.value:t.value; render(); return}
+  if(t.dataset.form!==undefined){UI.form[t.dataset.form]=t.type==='number'?+t.value:t.value; if(t.dataset.form==='n') UI.form.autoN=false; if(t.dataset.form==='menit') UI.form.autoDur=false; render(); return}
   if(t.dataset.ss!==undefined){const k=S.karakter.find(x=>x.id===t.dataset.ss); if(k&&t.files&&t.files[0]){const f=t.files[0];
       if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){t.value=''; toast('File harus gambar JPG, PNG, atau WEBP. Video tidak diterima di sini.'); return}
       if(f.size>5*1024*1024){t.value=''; toast('Gambar terlalu besar (maks. 5 MB). Perkecil dulu screenshot-nya.'); return}
-      if(k.ssUrl) URL.revokeObjectURL(k.ssUrl); k.ss=f.name; k.ssUrl=URL.createObjectURL(f); commit(); toast('Screenshot '+k.nama+' terpasang. Hilang saat halaman ditutup.')} return}
-  if(t.dataset.file){UI.form[t.dataset.file]=t.files&&t.files[0]?t.files[0].name:''; return}
+      if(k.ssUrl) URL.revokeObjectURL(k.ssUrl); k.ss=f.name; k.ssUrl=URL.createObjectURL(f); commit(); toast('Foto '+kName(k)+' terpasang. Hilang saat halaman ditutup.')} return}
+  if(t.dataset.file){const fs=[...(t.files||[])]; UI.form[t.dataset.file]=fs.map(x=>x.name); UI.formFiles[t.dataset.file]=fs;
+    const n=pairFiles(UI.formFiles.video,UI.formFiles.srt).length; if(n){UI.form.n=n; UI.form.autoN=true; normCrew(UI.form)} UI.form.autoNote=n?'Menghitung durasi dari file…':''; render(); autoMeasure(); return}
+  if(t.dataset.chatfile){const f=t.files&&t.files[0]; if(f&&f.size>20*1024*1024){t.value=''; toast('Lampiran maks. 20 MB.'); return} UI.chatFile=f||null; const n=document.getElementById('chat-fname'); if(n) n.textContent=f?f.name:''; return}
+  if(t.dataset.crew!==undefined){const c=UI.form.crew[+t.dataset.crew]; if(c){c[t.dataset.k]=t.value; render()} return}
+  if(t.dataset.crewto!==undefined){const c=UI.form.crew[+t.dataset.crewto]; if(c){c.to=+t.value; render()} return}
   if(!c) return;
   switch(c){
     case 'role': S.role=t.value; UI.confirm=null; S.selLine=null; commit(); toast('Sekarang masuk sebagai '+roleLabel(S.role)+'.'); break;
     case 'proj': if(UI.module==='redub'){UI.redubPid=t.value} else {S.pid=t.value; S.selLine=null; stopPlay()} commit(); break;
     case 'ep': setEp(p,+t.value); S.selLine=null; UI.showSrt=false; commit(); break;
     case 'rate': S.rate=+t.value; commit(); break;
-    case 'baca': {const k=S.karakter.find(x=>x.id===t.dataset.id); if(k) k.baca=t.value.trim(); save(); break}
+    case 'karf': {const k=S.karakter.find(x=>x.id===t.dataset.id); if(!k) break; const f=t.dataset.f, npc=k.sumber==='scripting', r=S.role;
+      const ok=(r==='pm'&&!npc&&['hanzi','asli','ket'].includes(f))||(r==='translator'&&['nama','baca','varian','ket'].includes(f))||(r==='scripting'&&npc&&['nama','baca','ket'].includes(f));
+      if(!ok) break; const v=t.value.trim(); if(f==='nama'&&npc&&!v){toast('Nama figuran tidak boleh kosong.'); render(); break}
+      const old=kName(k); k[f]=v; const now=kName(k);
+      if(old!==now) S.projects.filter(q=>!k.pids||k.pids.includes(q.id)).forEach(q=>q.eps.forEach(e=>e.lines.forEach(l=>{if(l.tokoh===old) l.tokoh=now})));
+      commit(); break}
+    case 'glosep': {const p2=proj(); UI.pt=0; setEp(p2,+t.value); render(); break}
+    case 'kardub': {if(!CAN.castEdit(S.role)) break; const k=S.karakter.find(x=>x.id===t.dataset.id); if(k){k.dubber=t.value; commit(); toast(k.dubber?kName(k)+' disuarakan '+k.dubber+'.':'Dubber '+kName(k)+' dikosongkan.')} break}
     case 'kode': {const m=S.evaluasi[p.id]=S.evaluasi[p.id]||{}; const o=m[UI.evalEp]=m[UI.evalEp]||{}; const raw=+t.value||0; o[t.dataset.k]=Math.max(0,Math.round(raw)); if(raw!==o[t.dataset.k]) toast('Jumlah kesalahan dihitung per kejadian, jadi dibulatkan ke '+o[t.dataset.k]+'.'); const id=t.id; commit();
       const el=document.getElementById(id); if(el){el.focus(); try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}} break}
-    case 'mixing': {p.mixingDone=clamp(+t.value||0,0,p.n); log(pname(p)+': '+p.mixingDone+' dari '+p.n+' episode selesai mixing'); commit(); break}
-    case 'tokoh': {const f=findLine(t.dataset.id); f.l.tokoh=t.value; const k=S.karakter.find(k=>k.nama===t.value); if(k&&!f.l.dubber) f.l.dubber=k.dubber; commit(); break}
-    case 'dubber': {const f=findLine(t.dataset.id); f.l.dubber=t.value.trim(); commit(); break}
+    case 'mixing': {p.mixingDone=clamp(+t.value||0,0,p.n); log(pname(p)+': '+p.mixingDone+' dari '+p.n+' episode selesai mixing. Siap dicek QC dan diberi subtitle.',p.id,['qc','finishing','pm'],{m:'finishing'}); commit(); toast('Notifikasi terkirim ke QC dan Finishing & subtitle.'); break}
+    case 'tokoh': {const f=findLine(t.dataset.id); f.l.tokoh=t.value; const k=karFor(f.p).find(k=>kName(k)===t.value); if(k&&k.dubber&&(!f.l.dubber||f.l.dubberAuto)){f.l.dubber=k.dubber; f.l.dubberAuto=true} softScript(f.l); break}
+    case 'dubber': {const f=findLine(t.dataset.id); f.l.dubber=t.value.trim(); f.l.dubberAuto=false; softScript(f.l); break}
     case 'rstatus': {const r=S.redub.find(x=>x.id===t.dataset.id); r.status=t.value; log(pname(proj(r.pid))+': redub Ep '+r.ep+' ('+r.dep+') '+t.value,r.pid); commit(); break}
     case 'fee': {const v=+t.value||0; S.fee[t.dataset.k]=Math.max(0,v); if(v<0) toast('Fee tidak bisa minus, diganti jadi 0.'); commit(); break}
   }
@@ -1086,32 +1639,72 @@ document.addEventListener('input',ev=>{
     const sum=document.getElementById('evsum'); if(sum&&one) sum.textContent=one.w+' kata · '+one.err+' kesalahan · skor '+one.skor.toFixed(1).replace('.',',');
     return}
   if(t.dataset.in!=='line') return;
-  const f=findLine(t.dataset.id); if(!f) return; f.l.text=t.value;
+  const f=findLine(t.dataset.id); if(!f) return; f.l.text=t.value; t.classList.toggle('edited',isEdited(f.l));
+  const ek=document.getElementById('editcount'); if(ek) ek.textContent=f.e.lines.filter(isEdited).length;
   if(f.e.status==='draf'){f.e.status='kerja'; const chip=document.getElementById('epchip-'+f.e.no); if(chip) chip.innerHTML=epChip(f.e)}
   const pen=document.getElementById('pen-'+f.l.id); if(pen) pen.innerHTML=penHtml(penanda(f.l,S.rate));
   const cp=document.getElementById('cekpanel'); if(cp) cp.innerHTML=cekPanelHtml(f.e,true);
   const rc=document.getElementById('redchip'); if(rc) rc.outerHTML=redChipHtml(f.e);
-  const fb=document.getElementById('finalbox'); if(fb){UI.confirm=null; fb.innerHTML=finalBox(f.p,f.e,f.e.lines.filter(l=>penanda(l,S.rate).k==='panjang').length)}
+  const fb=document.getElementById('finalbox'); if(fb){UI.confirm=null; fb.innerHTML=handoffBox(f.p,f.e)}
+  const sub=document.getElementById('vsub'); if(sub&&UI.lastCur===f.l.id) sub.textContent=f.l.text||'…';
   save();
 });
+/* mulai mengetik di satu baris = video berhenti dan lompat ke baris itu */
+document.addEventListener('focusin',ev=>{const t=ev.target; if(!t.classList||!t.classList.contains('lineedit')) return; const f=findLine(t.dataset.id); if(!f) return;
+  const playing=UI.play||(()=>{const v=document.getElementById('vid'); return v&&!v.paused})(); const t0=UI.pt||0;
+  if(playing||t0<f.l.start-0.05||t0>f.l.end){pausePlayer(); seekTo(f.l.start)}});
+/* SRT: nomor, timecode, teks. Baris yang cocok dengan contoh mendapat draf AI Gemini yang sudah disimpan. */
+function parseSrt(txt){const out=[]; String(txt).replace(/^\uFEFF/,'').replace(/\r/g,'').split(/\n\s*\n/).forEach(b=>{const ls=b.split('\n').map(s=>s.trim()).filter(Boolean); const i=ls.findIndex(x=>x.includes('-->')); if(i<0) return;
+  /* jam boleh tidak ditulis (00:36,400 dianggap 00:00:36,400) */
+  const m=ls[i].match(/(?:(\d+):)?(\d+):(\d+)[,.](\d+)\s*-->\s*(?:(\d+):)?(\d+):(\d+)[,.](\d+)/); if(!m) return; const sec=(h,mi,s,ms)=>(+(h||0))*3600+(+mi)*60+(+s)+(+ms)/Math.pow(10,ms.length);
+  const text=ls.slice(i+1).join(' ').replace(/<[^>]+>/g,'').trim(); if(text) out.push({start:+sec(m[1],m[2],m[3],m[4]).toFixed(2),end:+sec(m[5],m[6],m[7],m[8]).toFixed(2),zh:text})}); return out}
+/* draf AI tersimpan: data contoh (POOL) + draf Gemini 10 episode Proyek B */
+let DRAFT_MAP=null; function draftFor(zh){if(!DRAFT_MAP){DRAFT_MAP=new Map(); POOL.forEach(x=>DRAFT_MAP.set(x.zh,{ai:x.ai,tok:x.tok})); DRACIN.forEach(d=>d.l.forEach(x=>{if(!DRAFT_MAP.has(x[2])) DRAFT_MAP.set(x[2],{ai:x[3],tok:''})}))}
+  return DRAFT_MAP.get(String(zh).trim())}
+function linesFromSrt(pid,no,rows){return rows.map((r,i)=>{const hit=draftFor(r.zh); const ai=hit?hit.ai:'';
+  return {id:pid+'-'+no+'-'+(i+1),n:i+1,start:r.start,end:Math.max(r.end,r.start+0.1),zh:r.zh,ai,text:ai,ad:ai,alt:'',tok:hit?hit.tok:'',tokoh:'',dubber:'',retake:0,alasan:'',ganti:'',hist:[]}})}
+const readText=f=>new Promise(res=>{const fr=new FileReader(); fr.onload=()=>res(String(fr.result||'')); fr.onerror=()=>res(''); fr.readAsText(f,'utf-8')});
 document.addEventListener('submit',ev=>{
   const fm=ev.target; const k=fm.dataset.submit; if(!k) return; ev.preventDefault(); const val=id=>(document.getElementById(id)||{}).value||'';
-  if(k==='newproj'){const f=UI.form; if(UI.busy) return;
+  if(k==='newproj'){const f=UI.form; if(UI.busy) return; normCrew(f);
     const errs=[]; if(!String(f.judul||'').trim()) errs.push('Judul proyek masih kosong.');
     if(!(+f.n>=1&&+f.n<=200&&Number.isInteger(+f.n))) errs.push('Jumlah episode harus bilangan bulat 1 sampai 200.');
     if(!(+f.menit>=1)) errs.push('Total durasi minimal 1 menit.');
     if(!f.start) errs.push('Tanggal mulai belum dipilih.');
+    const pairs=pairFiles(UI.formFiles.video,UI.formFiles.srt);
+    const badV=pairs.filter(x=>x.v&&!/^video\//.test(x.v.type)&&!/\.(mp4|webm|mov|m4v)$/i.test(x.v.name)).map(x=>x.v.name);
+    const badS=pairs.filter(x=>x.s&&!/\.(srt|txt)$/i.test(x.s.name)).map(x=>x.s.name);
+    if(badV.length) errs.push('Bukan file video: '+badV.join(', ')+'.');
+    if(badS.length) errs.push('Bukan file SRT: '+badS.join(', ')+'.');
+    if(pairs.length>+f.n) errs.push('Ada '+pairs.length+' pasang file, tapi jumlah episode cuma '+f.n+'.');
     if(errs.length){UI.formErr=errs.join(' '); render(); return}
-    UI.formErr=''; UI.busy='newproj'; render(); setTimeout(()=>{UI.busy='';
-    const id='p'+Date.now().toString(36); const n=clamp(+f.n||1,1,200);
-    const np=makeProject({id,seed:n*7,judul:f.judul.trim(),n,menit:+f.menit||n,ago:Math.round((today0()-parseIso(f.start))/DAY),final:0,kerja:0,scripted:0,recorded:0,subtitled:0,mixing:0,team:{translator:f.translator,fitter:f.fitter,scripting:f.scripting,operator:f.operator}},S.karakter);
-    if(f.video) np.files.video=f.video; if(f.srt) np.files.srt=f.srt;
-    S.projects.push(np); S.pid=id; S.ep[id]=1; S.chat[id]=[]; S.evaluasi[id]={}; log(pname(np)+' dibuat: '+np.judul+', '+n+' episode',id); UI.form=null;
-    save(); go('papan'); toast('Proyek dibuat. Batas kirim '+fmtD(addDays(parseIso(np.start),8))+'.')},600); return}
-  if(k==='addkar'){const nm=val('k-nama').trim().replace(/\s+/g,' ');
-    if(!nm){toast('Nama tokoh masih kosong.'); return}
-    if(S.karakter.some(x=>x.nama.toLowerCase()===nm.toLowerCase())){toast('Tokoh "'+nm+'" sudah ada di daftar. Ubah datanya di tabel, jangan ditambah lagi.'); return}
-    S.karakter.push({id:'k'+Date.now().toString(36),nama:nm,ket:val('k-ket'),varian:val('k-var'),baca:val('k-baca'),ss:'',dubber:val('k-dub')}); commit(); toast('Tokoh ditambahkan.'); return}
+    UI.formErr=''; UI.busy='newproj'; render();
+    Promise.all([Promise.all(pairs.map(x=>x.s?readText(x.s):Promise.resolve(null))),new Promise(r=>setTimeout(r,500))]).then(([txts])=>{UI.busy='';
+    const parsed=txts.map(x=>x==null?null:parseSrt(x));
+    const unread=pairs.filter((x,i)=>parsed[i]&&!parsed[i].length).map(x=>x.s.name);
+    if(unread.length){UI.formErr='SRT tidak terbaca: '+unread.join(', ')+'. Pastikan isinya nomor, timecode (00:00:01,200 --> 00:00:02,400), lalu teks.'; render(); return}
+    const id='p'+Date.now().toString(36); const n=clamp(+f.n||1,1,200); const pick=c=>({translator:c.translator,fitter:c.fitter,scripting:c.scripting,operator:c.operator});
+    const np=makeProject({id,seed:n*7,judul:f.judul.trim(),n,menit:+f.menit||n,ago:Math.round((today0()-parseIso(f.start))/DAY),final:0,kerja:0,scripted:0,recorded:0,subtitled:0,mixing:0,team:pick(f.crew[0])},S.karakter);
+    np.eps.forEach(e=>{const c=f.crew.find(c=>e.no>=c.from&&e.no<=c.to)||f.crew[0]; e.crew=pick(c)});
+    if(pairs.length){np.files.video=pairs.filter(x=>x.v).length+' video'; np.files.srt=pairs.filter(x=>x.s).length+' SRT'}
+    pairs.forEach((x,i)=>{const e=np.eps[i]; if(parsed[i]) e.lines=linesFromSrt(id,e.no,parsed[i]);
+      e.media={video:x.v?URL.createObjectURL(x.v):'',videoName:x.v?x.v.name:'',srtName:x.s?x.s.name:''}; e.baru=['translator']});
+    if(!pairs.length) np.eps[0].baru=['translator'];
+    S.projects.push(np); S.pid=id; S.ep[id]=1; S.chat[id]=[]; S.evaluasi[id]={};
+    log(pname(np)+' dibuat: '+np.judul+', '+n+' episode'+(pairs.length?', '+pairs.length+' episode sudah berisi video & SRT dari klien':'')+'.',id,['pm'],{m:'papan'});
+    f.crew.forEach(c=>log(pname(np)+' Ep '+c.from+(c.to>c.from?'–'+c.to:'')+' dibagikan ke '+c.translator+' (translator & adaptor), lalu '+c.fitter+' (lip-sync fitter).',id,['translator','fitter','pm'],{m:'naskah',ep:c.from}));
+    const names=[...new Set(f.crew.map(c=>c.translator))];
+    UI.form=null; UI.formFiles={};
+    save(); go('tugas'); toast('Proyek dibuat. Notifikasi terkirim ke translator: '+names.join(', ')+'.')}); return}
+  if(k==='addkar'){const ks=karFor(proj()), id='k'+Date.now().toString(36);
+    if(S.role==='pm'){const hz=val('k-hanzi').trim(); if(!hz){toast('Tulisan Mandarin tokoh masih kosong.'); return}
+      if(ks.some(x=>x.hanzi===hz)){toast('Tokoh '+hz+' sudah ada di glossarium.'); return}
+      S.karakter.push({id,pids:[S.pid],sumber:'klien',hanzi:hz,asli:val('k-asli').trim(),nama:'',ket:val('k-ket').trim(),varian:'',baca:'',ss:'',dubber:''});
+      log(pname(proj())+': PM menambah tokoh '+hz+' ke glossarium. Nama versi Indonesia menunggu translator.',S.pid,['translator','pm'],{m:'glosarium'}); commit(); toast('Tokoh '+hz+' ditambahkan. Translator dapat notifikasi untuk menulis nama Indonesianya.'); return}
+    if(S.role==='scripting'){const nm=val('k-nama').trim().replace(/\s+/g,' '); if(!nm){toast('Nama figuran masih kosong.'); return}
+      if(ks.some(x=>kName(x).toLowerCase()===nm.toLowerCase())){toast('"'+nm+'" sudah ada di glossarium.'); return}
+      S.karakter.push({id,pids:[S.pid],sumber:'scripting',hanzi:'',asli:'',nama:nm,ket:val('k-ket').trim(),varian:'',baca:'',ss:'',dubber:''}); commit(); toast('Figuran '+nm+' ditambahkan. Potret dan pilih dubbernya.'); return}
+    return}
   if(k==='addeval'){const q=proj(); const no=+val('ev-ep'); if(!no) return; const m=S.evaluasi[q.id]=S.evaluasi[q.id]||{};
     if(!m[no]){const o={}; KODE.forEach(x=>o[x[0]]=0); m[no]=o} UI.evalEp=no; commit(); toast('Ep '+no+' siap dinilai.'); return}
   if(k==='addist'){const asal=val('i-asal').trim(), pakai=val('i-pakai').trim(), hindari=val('i-hindari').split(',').map(s=>s.trim()).filter(Boolean);
@@ -1124,18 +1717,30 @@ document.addEventListener('submit',ev=>{
     const mw=wk.match(/^(\d{1,2}):(\d{2})$/); if(!mw||+mw[2]>59){toast('Waktu ditulis menit:detik, contoh 00:41 atau 1:05.'); return}
     if(!ct){toast('Catatan masih kosong. Tulis apa yang perlu diredub dan kenapa.'); return}
     const r={id:'r'+Date.now().toString(36),pid:val('rd-pid'),dep:val('rd-dep'),ep:+val('rd-ep'),waktu:val('rd-waktu'),tokoh:val('rd-tokoh'),catatan:val('rd-catatan').trim(),status:'belum',oleh:roleLabel(S.role),at:stamp()};
-    S.redub.unshift(r); UI.prefill=null; log('Catatan redub baru dari '+r.dep+' di '+pname(proj(r.pid))+', Ep '+r.ep,r.pid); commit(); toast('Catatan terkirim ke PM.'); return}
-  if(k==='chat'){const p=proj(); const text=val('chat-text').trim(); if(!text) return; const ref=val('chat-ref').trim();
-    if(ref){const rn=+ref.replace(/^ep\s*/i,''); if(!(Number.isInteger(rn)&&rn>=1&&rn<=p.n)){toast('Episode '+ref+' tidak ada. Proyek ini punya '+p.n+' episode.'); return}} (S.chat[p.id]=S.chat[p.id]||[]).push({who:roleLabel(S.role),text,ref:ref?('Ep '+ref.replace(/^ep\s*/i,'')):'',at:stamp()}); UI.chatRef=''; commit(); const ip=document.getElementById('chat-text'); if(ip) ip.focus(); return}
+    S.redub.unshift(r); UI.prefill=null; log('Catatan redub baru dari '+r.dep+' di '+pname(proj(r.pid))+', Ep '+r.ep,r.pid,['pm'],{m:'redub'}); commit(); toast('Catatan terkirim ke PM.'); return}
+  if(k==='chat'){const text=val('chat-text').trim(), file=UI.chatFile; if(!text&&!file){toast('Tulis pesan atau pilih lampiran dulu.'); return}
+    const pid=val('chat-pid'), p=pid?S.projects.find(x=>x.id===pid):null, ref=val('chat-ref').trim();
+    if(ref&&!p){toast('Pilih proyeknya dulu supaya episode bisa ditautkan.'); return}
+    if(ref){const rn=+ref.replace(/^ep\s*/i,''); if(!(Number.isInteger(rn)&&rn>=1&&rn<=p.n)){toast('Episode '+ref+' tidak ada. '+pname(p)+' punya '+p.n+' episode.'); return}}
+    const room=UI.room||'umum'; UI.chatRef=''; UI.chatFile=null;
+    const to=postRoom(room,text,p?(pname(p)+(ref?' · Ep '+ref.replace(/^ep\s*/i,''):'')):'',file?{name:file.name,url:URL.createObjectURL(file),size:file.size}:null);
+    if(to.length) toast('Notifikasi terkirim ke '+to.map(roleLabel).join(', ')+'.'); const ip=document.getElementById('chat-text'); if(ip) ip.focus(); return}
 });
-document.addEventListener('keydown',ev=>{
+/* Scripting: ubah tokoh/dubber tanpa render ulang supaya video tidak berhenti */
+function softScript(l){if(UI.module!=='scripting'||!document.getElementById('row-'+l.id)){commit(); return} save();
+  const db=document.getElementById('db-'+l.id); if(db){if(l.dubber&&![...db.options].some(o=>o.value===l.dubber)) db.add(new Option(l.dubber,l.dubber)); db.value=l.dubber||''}
+  const e=curEp(), empty=e.lines.filter(x=>!x.tokoh||!x.dubber).length, c=document.getElementById('sc-left'), btn=document.querySelector('[data-act=scriptdone]');
+  if(c&&!e.scripted) c.textContent=empty?empty+' baris belum lengkap.':'Semua baris lengkap.'; if(btn&&!e.scripted) btn.disabled=!!empty}
+function glosStep(d){const p=proj(), e=curEp(p), i=p.eps.indexOf(e), n=p.eps[i+d]; if(!n) return; UI.pt=0; setEp(p,n.no); render()}
+document.addEventListener('keydown',ev=>{const tg=(ev.target.tagName||'').toLowerCase();
+  if(UI.module==='glosarium'&&UI.signedIn&&!['input','textarea','select','video'].includes(tg)&&(ev.key==='ArrowRight'||ev.key==='ArrowLeft')){glosStep(ev.key==='ArrowRight'?1:-1); ev.preventDefault(); return}
   if(UI.module!=='recording'||!CAN.recEdit(S.role)) return; const tag=(ev.target.tagName||'').toLowerCase(); if(['input','textarea','select'].includes(tag)) return;
   const p=proj(), e=curEp(p); const lines=e.lines.filter(l=>!UI.recDub||l.dubber===UI.recDub); const i=lines.findIndex(l=>l.id===S.selLine);
   if(ev.key==='r'||ev.key==='R'){const f=findLine(S.selLine); if(f){f.l.retake++; commit(); ev.preventDefault()}}
   else if(ev.key==='ArrowDown'&&i<lines.length-1){S.selLine=lines[i+1].id; render(); ev.preventDefault()}
   else if(ev.key==='ArrowUp'&&i>0){S.selLine=lines[i-1].id; render(); ev.preventDefault()}
 });
-function fromHash(){const h=(location.hash||'').replace('#',''); if(MODULES.some(m=>m.k===h&&m.k!=='sep')) UI.module=h}
+function fromHash(){const h=(location.hash||'').replace('#',''); if(!MODULES.some(m=>m.k===h&&m.k!=='sep')) return; if(UI.signedIn) UI.module=h; else UI.hashWant=h}
 window.addEventListener('hashchange',()=>{fromHash(); render()});
 
 function start(data){S=(data&&data.S)||load(); fromHash(); render()}

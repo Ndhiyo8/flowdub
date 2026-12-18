@@ -1,105 +1,88 @@
 # FlowDub · Platform kerja dubbing RHS Studio
 
-Prototipe platform kerja SOP pra-produksi naskah dubbing microdrama China, dibuat untuk Tugas Akhir mata kuliah *Product Development for Media Intelligence & OTT Media* (Produksi Media, Vokasi UI).
+Prototipe platform kerja untuk studio dubbing microdrama China, dari video mentah sampai episode siap kirim. Dibuat untuk Tugas Akhir mata kuliah *Product Development for Media Intelligence & OTT Media* (Produksi Media, Vokasi UI).
 
-> *Perbaiki naskahnya, ringankan beban sesudahnya.*
+> *Naskah dubbing yang pas sejak awal, bukan diperbaiki di booth.*
 
-**Coba langsung:** **https://ndhiyo8.github.io/flowdub/** (tanpa login, tanpa instalasi).
+**Coba langsung:** **https://ndhiyo8.github.io/flowdub/** (tanpa daftar, tanpa instalasi). Klik **Coba demo**, lalu pilih peran.
 
-> ⚠️ **DATA CONTOH BUATAN.** Semua proyek, judul, naskah, nama tokoh, dubber, dan staf di aplikasi ini fiktif dan dibuat sendiri untuk latihan. Bukan data, naskah, atau orang RHS Studio.
+> ⚠️ **DATA CONTOH.** Proyek A dan C fiktif. Proyek B memakai dialog 10 episode drama asli sebagai contoh, bukan proyek RHS Studio. Semua nama anggota tim fiktif. Isian tidak disimpan: semuanya kembali ke data contoh setiap halaman dibuka ulang.
 
-## 1. Tujuan
+## 1. Masalah dan keputusan
 
-AI sudah mempercepat terjemahan naskah dubbing, tetapi naskah sering terlalu panjang untuk durasi adegan dan gerak mulut. Masalah ini biasanya baru ketahuan saat recording, lalu memicu retake atau redub, padahal batas kirim hanya 9 hari tanpa hari cadangan.
+AI sudah mempercepat terjemahan naskah dubbing, tetapi naskah sering terlalu panjang atau terlalu pendek untuk durasi adegan dan gerak mulut. Masalah ini biasanya baru ketahuan saat recording, lalu memicu retake atau redub, padahal batas kirim hanya 9 hari.
 
-**Kalimat keputusan.** *Lip-sync fitter* memutuskan baris mana yang harus dipendekkan atau dipanjangkan **sebelum naskah satu episode dikunci**, setiap episode pada hari 1–3, dibantu penanda durasi dan cek nama-istilah.
+**Kalimat keputusan.** *Lip-sync fitter* memutuskan baris mana yang harus dipendekkan atau dipanjangkan **sebelum naskah satu episode dikunci**, dibantu penanda durasi otomatis dan glossarium bersama.
 
-## 2. Target pengguna
+## 2. Pengguna
 
-| Peran | Yang dipakai |
+Halaman depan adalah landing page produk. Tombol **Coba demo** membuka halaman pilih peran (simulasi, tanpa kata sandi). Setiap peran hanya melihat ruang kerjanya. Klik logo **FlowDub** untuk kembali ke beranda.
+
+| Peran | Yang dikerjakan di FlowDub |
 |---|---|
-| Lip-sync fitter / script adaptor | Script Adaptation: draf AI per baris, penanda durasi, cek nama & istilah, kunci naskah final |
-| Penanggung jawab glossarium | Glossarium: nama tokoh, cara baca nama Mandarin, salah tulis, istilah |
-| PM / pimpinan studio | Script Quality Evaluation: skor mutu naskah S% per episode & proyek, papan proyek |
+| PM | Unggah banyak video + SRT sekaligus, jumlah episode dan durasi terhitung otomatis, bagi tim per rentang episode, masukkan glossarium Mandarin dari klien, pantau Project Tracking |
+| Translator & adaptor | Sunting draf AI per baris sambil menonton video, tulis nama tokoh versi Indonesia di Glossarium, serahkan ke fitter |
+| Lip-sync fitter | Cocokkan kalimat dengan durasi lewat penanda Pas / Kepanjangan / Kependekan, cek nama, kunci naskah final |
+| Scripting | Tonton video per episode di Glossarium, potret tokoh, pilih dubber, tambah figuran; tandai tokoh per baris (dubber terisi otomatis) |
+| Operator recording, Mixing, QC, Finishing | Lembar recording, retake, catatan redub, mixing, subtitle |
+| Pimpinan studio | Progres semua proyek, skor mutu naskah, biaya |
 
-Ada 9 peran yang bisa dicoba lewat pemilih peran di kanan atas aplikasi.
+Setiap peran punya **Tugas Saya** (daftar pekerjaan + notifikasi serah-terima) dan **SOP Journey** (langkah kerja berurutan). **Chat** dibagi per room: Umum untuk semua tim dan room PM untuk tiap tim. Peran lain bisa dihubungi dengan tag `@peran`, dan yang di-tag mendapat notifikasi.
 
-## 3. Fitur inti (MVP)
-
-1. **Script Adaptation:** sunting naskah per baris, penanda durasi (Terlalu panjang / Mepet / Pas / Terlalu pendek), cek nama-istilah, unggah naskah final terkunci.
-2. **Glossarium:** daftar tokoh dengan screenshot karakter, cara baca, salah tulis yang sering muncul, istilah.
-3. **Script Quality Evaluation:** kode kesalahan per episode, skor S% dengan rumus terbuka, data pendukung dipisah dari skor. Angka ringkasan bisa ditelusuri ke baris bukti (*drill-down*).
-
-Modul lain (Project Tracking, Recording, Redub Request, dsb.) ditandai sebagai pendukung atau *Menyusul*.
-
-## 4. Arsitektur singkat
+## 3. Arsitektur
 
 ```
-index.html (satu berkas)
- ├─ HTML + CSS (font sistem, tanpa CDN, tanpa gambar dari internet)
+index.html (satu berkas, di-hosting GitHub Pages)
+ ├─ HTML + CSS (font sistem, tanpa CDN)
  └─ JavaScript murni
-     ├─ seed()      → data contoh buatan, dimuat setiap halaman dibuka
-     ├─ state S     → seluruh data hidup di memori tab
-     ├─ render()    → menyusun tampilan dari state
-     └─ rumus tetap → penanda durasi, cek nama, skor mutu, milestone
+     ├─ seed()    → data contoh, dimuat setiap halaman dibuka
+     ├─ state S   → seluruh data hidup di memori tab browser
+     ├─ render()  → menyusun tampilan dari state
+     └─ rumus     → penanda durasi, cek nama, skor mutu, jadwal 9 hari
 ```
 
-- **Tanpa server, tanpa login, tanpa database, tanpa API key.** Data hilang saat halaman ditutup (sesuai aturan kelas: tanpa localStorage).
-- **Pembagian kerja AI vs rumus vs manusia:**
+- **Tanpa server, tanpa database, tanpa API key.** Semua berjalan di browser pengguna. Isian demo tidak pernah mengubah file di repo.
+- Video dan SRT yang diunggah lewat Assign Project dibaca langsung di browser (tidak dikirim ke mana pun) dan bisa diputar di link publik.
+- Video bawaan Proyek B **tidak ikut di repo** (hak cipta dan ukuran). Di link publik, pemutarnya diganti simulasi. Video asli hanya terputar saat dijalankan lewat server lokal di komputer pembuat.
 
-| Pelaku | Tugas | Status di prototipe |
+| Pelaku | Tugas | Status |
 |---|---|---|
-| AI (Gemini) | Draf terjemahan per baris dari SRT Mandarin | Draf contoh sudah terisi, **belum tersambung ke model** |
-| AI | Ringkas catatan redub | **Simulasi** hitungan sederhana |
-| Rumus tetap | Penanda durasi, cek nama-istilah, status jadwal 9 hari, milestone, skor mutu | Berjalan di browser |
-| Manusia | Makna, sapaan, gaya bahasa, gerak bibir *close-up*, kunci naskah final, isi kode kesalahan | Wajib, tidak bisa diganti rumus |
+| AI (Gemini) | Draf terjemahan per baris dari SRT Mandarin | **Asli dari Gemini** (`gemini-3.8-flash`, 18 Des 2026), dijalankan sekali lalu disimpan di `index.html`. Prompt dan skrip ada di [`ai-cache/`](ai-cache/) |
+| Rumus tetap | Penanda durasi, cek nama-istilah, jadwal 9 hari, milestone, skor mutu | Berjalan di browser |
+| Manusia | Makna, gaya bahasa, gerak bibir, kunci naskah final, tokoh dan dubber | Wajib |
 
-**Rumus yang dipakai (juga tampil di tab Penjelas Interaktif):**
-
-- Penanda durasi: `rasio = (suku kata ÷ acuan suku kata per detik) ÷ durasi baris`. Lebih dari 1,15 = Terlalu panjang · 1,0–1,15 = Mepet · di bawah 0,6 = Terlalu pendek · selain itu Pas.
-- Skor mutu naskah: `S% = 100 − (kesalahan ÷ jumlah kata) × 100`, dijumlahkan per proyek, bukan rata-rata skor episode.
-- Milestone: `25% naskah final + 10% scripting + 30% recording + 20% mixing + 15% subtitle`.
-
-## 5. Data aktual vs simulasi
+## 4. Data aktual vs simulasi
 
 | Data | Status |
 |---|---|
-| 3 proyek, 24 baris dialog, tokoh, dubber, staf | **Simulasi** (data contoh buatan) |
-| Draf AI per baris | **Simulasi** (ditulis manual, belum dari model) |
-| Upload file / video | **Simulasi** (berkas tidak dikirim ke mana pun) |
-| Video & SRT klien RHS Studio | **Tidak dipakai** (butuh izin studio dan klien) |
-| Data uji skripsi 112 episode | **Tidak dimuat** di aplikasi (disimpan terpisah oleh peneliti agar penilaian tetap buta) |
-| Rubrik kode kesalahan | Diadaptasi dari *Textual Parameters*, Spiteri Miggiani (2022) |
+| Proyek A & C, nama tim, dubber | **Simulasi** (data contoh buatan) |
+| Proyek B: dialog Mandarin 10 episode | **Aktual**, dari drama asli sebagai contoh (bukan proyek RHS) |
+| Draf AI Proyek B | **Aktual**, keluaran asli Gemini (cache, tidak dipanggil ulang) |
+| Upload video/SRT | Diproses di browser saja, hilang saat halaman ditutup |
+| Data uji skripsi | **Tidak dimuat** (disimpan terpisah agar penilaian tetap buta) |
 
-Nilai kosong ditampilkan jujur: retake untuk episode yang belum direkam tertulis **"Tidak tersedia"** (bukan 0), dan skor dari kurang dari 3 episode diberi label **"sampel kecil"**.
+## 5. Privasi & hak cipta
 
-## 6. Privasi & hak cipta
+- Tidak ada data pribadi asli. Semua nama anggota tim fiktif (UU No. 27/2022 tentang PDP).
+- Video drama tidak diunggah ke repo (UU No. 28/2014 tentang Hak Cipta). Dialog Proyek B dipakai terbatas sebagai contoh fitur.
+- Tidak ada API key, token, atau kata sandi di kode maupun riwayat komit. Key Gemini hanya dibaca dari `.env` lokal oleh skrip di `ai-cache/`; `.env` diabaikan lewat `.gitignore`, contoh formatnya di `.env.example`.
 
-- Tidak ada data pribadi (PII) asli. Semua nama orang fiktif (UU No. 27/2022 tentang Pelindungan Data Pribadi).
-- Tidak ada potongan video, naskah, atau aset klien (UU No. 28/2014 tentang Hak Cipta).
-- Tidak ada API key, token, atau kata sandi di kode maupun riwayat komit. Repositori ini tidak memakai variabel lingkungan, jadi tidak ada `.env.example`.
+## 6. Cara menjalankan
 
-## 7. Cara menjalankan
+**Online:** buka https://ndhiyo8.github.io/flowdub/ → **Coba demo** → pilih **Lip-sync fitter** untuk fitur inti, atau **PM** untuk mulai dari awal alur.
 
-**Online:** buka https://ndhiyo8.github.io/flowdub/
+**Lokal:** unduh repo (*Code → Download ZIP*), lalu buka `index.html` di Chrome / Edge / Firefox. Tidak butuh instalasi apa pun.
 
-**Lokal:**
-1. Unduh `index.html` (tombol *Code → Download ZIP*, lalu ekstrak).
-2. Klik dua kali `index.html`, atau buka lewat Chrome / Edge / Firefox.
-3. Pilih peran di kanan atas, lalu mulai dari menu **Script Adaptation**.
+## 7. Keterbatasan
 
-Tidak butuh internet, Node, Python, maupun instalasi apa pun.
+- Login masih simulasi (tanpa akun dan kata sandi).
+- Belum ada database: isian hilang saat halaman ditutup, dan tidak bisa dipakai bersama oleh beberapa orang.
+- AI belum dipanggil langsung; draf disimpan dulu. SRT baru memakai draf yang sudah ada bila dialognya cocok.
+- Ambang penanda durasi dan acuan suku kata per detik masih asumsi, belum diuji di studio.
 
-## 8. Keterbatasan
+## 8. Rencana lanjutan
 
-- Ambang penanda durasi (1,0 · 1,15 · 0,6) dan acuan 6/7/8 suku kata per detik masih asumsi, belum diuji di studio.
-- Penghitung suku kata bisa meleset pada diftong di tengah kata ("maumu"), angka, dan singkatan; baris seperti ini diberi tanda cek manual.
-- Belum ada login, server, atau penyimpanan permanen; semua isian hilang saat halaman ditutup.
-- Rubrik di platform berisi 9 kode, skripsi memakai 10 kode (kode [V] gerak bibir menyusul).
-
-## 9. Rencana lanjutan
-
-Setelah validasi: Next.js + Supabase (Row Level Security per peran) untuk login dan data bersama secara *real-time*; sambungan sungguhan ke Gemini untuk draf AI dengan kunci disimpan di server.
+Login sungguhan dan database bersama (misalnya Supabase dengan hak akses per peran), sambungan langsung ke Gemini dengan kunci disimpan di server, dan penyimpanan video di cloud.
 
 ---
 Dibuat oleh Andhiya Putrikadita Saridiningrat · Produksi Media, Vokasi Universitas Indonesia · 2026
